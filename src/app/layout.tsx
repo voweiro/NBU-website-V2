@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 
-import "@/styles/globals.css"; // Ensure it's inside `/styles/`
-import Navbar from "@/components/home/Navbar"; // Import Navbar correctly
+import "@/styles/globals.css";
+import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
-import { Roboto } from "next/font/google";
-import { Suspense } from "react";
+import StoreProvider from "@/components/StoreProvider";
+import { Inter, Outfit } from "next/font/google";
 
-
-import PageLoadingAnimation from "@/utils/LoadingProvider";
-
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700", "900"],
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -32,16 +35,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${roboto.className} antialiased`}
-      >
-        <Suspense fallback={null}>
-         
-          <PageLoadingAnimation />
-        </Suspense>
-        <Navbar />
-        {children}
-        <Footer />
+      <body className={`${inter.variable} ${outfit.variable} font-inter antialiased`}>
+        <StoreProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </StoreProvider>
       </body>
     </html>
   );

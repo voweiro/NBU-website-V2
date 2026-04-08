@@ -4,38 +4,9 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { resolveImageUrl } from "@/lib/utils";
 
-interface Slide {
-  src: string;
-  heading: string;
-  subheading: string;
-  primaryButton: { text: string; link: string };
-  secondaryButton: { text: string; link: string };
-}
-
-const slides: Slide[] = [
-  {
-    src: "/images/logo2.jpg",
-    heading: "Welcome to Our University",
-    subheading: "Empowering students for a brighter tomorrow.",
-    primaryButton: { text: "Apply Now", link: "/admissions/apply" },
-    secondaryButton: { text: "Meet the VC", link: "/about/vc" },
-  },
-  {
-    src: "/images/nbunets.jpg",
-    heading: "Discover Your Passion",
-    subheading: "Explore limitless academic and research opportunities.",
-    primaryButton: { text: "Explore Programs", link: "/academics" },
-    secondaryButton: { text: "Read More", link: "/about" },
-  },
-  {
-    src: "/images/Regis.jpg",
-    heading: "Thrive With Us",
-    subheading: "Join a community of future leaders and innovators.",
-    primaryButton: { text: "Join Us", link: "/admissions" },
-    secondaryButton: { text: "Campus Life", link: "/campus-life" },
-  },
-];
+import { useGetHeroSlidesQuery } from "@/store/services/heroSlidesService";
 
 const variants = {
   enter: (direction: number) => ({
@@ -55,14 +26,19 @@ const variants = {
 };
 
 const HeroSlider = () => {
+  const { data: slides, isLoading } = useGetHeroSlidesQuery();
   const [[page, direction], setPage] = useState([0, 0]);
 
   useEffect(() => {
+    if (!slides || slides.length === 0) return;
     const interval = setInterval(() => {
       setPage([page + 1, 1]);
     }, 6000);
     return () => clearInterval(interval);
-  }, [page]);
+  }, [page, slides]);
+
+  if (isLoading) return <div className="w-full h-screen bg-slate-900 animate-pulse" />;
+  if (!slides || slides.length === 0) return null;
 
   const current = ((page % slides.length) + slides.length) % slides.length;
 
@@ -85,7 +61,7 @@ const HeroSlider = () => {
             className="absolute inset-0"
           >
             <Image
-              src={slides[current].src}
+              src={resolveImageUrl(slides[current].src)}
               alt={slides[current].heading}
               fill
               className="object-cover object-center"
@@ -119,16 +95,20 @@ const HeroSlider = () => {
             </p>
 
             <div className="flex flex-wrap gap-5">
-              <Link href={slides[current].primaryButton.link}>
-                <button className="px-8 py-4 bg-[#e62627] text-white rounded-xl text-base font-black uppercase tracking-wider shadow-2xl hover:bg-[#c41e1e] hover:-translate-y-1 transition-all duration-300">
-                  {slides[current].primaryButton.text} →
-                </button>
-              </Link>
-              <Link href={slides[current].secondaryButton.link}>
-                <button className="px-8 py-4 bg-white/10 text-white backdrop-blur-md border-2 border-white/30 rounded-xl text-base font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-300">
-                  {slides[current].secondaryButton.text}
-                </button>
-              </Link>
+              {slides[current].primaryBtnText && (
+                <Link href={slides[current].primaryBtnLink || '#'}>
+                  <button className="px-8 py-4 bg-[#e62627] text-white rounded-xl text-base font-black uppercase tracking-wider shadow-2xl hover:bg-[#c41e1e] hover:-translate-y-1 transition-all duration-300">
+                    {slides[current].primaryBtnText} →
+                  </button>
+                </Link>
+              )}
+              {slides[current].secBtnText && (
+                <Link href={slides[current].secBtnLink || '#'}>
+                  <button className="px-8 py-4 bg-white/10 text-white backdrop-blur-md border-2 border-white/30 rounded-xl text-base font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-300">
+                    {slides[current].secBtnText}
+                  </button>
+                </Link>
+              )}
             </div>
           </motion.div>
         </div>

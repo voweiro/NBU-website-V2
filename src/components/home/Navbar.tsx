@@ -156,6 +156,7 @@ export default function Navbar() {
       { href: "https://vle.nbu.edu.ng/", label: "NBU-LMS" },
       { href: "/resources/academic-calendar", label: "Academic Calendar" },
       { href: "/resources/faq", label: "FAQ" },
+      { href: "/news", label: "News & Updates" },
       { href: "/resources/nbulletin", label: "N-Bulletin" },
       { href: "/resources/nbu-statistics", label: "NBU Statistics" },
       { href: "/library", label: "Library" },

@@ -2,21 +2,24 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { bulletins, Bulletin } from "@/lib/bulletinData";
+import { useGetBulletinsQuery } from "@/store/services/bulletinsService";
+import type { Bulletin } from "@/store/services/bulletinsService";
 import Image from "next/image";
 import { Search, Download, Eye, Calendar, FileText, Newspaper } from "lucide-react";
 
 const SchoolBulletin = () => {
+  const { data: bulletins } = useGetBulletinsQuery();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedBulletin, setSelectedBulletin] = useState<Bulletin | null>(null);
 
   const filtered = useMemo(() => {
+    if (!bulletins) return [];
     return bulletins.filter(
       (b) =>
         b.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         b.month.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm]);
+  }, [searchTerm, bulletins]);
 
   return (
     <section className="py-24 bg-white relative">
