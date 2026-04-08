@@ -6,8 +6,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft, Loader2 } from "lucide-react";
-import Navbar from "@/components/home/Navbar";
-import Footer from "@/components/home/Footer";
 import { resolveImageUrl } from "@/lib/utils";
 import NewsGallery from "@/components/news/NewsGallery";
 
@@ -22,11 +20,9 @@ export default function SingleNewsPage() {
   if (isLoading) {
     return (
       <main className="min-h-screen bg-slate-50 flex flex-col pt-24">
-        <Navbar />
         <div className="flex-1 flex justify-center items-center">
           <Loader2 className="w-12 h-12 animate-spin text-slate-300" />
         </div>
-        <Footer />
       </main>
     );
   }
@@ -34,7 +30,6 @@ export default function SingleNewsPage() {
   if (isError || !article) {
     return (
       <main className="min-h-screen bg-slate-50 flex flex-col pt-24">
-        <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
           <h1 className="text-4xl font-black text-slate-900 mb-4">Article Not Found</h1>
           <p className="text-slate-500 mb-8 max-w-md">
@@ -44,14 +39,12 @@ export default function SingleNewsPage() {
             Return to News Archive
           </Link>
         </div>
-        <Footer />
       </main>
     );
   }
 
   return (
     <main className="min-h-screen bg-slate-50 flex flex-col pt-24">
-      <Navbar />
 
       <article className="flex-1 py-12 lg:py-20">
         <div className="max-w-4xl mx-auto px-6">
@@ -120,8 +113,6 @@ export default function SingleNewsPage() {
           <NewsGallery images={article.gallery} />
         </div>
       </article>
-
-      <Footer />
     </main>
   );
 }

@@ -5,8 +5,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, ArrowRight, Loader2 } from "lucide-react";
-import Navbar from "@/components/home/Navbar";
-import Footer from "@/components/home/Footer";
 import { resolveImageUrl } from "@/lib/utils";
 
 export default function NewsArchivePage() {
@@ -14,8 +12,6 @@ export default function NewsArchivePage() {
 
   return (
     <main className="min-h-screen bg-slate-50 flex flex-col pt-24">
-      <Navbar />
-
       {/* Header Section */}
       <section className="bg-slate-900 py-20 lg:py-32 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#e62627] rounded-full blur-[120px] opacity-20 -translate-y-1/2 translate-x-1/2" />
@@ -112,8 +108,6 @@ export default function NewsArchivePage() {
           )}
         </div>
       </section>
-
-      <Footer />
     </main>
   );
 }
