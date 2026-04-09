@@ -121,6 +121,7 @@ export default function Navbar() {
   > = {
     about: [
       { href: "/about/principal-officers", label: "Principal Officers" },
+      { href: "/about/staff", label: "Staff Directory" },
       { href: "/about/history", label: "History" },
       { href: "/about/structure", label: "Our Structure" },
     ],
@@ -178,6 +179,10 @@ export default function Navbar() {
       )
     );
   };
+
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
 
   return (
     <>

@@ -139,7 +139,14 @@ export default function StaffPage() {
                   </TableCell>
                   <TableCell>
                     <span className="text-xs font-medium text-slate-500">
-                       {item.type === 'ACADEMIC' ? (item.department || 'No Dept') : (item.unit || 'No Unit')}
+                       {item.type === 'ACADEMIC' ? (
+                         <div className="flex flex-col">
+                            <span className="font-bold text-slate-900">{item.departmentRel?.name || item.department || 'No Dept'}</span>
+                            <span className="text-[10px] text-slate-400 uppercase tracking-tight">{item.facultyRel?.name || item.faculty || 'No Faculty'}</span>
+                         </div>
+                       ) : (
+                         <span className="font-bold text-slate-900">{item.unitRel?.name || item.unit || 'No Unit'}</span>
+                       )}
                     </span>
                   </TableCell>
                   <TableCell className="text-right pr-6">

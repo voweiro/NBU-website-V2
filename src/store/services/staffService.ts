@@ -10,6 +10,12 @@ export interface StaffMember {
   faculty?: string;
   department?: string;
   unit?: string;
+  facultyId?: string;
+  departmentId?: string;
+  unitId?: string;
+  facultyRel?: { id: string; name: string };
+  departmentRel?: { id: string; name: string };
+  unitRel?: { id: string; name: string };
   order: number;
   personalInfo?: {
     dob?: string;
@@ -30,6 +36,11 @@ export interface StaffMember {
   academicInfo?: {
     highestDegree?: string;
     almaMater?: string;
+    qualifications?: {
+      degree: string;
+      institution: string;
+      year: string;
+    }[];
     researchInterests?: string[];
     publications?: string[];
   };
@@ -42,6 +53,9 @@ export interface StaffQuery {
   faculty?: string;
   department?: string;
   unit?: string;
+  facultyId?: string;
+  departmentId?: string;
+  unitId?: string;
 }
 
 export const staffApi = apiSlice.injectEndpoints({

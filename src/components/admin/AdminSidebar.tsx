@@ -16,7 +16,11 @@ import {
   ChevronLeft,
   LogOut,
   Settings,
-  LayoutGrid
+  LayoutGrid,
+  ShieldCheck,
+  School,
+  Building2,
+  Calendar
 } from 'lucide-react';
 
 const navItems = [
@@ -46,6 +50,26 @@ const navItems = [
     icon: <Users className="w-5 h-5" />,
   },
   {
+    label: 'Principal Officers',
+    href: '/admin/dashboard/officers',
+    icon: <ShieldCheck className="w-5 h-5" />,
+  },
+  {
+    label: 'Academic Structure',
+    href: '/admin/dashboard/academics',
+    icon: <School className="w-5 h-5" />,
+  },
+  {
+    label: 'Academic Sessions',
+    href: '/admin/dashboard/academic-sessions',
+    icon: <Calendar className="w-5 h-5" />,
+  },
+  {
+    label: 'Non-Academic Units',
+    href: '/admin/dashboard/units',
+    icon: <Building2 className="w-5 h-5" />,
+  },
+  {
     label: 'Media Library',
     href: '/admin/dashboard/media',
     icon: <Database className="w-5 h-5" />,
@@ -66,7 +90,7 @@ export default function AdminSidebar() {
 
   return (
     <aside
-      className="flex flex-col h-full transition-all duration-500 bg-sidebar text-sidebar-foreground z-50 relative border-r border-sidebar-border"
+      className="flex flex-col h-full transition-all duration-500 bg-sidebar text-sidebar-foreground z-40 relative border-r border-sidebar-border"
       style={{
         width: collapsed ? '80px' : '280px',
         minWidth: collapsed ? '80px' : '280px',

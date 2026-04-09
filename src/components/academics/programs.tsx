@@ -1,139 +1,96 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
-
-// Import your actual images here
-import lawImage from "@/asserts/law.jpg";
-import agricultureImage from "@/asserts/it-computing.jpg";
-import engineeringImage from "@/asserts/engineering.jpg";
-import healthImage from "@/asserts/medical.jpg";
-
-import artsImage from "@/asserts/management.jpg";
-
-type College = {
-  title: string;
-  image: StaticImageData;
-  courses: string[];
-};
-
-const colleges: College[] = [
-  {
-    title: "FACULTY OF LAW",
-    image: lawImage,
-    courses: ["LL.B Law"],
-  },
-  {
-    title: "FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY",
-    image: agricultureImage,
-    courses: [
-      "B.Sc. Data Science",
-      "B.Sc. Cyber Security",
-      "B.Sc. Software Engineering",
-      "B.Sc. Information Technology",
-    ],
-  },
-  {
-    title: "FACULTY OF ENGINEERING",
-    image: engineeringImage,
-    courses: [
-      "B.Eng. Computer Engineering",
-      "B.Eng. Mechatronics Engineering",
-      "B.Eng. Electrical and Electronics Engineering",
-      "B.Eng. Information and Communication Engineering",
-    ],
-  },
-  {
-    title: "FACULTY OF BASIC MEDICAL AND ALLIED HEALTH SCIENCES",
-    image: healthImage,
-    courses: [
-      "MBBS. Medicine & Surgery",
-      "B.N.Sc. Nursing Sciences",
-      "BMLS. Medical Laboratory Science",
-    ],
-  },
-  //   {
-  //     title: "College of Education & Human Development",
-  //     image: educationImage,
-  //     courses: [
-  //       "B.Ed. Educational Psychology",
-  //       "B.Ed. Curriculum Studies",
-  //       "B.Ed. Guidance & Counseling",
-  //       "B.Ed. Early Childhood Education",
-  //     ],
-  //   },
-  {
-    title: "FACULTY OF MANAGEMENT AND SOCIAL SCIENCES",
-    image: artsImage,
-    courses: [
-      "B.SC. Marketing",
-      "B.Sc. Accounting",
-      "B.Sc. Economics",
-      "B.Sc. Mass Communication",
-      "B.Sc. Banking & Finance",
-      "B.Sc. Business Administration",
-      "B.Sc. Public Administration",
-      "B.Sc. Political Science",
-      "B.Sc. International Relations and Diplomacy",
-      "B.Sc. Entrepreneurship Studies",
-    ],
-  },
-];
+import { useGetFacultiesQuery } from "@/store/services/academicsService";
+import { Loader2, GraduationCap } from "lucide-react";
+import { resolveImageUrl } from "@/lib/utils";
 
 const DegreePrograms = () => {
+  const { data: faculties, isLoading } = useGetFacultiesQuery();
+
+  if (isLoading) {
+    return (
+      <div className="py-24 flex flex-col items-center justify-center gap-4 bg-white">
+        <Loader2 className="w-10 h-10 animate-spin text-green-700" />
+        <p className="text-xs font-black uppercase tracking-widest text-slate-400">Loading Academic Catalog...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-[1280px] mx-auto py-16 px-4 mt-2 sm:px-8 lg:px-16 bg-white">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-green-700">
         Available Degree Courses
       </h2>
-      <p className="text-center text-gray-600 mb-10 max-w-3xl mx-auto">
+      <p className="text-center text-gray-600 mb-10 max-w-3xl mx-auto font-medium">
         We offer a diverse range of degree programmes tailored to empower
         students with the knowledge, skills, and practical experience needed to
         excel in their chosen fields.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        {colleges.map((college, index) => (
-          <motion.div
-            key={index}
-            className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer"
-            initial={{ y: 0 }}
-            animate={{
-              y: [0, -5, 0], // floating effect
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            whileHover={{
-              scale: 1.03,
-              boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-            }}
-          >
-            <div className="relative w-full h-56">
-              <Image
-                src={college.image}
-                alt={college.title}
-                fill
-                className="object-cover h-full w-full"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-semibold text-red-800 mb-4">
-                {college.title}
-              </h3>
-              <ul className="list-decimal list-inside space-y-1 text-gray-700">
-                {college.courses.map((course, i) => (
-                  <li key={i}>{course}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      {!faculties?.length ? (
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+              <GraduationCap className="w-12 h-12 text-slate-100 mb-4" />
+              <p className="text-slate-300 font-bold uppercase tracking-widest text-[10px]">The academic catalog is being updated...</p>
+          </div>
+      ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {faculties.map((faculty, index) => (
+            <motion.div
+                key={faculty.id}
+                className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden cursor-pointer flex flex-col"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{
+                    y: -5,
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.05)",
+                }}
+            >
+                <div className="relative w-full h-64 bg-slate-50">
+                {faculty.image ? (
+                    <Image
+                    src={resolveImageUrl(faculty.image)}
+                    alt={faculty.name}
+                    fill
+                    className="object-cover h-full w-full"
+                    />
+                ) : (
+                    <div className="w-full h-full flex items-center justify-center opacity-10">
+                        <GraduationCap className="w-24 h-24" />
+                    </div>
+                )}
+                <div className="absolute top-6 left-6 px-4 py-1.5 bg-white/90 backdrop-blur-md rounded-full border border-white/50 shadow-sm">
+                    <span className="text-[10px] font-black uppercase text-green-700 tracking-widest">Enrollment Open</span>
+                </div>
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                <h3 className="text-xl font-black text-red-800 mb-6 uppercase tracking-tight leading-tight">
+                    {faculty.name}
+                </h3>
+                <div className="space-y-6">
+                    {faculty.departments?.map((dept) => (
+                        <div key={dept.id} className="space-y-3">
+                            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 border-b border-slate-100 pb-2">{dept.name}</h4>
+                            <ul className="grid grid-cols-1 gap-2">
+                                {dept.programs?.map((program) => (
+                                    <li key={program.id} className="flex items-center gap-3 text-slate-600 group/item">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-red-600/20 group-hover/item:bg-red-600 transition-colors" />
+                                        <span className="text-sm font-bold">{program.name}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+                </div>
+            </motion.div>
+            ))}
+          </div>
+      )}
     </div>
   );
 };

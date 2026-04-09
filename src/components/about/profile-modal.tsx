@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import { X, GraduationCap, Briefcase, Award } from "lucide-react";
-import type { Officer } from "@/lib/data";
+import { type PrincipalOfficer } from "@/store/services/officersService";
 
 interface ProfileModalProps {
-  officer: Officer;
+  officer: PrincipalOfficer;
   onClose: () => void;
 }
 

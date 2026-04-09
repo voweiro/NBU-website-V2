@@ -6,25 +6,49 @@ import {
   Calendar, 
   Download, 
   AlertCircle,
-  ChevronRight
+  ChevronRight,
+  Loader2
 } from "lucide-react";
-import { academicCalendar } from "@/lib/calendarData";
+import { useGetActiveSessionQuery } from "@/store/services/academicsService";
 
 const AcademicCalendar = () => {
+  const { data: activeSession, isLoading } = useGetActiveSessionQuery();
   const [activeTab, setActiveTab] = useState(0);
 
-
+  const semesters = activeSession?.semesters || [];
 
   const getCategoryStyles = (category: string) => {
-    switch (category) {
-      case "Academic": return "bg-blue-50 text-blue-600 border-blue-100";
-      case "Holiday": return "bg-amber-50 text-amber-600 border-amber-100";
-      case "Exam": return "bg-red-50 text-[#e62627] border-red-100";
-      case "Social": return "bg-purple-50 text-purple-600 border-purple-100";
-      case "Administrative": return "bg-slate-50 text-slate-600 border-slate-100";
+    const cat = category.toUpperCase();
+    switch (cat) {
+      case "ACADEMIC": return "bg-blue-50 text-blue-600 border-blue-100";
+      case "HOLIDAY": return "bg-amber-50 text-amber-600 border-amber-100";
+      case "EXAM": return "bg-red-50 text-[#e62627] border-red-100";
+      case "SOCIAL": return "bg-purple-50 text-purple-600 border-purple-100";
+      case "ADMINISTRATIVE": return "bg-slate-50 text-slate-600 border-slate-100";
       default: return "bg-slate-50 text-slate-600 border-slate-100";
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="py-48 flex flex-col items-center justify-center gap-6 bg-slate-50">
+        <Loader2 className="w-12 h-12 animate-spin text-red-600" />
+        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Retrieving Academic Registry...</p>
+      </div>
+    );
+  }
+
+  if (!activeSession || semesters.length === 0) {
+    return (
+      <div className="py-48 flex flex-col items-center justify-center gap-6 bg-slate-50">
+        <AlertCircle className="w-12 h-12 text-slate-200" />
+        <div className="text-center">
+            <h3 className="text-2xl font-black text-slate-900 mb-2">Calendar Under Maintenance</h3>
+            <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">Official session dates are currently being finalized.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section className="py-24 bg-slate-50 relative overflow-hidden">
@@ -49,14 +73,14 @@ const AcademicCalendar = () => {
           >
             University <span className="text-slate-400">Calendar</span>
           </motion.h2>
-          <p className="text-slate-500 font-bold text-sm md:text-base uppercase tracking-widest">2024 / 2025 Academic Session</p>
+          <p className="text-slate-500 font-bold text-sm md:text-base uppercase tracking-widest">{activeSession.name} Academic Session</p>
         </div>
 
         {/* Action Bar */}
         <div className="flex flex-col md:flex-row gap-6 justify-between items-center mb-12">
             {/* Semester Switcher */}
             <div className="bg-white p-1.5 rounded-full shadow-xl shadow-slate-200/50 border border-slate-100 flex gap-2">
-                {academicCalendar.map((item, idx) => (
+                {semesters.map((item, idx) => (
                     <button
                         key={idx}
                         onClick={() => setActiveTab(idx)}
@@ -71,7 +95,7 @@ const AcademicCalendar = () => {
                                 transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                             />
                         )}
-                        <span className="relative z-10">{item.semester.split(" ")[0]} Semester</span>
+                        <span className="relative z-10">{item.name}</span>
                     </button>
                 ))}
             </div>
@@ -93,7 +117,7 @@ const AcademicCalendar = () => {
                     exit={{ opacity: 0, x: -20 }}
                     className="space-y-4"
                 >
-                    {academicCalendar[activeTab].events.map((event, i) => (
+                    {semesters[activeTab]?.events?.map((event, i) => (
                         <motion.div 
                             key={i}
                             initial={{ opacity: 0, y: 10 }}

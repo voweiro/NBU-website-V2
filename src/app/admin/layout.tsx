@@ -2,15 +2,7 @@
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: '#f1f5f9',
-        overflow: 'auto',
-      }}
-    >
+    <div className="min-h-screen bg-slate-50">
       {children}
     </div>
   );

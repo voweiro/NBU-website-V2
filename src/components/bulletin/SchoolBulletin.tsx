@@ -6,6 +6,7 @@ import { useGetBulletinsQuery } from "@/store/services/bulletinsService";
 import type { Bulletin } from "@/store/services/bulletinsService";
 import Image from "next/image";
 import { Search, Download, Eye, Calendar, FileText, Newspaper } from "lucide-react";
+import { resolveImageUrl } from "@/lib/utils";
 
 const SchoolBulletin = () => {
   const { data: bulletins } = useGetBulletinsQuery();
@@ -75,21 +76,31 @@ const SchoolBulletin = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {filtered.map((b, i) => (
                 <motion.div
-                  key={b.title}
+                  key={b.id}
                   layout
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   className="group relative bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden hover:shadow-2xl hover:shadow-slate-300/60 transition-all duration-500"
                 >
-                  <div className="relative h-72 overflow-hidden">
-                    <div className="absolute inset-0 bg-slate-900 group-hover:scale-110 transition-transform duration-700">
-                      <Image
-                        src={b.image}
-                        alt={b.title}
-                        fill
-                        className="object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-                      />
+                  <div className="relative h-72 overflow-hidden bg-slate-100">
+                    <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
+                      {b.image ? (
+                        <Image
+                          src={resolveImageUrl(b.image)}
+                          alt={b.title}
+                          fill
+                          className="object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800";
+                          }}
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-100">
+                          <Newspaper className="w-12 h-12 text-slate-200" />
+                        </div>
+                      )}
                     </div>
                     <div className="absolute top-6 left-6 z-10">
                       <div className="px-5 py-2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full">
@@ -110,7 +121,7 @@ const SchoolBulletin = () => {
 
                     <div className="flex items-center gap-4">
                        <a
-                          href={b.url}
+                          href={resolveImageUrl(b.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 flex items-center justify-center gap-3 px-6 py-4 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-[#e62627] transition-all"
@@ -180,7 +191,7 @@ const SchoolBulletin = () => {
               
               <div className="flex flex-col gap-4">
                   <a
-                    href={selectedBulletin.url}
+                    href={resolveImageUrl(selectedBulletin.url)}
                     download
                     onClick={() => setSelectedBulletin(null)}
                     className="w-full flex items-center justify-center gap-3 px-8 py-5 bg-[#e62627] text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:shadow-xl hover:shadow-red-600/20 transition-all active:scale-95"

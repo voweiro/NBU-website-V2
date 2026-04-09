@@ -28,7 +28,7 @@ export default function AdminHeader() {
 
   return (
     <header
-      className="flex items-center justify-between px-8 bg-white border-b border-border shrink-0 z-40 sticky top-0"
+      className="flex items-center justify-between px-8 bg-white border-b border-border shrink-0 z-30 sticky top-0"
       style={{ height: '88px' }}
     >
       {/* Left Area: Intelligence Branding */}

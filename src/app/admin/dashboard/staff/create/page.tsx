@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreateStaffMutation } from '@/store/services/staffService';
 import { Button } from '@/components/ui/button';
@@ -14,14 +14,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Loader2, ArrowLeft, Save, UserCircle2, Briefcase, GraduationCap, Phone } from 'lucide-react';
+import { Loader2, ArrowLeft, Save, UserCircle2, Briefcase, GraduationCap, Phone, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import MediaUpload from '@/components/admin/MediaUpload';
 import { cn } from '@/lib/utils';
 
+import { useGetFacultiesQuery, useGetDepartmentsQuery, useGetNonAcademicUnitsQuery } from '@/store/services/academicsService';
+
 export default function CreateStaffPage() {
   const router = useRouter();
   const [createStaff, { isLoading }] = useCreateStaffMutation();
+  
+  const { data: faculties } = useGetFacultiesQuery();
+  const { data: departments } = useGetDepartmentsQuery();
+  const { data: units } = useGetNonAcademicUnitsQuery();
+
   const [activeTab, setActiveTab] = useState<'basic' | 'personal' | 'professional' | 'academic'>('basic');
 
   const [formData, setFormData] = useState({
@@ -30,9 +37,9 @@ export default function CreateStaffPage() {
     image: '',
     bio: '',
     type: 'ACADEMIC' as 'ACADEMIC' | 'NON_ACADEMIC',
-    faculty: '',
-    department: '',
-    unit: '',
+    facultyId: '',
+    departmentId: '',
+    unitId: '',
     order: 0,
     personalInfo: {
       dob: '',
@@ -46,19 +53,54 @@ export default function CreateStaffPage() {
       hireDate: '',
       employmentType: 'FULL_TIME',
       status: 'ACTIVE',
+      experience: '',
     },
     academicInfo: {
       highestDegree: '',
       almaMater: '',
+      qualifications: [] as { degree: string; institution: string; year: string }[],
       researchInterests: [] as string[],
+      publications: [] as string[],
     }
   });
 
-  const updateField = (key: string, value: string | number | boolean) => {
+  const addQualification = () => {
+    setFormData(prev => ({
+      ...prev,
+      academicInfo: {
+        ...prev.academicInfo,
+        qualifications: [...(prev.academicInfo.qualifications || []), { degree: '', institution: '', year: '' }]
+      }
+    }));
+  };
+
+  const removeQualification = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      academicInfo: {
+        ...prev.academicInfo,
+        qualifications: prev.academicInfo.qualifications?.filter((_, i) => i !== index)
+      }
+    }));
+  };
+
+  const updateQualification = (index: number, field: string, value: string) => {
+    const newQuals = [...(formData.academicInfo.qualifications || [])];
+    newQuals[index] = { ...newQuals[index], [field]: value };
+    setFormData(prev => ({
+      ...prev,
+      academicInfo: { ...prev.academicInfo, qualifications: newQuals }
+    }));
+  };
+
+  // Filter departments based on selected faculty
+  const filteredDepartments = departments?.filter(d => d.facultyId === formData.facultyId) || [];
+
+  const updateField = (key: string, value: string | number | boolean | string[]) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
-  const updateNestedField = (objKey: 'personalInfo' | 'professionalInfo' | 'academicInfo', key: string, value: string | number | boolean) => {
+  const updateNestedField = (objKey: 'personalInfo' | 'professionalInfo' | 'academicInfo', key: string, value: string | number | boolean | string[]) => {
     setFormData((prev) => ({
       ...prev,
       [objKey]: { ...prev[objKey], [key]: value }
@@ -176,32 +218,57 @@ export default function CreateStaffPage() {
                      <>
                         <div className="space-y-2">
                           <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Faculty</Label>
-                          <Input
-                            value={formData.faculty}
-                            onChange={(e) => updateField('faculty', e.target.value)}
-                            placeholder="Faculty of Law"
-                            className="rounded-xl border-slate-200 h-12"
-                          />
+                          <Select 
+                            value={formData.facultyId} 
+                            onValueChange={(v) => {
+                                updateField('facultyId', v);
+                                updateField('departmentId', ''); // Reset dept when faculty changes
+                            }}
+                          >
+                            <SelectTrigger className="rounded-xl border-slate-200 h-12">
+                                <SelectValue placeholder="Select Faculty" />
+                            </SelectTrigger>
+                            <SelectContent className="rounded-xl">
+                                {faculties?.map(f => (
+                                    <SelectItem key={f.id} value={f.id}>{f.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                         <div className="space-y-2">
                           <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Department</Label>
-                          <Input
-                            value={formData.department}
-                            onChange={(e) => updateField('department', e.target.value)}
-                            placeholder="Jurisprudence"
-                            className="rounded-xl border-slate-200 h-12"
-                          />
+                          <Select 
+                            value={formData.departmentId} 
+                            onValueChange={(v) => updateField('departmentId', v)}
+                            disabled={!formData.facultyId}
+                          >
+                            <SelectTrigger className="rounded-xl border-slate-200 h-12">
+                                <SelectValue placeholder={formData.facultyId ? "Select Department" : "Select Faculty first"} />
+                            </SelectTrigger>
+                            <SelectContent className="rounded-xl">
+                                {filteredDepartments.map(d => (
+                                    <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                      </>
                    ) : (
                      <div className="space-y-2 col-span-2">
                         <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Official Unit / Directorate</Label>
-                        <Input
-                          value={formData.unit}
-                          onChange={(e) => updateField('unit', e.target.value)}
-                          placeholder="ICT Directorate"
-                          className="rounded-xl border-slate-200 h-12"
-                        />
+                        <Select 
+                            value={formData.unitId} 
+                            onValueChange={(v) => updateField('unitId', v)}
+                        >
+                            <SelectTrigger className="rounded-xl border-slate-200 h-12">
+                                <SelectValue placeholder="Select Unit" />
+                            </SelectTrigger>
+                            <SelectContent className="rounded-xl">
+                                {units?.map(u => (
+                                    <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                      </div>
                    )}
                 </div>
@@ -256,8 +323,34 @@ export default function CreateStaffPage() {
                         className="rounded-xl h-12 font-mono uppercase"
                       />
                    </div>
-                   <div className="space-y-2">
-                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Display Order Priority</Label>
+                    <div className="space-y-2">
+                       <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Employment Type</Label>
+                       <Select 
+                        value={formData.professionalInfo.employmentType} 
+                        onValueChange={(v) => updateNestedField('professionalInfo', 'employmentType', v)}
+                       >
+                         <SelectTrigger className="rounded-xl h-12 font-bold">
+                           <SelectValue placeholder="Select type" />
+                         </SelectTrigger>
+                         <SelectContent className="rounded-xl">
+                            <SelectItem value="FULL_TIME">Full Time</SelectItem>
+                            <SelectItem value="PART_TIME">Part Time</SelectItem>
+                            <SelectItem value="CONTRACT">Contract</SelectItem>
+                            <SelectItem value="ADJUNCT">Adjunct / Visiting</SelectItem>
+                         </SelectContent>
+                       </Select>
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Official Hire Date</Label>
+                       <Input
+                         type="date"
+                         value={formData.professionalInfo.hireDate}
+                         onChange={(e) => updateNestedField('professionalInfo', 'hireDate', e.target.value)}
+                         className="rounded-xl h-12 font-bold"
+                       />
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Display Order Priority</Label>
                       <Input
                         type="number"
                         value={formData.order}
@@ -266,28 +359,131 @@ export default function CreateStaffPage() {
                       />
                    </div>
                 </div>
+                <div className="space-y-2 pt-6 border-t border-slate-50">
+                  <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Detailed Professional Experience</Label>
+                  <Textarea
+                    value={formData.professionalInfo.experience}
+                    onChange={(e) => updateNestedField('professionalInfo', 'experience', e.target.value)}
+                    placeholder="Describe professional journey, previous roles, and milestones..."
+                    className="rounded-2xl border-slate-200 resize-none min-h-[250px] font-medium leading-relaxed"
+                  />
+                </div>
               </div>
             )}
 
             {activeTab === 'academic' && (
-              <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Academic Achievements</h3>
+                  <Button 
+                    type="button" 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={addQualification}
+                    className="text-red-600 font-black text-[10px] uppercase tracking-tighter"
+                  >
+                    <Plus className="w-3 h-3 mr-1" /> Add Qualification
+                  </Button>
+                </div>
+
+                <div className="space-y-4">
+                  {formData.academicInfo.qualifications && formData.academicInfo.qualifications.length > 0 ? (
+                    formData.academicInfo.qualifications.map((qual, idx) => (
+                      <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-50/50 p-6 rounded-2xl border border-slate-100 relative group">
+                        <div className="md:col-span-5 space-y-2">
+                          <Label className="text-[10px] font-black uppercase text-slate-400">Degree / Certification</Label>
+                          <Input 
+                            value={qual.degree}
+                            onChange={(e) => updateQualification(idx, 'degree', e.target.value)}
+                            placeholder="e.g. B.Sc. Computer Science"
+                            className="bg-white border-slate-200 h-11"
+                          />
+                        </div>
+                        <div className="md:col-span-4 space-y-2">
+                          <Label className="text-[10px] font-black uppercase text-slate-400">Institution</Label>
+                          <Input 
+                            value={qual.institution}
+                            onChange={(e) => updateQualification(idx, 'institution', e.target.value)}
+                            placeholder="University of Lagos"
+                            className="bg-white border-slate-200 h-11"
+                          />
+                        </div>
+                        <div className="md:col-span-2 space-y-2">
+                          <Label className="text-[10px] font-black uppercase text-slate-400">Year</Label>
+                          <Input 
+                            value={qual.year}
+                            onChange={(e) => updateQualification(idx, 'year', e.target.value)}
+                            placeholder="2015"
+                            className="bg-white border-slate-200 h-11"
+                          />
+                        </div>
+                        <div className="md:col-span-1 flex items-end">
+                           <Button 
+                            type="button" 
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={() => removeQualification(idx)}
+                            className="h-11 w-11 hover:bg-red-50 hover:text-red-600 shrink-0 mb-0.5"
+                           >
+                              <Trash2 className="w-4 h-4" />
+                           </Button>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-10 border-2 border-dashed border-slate-100 rounded-[2rem]">
+                       <GraduationCap className="w-10 h-10 text-slate-200 mx-auto mb-3" />
+                       <p className="text-sm font-bold text-slate-400">No qualifications added yet.</p>
+                       <Button 
+                        type="button" 
+                        variant="link" 
+                        onClick={addQualification}
+                        className="text-red-600 font-black text-xs uppercase"
+                       >
+                         Add your first achievement
+                       </Button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-50">
                    <div className="space-y-2">
-                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Highest Degree</Label>
-                      <Input
-                        value={formData.academicInfo.highestDegree}
-                        onChange={(e) => updateNestedField('academicInfo', 'highestDegree', e.target.value)}
-                        placeholder="Ph.D. in Computer Science"
-                        className="rounded-xl h-12 font-bold"
+                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Research Interests (Comma separated)</Label>
+                      <Textarea
+                        value={formData.academicInfo.researchInterests?.join(', ')}
+                        onChange={(e) => updateNestedField('academicInfo', 'researchInterests', e.target.value.split(',').map(s => s.trim()))}
+                        placeholder="e.g. Artificial Intelligence, Machine Learning, Data Science"
+                        className="rounded-xl border-slate-200 h-24"
                       />
                    </div>
                    <div className="space-y-2">
-                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Alma Mater</Label>
+                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Key Publications (One per line)</Label>
+                      <Textarea
+                        value={formData.academicInfo.publications?.join('\n')}
+                        onChange={(e) => updateNestedField('academicInfo', 'publications', e.target.value.split('\n').filter(s => s.trim()))}
+                        placeholder="e.g. Smith J. (2023). The future of AI..."
+                        className="rounded-xl border-slate-200 h-24"
+                      />
+                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-50">
+                   <div className="space-y-2">
+                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Highest Degree (Legacy)</Label>
+                      <Input
+                        value={formData.academicInfo.highestDegree}
+                        onChange={(e) => updateNestedField('academicInfo', 'highestDegree', e.target.value)}
+                        placeholder="PhD Computer Science"
+                        className="rounded-xl border-slate-200 h-12"
+                      />
+                   </div>
+                   <div className="space-y-2">
+                      <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Alma Mater (Legacy)</Label>
                       <Input
                         value={formData.academicInfo.almaMater}
                         onChange={(e) => updateNestedField('academicInfo', 'almaMater', e.target.value)}
-                        placeholder="University of Oxford"
-                        className="rounded-xl h-12"
+                        placeholder="Oxford University"
+                        className="rounded-xl border-slate-200 h-12"
                       />
                    </div>
                 </div>
