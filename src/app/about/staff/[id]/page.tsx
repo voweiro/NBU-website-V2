@@ -14,7 +14,8 @@ import {
   Calendar,
   Award,
   MapPin,
-  ClipboardList
+  ClipboardList,
+  Phone
 } from 'lucide-react';
 
 import { useGetStaffByIdQuery } from '@/store/services/staffService';
@@ -130,6 +131,53 @@ export default function StaffProfilePage() {
                   )}
                </div>
             </div>
+
+            {/* Contact Information */}
+            {(staff.personalInfo?.contactEmail || staff.personalInfo?.phone || staff.personalInfo?.address) && (
+            <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm space-y-6">
+               <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-slate-50 pb-4">Contact Information</h4>
+               <div className="space-y-4">
+                  {staff.personalInfo?.contactEmail && (
+                    <div className="flex items-center gap-4 group">
+                       <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-[#e62627] group-hover:bg-[#e62627] group-hover:text-white transition-colors">
+                          <Mail className="w-5 h-5" />
+                       </div>
+                       <div className="flex flex-col">
+                          <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">Office Email</span>
+                          <a href={`mailto:${staff.personalInfo.contactEmail}`} className="text-sm font-bold text-slate-800 leading-tight hover:text-red-600 transition-colors">
+                             {staff.personalInfo.contactEmail}
+                          </a>
+                       </div>
+                    </div>
+                  )}
+                  {staff.personalInfo?.phone && (
+                    <div className="flex items-center gap-4 group">
+                       <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-slate-200 transition-colors">
+                          <Phone className="w-5 h-5" />
+                       </div>
+                       <div className="flex flex-col">
+                          <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">Direct Line</span>
+                          <a href={`tel:${staff.personalInfo.phone}`} className="text-sm font-bold text-slate-800 leading-tight hover:text-slate-600 transition-colors">
+                             {staff.personalInfo.phone}
+                          </a>
+                       </div>
+                    </div>
+                  )}
+                  {staff.personalInfo?.address && (
+                    <div className="flex items-center gap-4 group">
+                       <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                          <MapPin className="w-5 h-5" />
+                       </div>
+                       <div className="flex flex-col">
+                          <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">Office Location</span>
+                          <span className="text-sm font-bold text-slate-800 leading-tight">{staff.personalInfo.address}</span>
+                       </div>
+                    </div>
+                  )}
+               </div>
+            </div>
+            )}
+            
           </div>
 
           {/* Right Side: Detailed Profile */}

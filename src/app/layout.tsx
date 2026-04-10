@@ -4,6 +4,7 @@ import "@/styles/globals.css";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import StoreProvider from "@/components/StoreProvider";
+import AdmissionDisclaimerModal from "@/components/shared/AdmissionDisclaimerModal";
 import { Inter, Outfit } from "next/font/google";
 
 const inter = Inter({
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${outfit.variable} font-inter antialiased`}>
         <StoreProvider>
+          <AdmissionDisclaimerModal />
           <Navbar />
           {children}
           <Footer />
