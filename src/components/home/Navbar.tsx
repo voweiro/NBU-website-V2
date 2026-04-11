@@ -127,7 +127,7 @@ export default function Navbar() {
     ],
     academics: [
       {
-        href: "/academics/faculties",
+        href: "#",
         label: "Faculties",
         subItems: [
           {
@@ -180,7 +180,7 @@ export default function Navbar() {
     );
   };
 
-  if (pathname.startsWith('/admin')) {
+  if (pathname.startsWith("/admin")) {
     return null;
   }
 
