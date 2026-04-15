@@ -1,14 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  ChevronDown, 
-  Cpu, 
-  Briefcase, 
-  Stethoscope, 
-  Scale,
-  CheckCircle2,
-  Info
+import {
+  ChevronDown,
+  Cpu,
+  Briefcase,
+  Stethoscope,
+  Scale
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,104 +15,85 @@ const SchoolsRequirements = () => {
 
   const schools = [
     {
-      id: "engineering",
-      title: "Faculty of Engineering",
-      icon: Cpu,
+      id: "law",
+      title: "Faculty of Law",
+      icon: Scale,
+      degree: "LL.B",
       requirements: [
-        "Bachelor's degree from an accredited institution",
-        "Minimum GPA of 3.0 on a 4.0 scale",
-        "Official transcripts from all institutions attended",
-        "Two letters of recommendation",
-        "Personal statement (500-750 words)",
-        "Resume or curriculum vitae"
+        "Five O/Level credit passes to include English Language, Literature in English and two other Arts or Social Science subjects, with at least a pass in Mathematics."
       ],
-      additional: [
-        "Teaching certification (for education programs)",
-        "Relevant work experience preferred",
-        "Interview may be required for select programs"
-      ]
-    },
-    {
-      id: "business",
-      title: "Faculty of Business and Management Sciences",
-      icon: Briefcase,
-      requirements: [
-        "Bachelor's degree from an accredited institution",
-        "Minimum GPA of 3.25 on a 4.0 scale",
-        "GMAT or GRE scores (minimum 500 GMAT or 300 GRE)",
-        "Official transcripts from all institutions attended",
-        "Three letters of recommendation",
-        "Personal statement and career goals essay",
-        "Professional resume"
-      ],
-      additional: [
-        "2+ years of professional work experience",
-        "Leadership experience",
-        "Quantitative coursework background"
-      ]
+      utme: "UTME subjects to include Literature in English and two other Arts or Social Science subjects."
     },
     {
       id: "computing",
-      title: "Faculty of Computing And Information Technology",
+      title: "Faculty of Computing and Information Technology",
       icon: Cpu,
-      requirements: [
-        "Bachelor's degree in relevant field from accredited institution",
-        "Minimum GPA of 3.0 on a 4.0 scale",
-        "GRE scores required (minimum 300 combined)",
-        "Official transcripts from all institutions attended",
-        "Three letters of recommendation from sources",
-        "Statement of purpose",
-        "Resume highlighting technical experience"
+      degree: "B.SC",
+      programs: [
+        "Data Science",
+        "Information Technology",
+        "Computer Science",
+        "Software Engineering",
+        "Cyber Security"
       ],
-      prerequisites: [
-        "Mathematics through Calculus II",
-        "Statistics or probability course",
-        "Programming experience (language varies by program)",
-        "Laboratory science courses"
-      ]
+      requirements: [
+        "Five O/Level credit passes to include English Language, Mathematics, Physics and two other Science subjects."
+      ],
+      utme: "UTME subjects to include Mathematics, Physics and one other Science subject."
     },
     {
       id: "health",
       title: "College of Health Sciences",
       icon: Stethoscope,
-      requirements: [
-        "Bachelor's degree with strong science background",
-        "Minimum GPA of 3.5 on a 4.0 scale",
-        "MCAT scores (500) or GRE scores (310)",
-        "Official transcripts from all institutions attended",
-        "Three letters of recommendation (science faculty)",
-        "Personal statement",
-        "Research experience strongly preferred"
+      degree: "B.SC",
+      programs: [
+        "MBBS Medicine & Surgery",
+        "B.NSc Nursing Science",
+        "B.MLS Medical Laboratory Science"
       ],
-      coursework: [
-        "General Chemistry with lab (2 semesters)",
-        "Organic Chemistry with lab (2 semesters)",
-        "Biology with lab (2 semesters)",
-        "Physics with lab (2 semesters)",
-        "Biochemistry",
-        "Mathematics through Calculus"
-      ]
+      requirements: [
+        "Five O/Level credit passes to include English Language, Mathematics, Physics, Chemistry, and Biology."
+      ],
+      utme: "The NBU prefers Physics/Mathematics, Chemistry and Biology."
     },
     {
-      id: "law",
-      title: "Faculty of Law",
-      icon: Scale,
-      requirements: [
-        "Bachelor's degree from an accredited institution",
-        "Minimum GPA of 3.0 on a 4.0 scale",
-        "LSAT scores (JD) or GRE scores (Graduate)",
-        "Official transcripts from all institutions attended",
-        "Two to three letters of recommendation",
-        "Personal statement",
-        "Resume highlighting relevant experience"
+      id: "management",
+      title: "Faculty of Management and Social Sciences",
+      icon: Briefcase,
+      degree: "B.SC",
+      programs: [
+        "Accounting",
+        "Marketing",
+        "Business Administration",
+        "Public Administration",
+        "Entrepreneurship Studies",
+        "Political Science",
+        "Mass Communication",
+        "International Relations & Diplomacy",
+        "Finance & Banking",
+        "Economics"
       ],
-      additional: [
-        "Work experience in law, or security fields",
-        "Volunteer experience in community service",
-        "Leadership positions",
-        "Strong writing and analytical skills"
-      ]
+      requirements: [
+        "Five O/Level credit passes to include English Language, Mathematics, Economics and two other Arts or Social Science subjects; except for Political Science which requires Government or History in place of Economics and Public Administration which requires Government or Civic Education or History in place of Economics."
+      ],
+      utme: "UTME subjects to include all relevant subjects as specified by JAMB."
     },
+    {
+      id: "engineering",
+      title: "Faculty of Engineering",
+      icon: Cpu,
+      degree: "B.Eng.",
+      programs: [
+        "Electrical & Electronics Engineering",
+        "Mechatronics Engineering",
+        "Computer Engineering",
+        "Information & Communication Engineering"
+      ],
+      requirements: [
+        "Five O/Level credit passes to include English Language, Mathematics, Physics, Chemistry, and Biology/Geography/any other Science subject."
+      ],
+      utme: "The NBU prefers Physics, Mathematics and Chemistry."
+    }
   ];
 
   const toggleSection = (id: string) => {
@@ -183,51 +162,62 @@ const SchoolsRequirements = () => {
 
               <AnimatePresence>
                 {openSection === school.id && (
-                  <motion.div
+                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.4, ease: "circOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="px-8 pb-8 pt-2">
-                       <div className="grid md:grid-cols-2 gap-10">
-                          {/* Main Requirements */}
-                          <div>
+                    <div className="px-8 pb-8 pt-2 border-t border-slate-50">
+                       <div className="grid md:grid-cols-12 gap-10">
+                          {/* Programmes Column */}
+                          <div className="md:col-span-4">
                             <div className="flex items-center gap-2 mb-6">
-                               <CheckCircle2 className="w-4 h-4 text-[#e62627]" />
-                               <h4 className="text-sm font-black uppercase tracking-widest text-[#e62627]">Core Requirements</h4>
+                               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Programmes</h4>
                             </div>
-                            <ul className="space-y-4">
-                              {school.requirements.map((req, i) => (
-                                <li key={i} className="flex gap-4 group/item">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-slate-200 mt-2.5 group-hover/item:bg-[#e62627] transition-colors flex-shrink-0" />
-                                  <span className="text-slate-600 font-bold text-sm leading-relaxed">{req}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            <div className="space-y-4">
+                              <h5 className="text-2xl font-black text-slate-900 group-hover:text-[#e62627] transition-colors">
+                                {school.degree}
+                              </h5>
+                              {school.programs && (
+                                <ul className="space-y-2">
+                                  {school.programs.map((prog, i) => (
+                                    <li key={i} className="flex items-center gap-3">
+                                      <div className="w-1 h-1 rounded-full bg-slate-300" />
+                                      <span className="text-sm font-bold text-slate-600">{prog}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                              {school.id === "law" && (
+                                <p className="text-xs font-bold text-slate-400 italic leading-relaxed">
+                                  Cras faucibus nunc consequat pulvinar vivamus bibendum a sed egestas vestibulum nunc mattis quis velit diam.
+                                </p>
+                              )}
+                            </div>
                           </div>
-
-                          {/* Secondary Sections */}
-                          <div className="p-8 bg-white rounded-3xl border border-slate-100">
-                             {(school.additional || school.prerequisites || school.coursework) && (
-                               <>
-                                 <div className="flex items-center gap-2 mb-6">
-                                    <Info className="w-4 h-4 text-blue-600" />
-                                    <h4 className="text-sm font-black uppercase tracking-widest text-slate-900">
-                                      {school.additional ? "Additional Info" : school.prerequisites ? "Prerequisites" : "Coursework"}
-                                    </h4>
-                                 </div>
-                                 <ul className="space-y-4">
-                                   {(school.additional || school.prerequisites || school.coursework)?.map((item, i) => (
-                                     <li key={i} className="flex gap-4">
-                                       <span className="text-xs font-black text-slate-400">0{i+1}</span>
-                                       <span className="text-slate-500 font-semibold text-sm leading-relaxed">{item}</span>
-                                     </li>
-                                   ))}
-                                 </ul>
-                               </>
-                             )}
+ 
+                          {/* Requirements Column */}
+                          <div className="md:col-span-8">
+                            <div className="flex items-center gap-2 mb-6">
+                               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#e62627]">Specific Entry Requirement</h4>
+                            </div>
+                            <div className="space-y-6">
+                              {school.requirements.map((req, i) => (
+                                <p key={i} className="text-slate-600 font-bold text-sm leading-relaxed">
+                                  {req}
+                                </p>
+                              ))}
+                              {school.utme && (
+                                <div className="p-6 bg-red-50/50 rounded-2xl border border-red-100/50">
+                                   <p className="text-xs font-bold text-[#e62627] leading-relaxed">
+                                      <span className="uppercase tracking-widest mr-2">UTME Note:</span>
+                                      {school.utme}
+                                   </p>
+                                </div>
+                              )}
+                            </div>
                           </div>
                        </div>
                     </div>
@@ -237,6 +227,25 @@ const SchoolsRequirements = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Fill the Form CTA */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="mt-20 p-12 bg-slate-50 border border-slate-100 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+        >
+          <div>
+            <h3 className="text-3xl font-black text-slate-900 mb-2">Click the Link to get Started</h3>
+            <p className="text-sm font-bold text-slate-500">Ready to join NBU? Begin your journey today.</p>
+          </div>
+          <button 
+            onClick={() => window.location.href = "https://nbunet.nbu.edu.ng/Account/login"}
+            className="px-8 py-5 bg-white text-[#e62627] border border-slate-100 rounded-2xl text-xs font-black uppercase tracking-widest shadow-sm hover:shadow-xl hover:bg-[#e62627] hover:text-white transition-all duration-300"
+          >
+            Fill the Form
+          </button>
+        </motion.div>
       </div>
     </section>
   );

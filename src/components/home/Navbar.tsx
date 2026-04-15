@@ -150,7 +150,7 @@ export default function Navbar() {
     ],
     admissions: [
       { href: "/admission/undergraduate", label: "Undergraduate" },
-      { href: "/admission/postgraduate", label: "Postgraduate" },
+      { href: "#", label: "Postgraduate" },
       { href: "/admission/tuition-fee", label: "Tuition Fee" },
     ],
     resources: [
