@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Target, Eye } from "lucide-react";
-import tuition from "@/asserts/vc.jpg";
+import tuition from "@/asserts/new-vc.jpeg";
 
 const History = () => {
   return (

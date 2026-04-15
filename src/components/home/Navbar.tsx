@@ -156,10 +156,11 @@ export default function Navbar() {
     resources: [
       { href: "https://vle.nbu.edu.ng/", label: "NBU-LMS" },
       { href: "/resources/academic-calendar", label: "Academic Calendar" },
-      { href: "/resources/faq", label: "FAQ" },
       { href: "/news", label: "News & Updates" },
       { href: "/resources/nbulletin", label: "N-Bulletin" },
+      { href: "/resources/faq", label: "FAQ" },
       { href: "/resources/nbu-statistics", label: "NBU Statistics" },
+      { href: "https://bs.nbu.edu.ng/", label: "NBU Business School" },
       { href: "/library", label: "Library" },
     ],
   };
@@ -188,9 +189,9 @@ export default function Navbar() {
     <>
       <nav
         ref={navRef}
-        className="fixed top-0 lg:top-4 left-0 lg:left-1/2 lg:-translate-x-1/2 w-full lg:w-[80%] z-50 rounded-none lg:rounded-[2rem] border-b lg:border border-slate-100 py-3 bg-white/95 backdrop-blur-md shadow-xl"
+        className="fixed top-0 lg:top-4 left-0 lg:left-1/2 lg:-translate-x-1/2 w-full lg:w-[98%] xl:w-full xl:top-0 xl:rounded-none xl:left-0 xl:translate-x-0 2xl:left-1/2 2xl:-translate-x-1/2 2xl:w-[90%] 2xl:top-4 2xl:rounded-[2rem] z-50 border-b lg:border border-slate-100 py-3 bg-white/95 backdrop-blur-md shadow-xl transition-all duration-500"
       >
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div className="max-w-screen-2xl mx-auto px-2 lg:px-4 xl:px-2">
           <div className="flex justify-between items-center relative">
             {/* Logo Section */}
             <Link
@@ -202,20 +203,20 @@ export default function Navbar() {
                 <Image
                   src={logo}
                   alt="NBU Logo"
-                  width={100}
-                  height={100}
-                  className="h-20 w-auto lg:h-22 relative"
+                  width={70}
+                  height={70}
+                  className="h-10 w-auto lg:h-12 xl:h-14 2xl:h-22 relative"
                   priority
                 />
               </div>
             </Link>
 
             {/* Centered Desktop Navigation */}
-            <div className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center gap-2">
-              <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-900/5 drop-shadow-sm">
+            <div className="hidden xl:flex flex-1 justify-center items-center px-4">
+              <div className="flex items-center gap-1 xl:gap-2 p-1 rounded-2xl bg-slate-900/5 drop-shadow-sm">
                 <Link
                   href="/"
-                  className={`flex items-center px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-200 relative group truncate ${
+                  className={`flex items-center px-3 xl:px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative group truncate ${
                     isActiveLink("/")
                       ? "text-[#e62627]"
                       : "text-slate-700 hover:text-slate-950"
@@ -238,7 +239,7 @@ export default function Navbar() {
                     onMouseLeave={handleMouseLeave}
                   >
                     <button
-                      className={`flex items-center px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-200 capitalize relative ${
+                      className={`flex items-center px-3 xl:px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 capitalize relative whitespace-nowrap ${
                         isActiveDropdown(key)
                           ? "text-[#e62627]"
                           : "text-slate-700 hover:text-slate-950"
@@ -341,10 +342,10 @@ export default function Navbar() {
                     </AnimatePresence>
                   </div>
                 ))}
-
+ 
                 <Link
                   href="https://payment-portal.nbu.edu.ng/"
-                  className={`flex items-center px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
+                  className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
                     isActiveLink("https://payment-portal.nbu.edu.ng/")
                       ? "text-[#e62627]"
                       : "text-slate-700 hover:text-slate-950"
@@ -358,10 +359,10 @@ export default function Navbar() {
                     />
                   )}
                 </Link>
-
+ 
                 <Link
                   href="/campus-life"
-                  className={`flex items-center px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
+                  className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
                     isActiveLink("/campus-life")
                       ? "text-[#e62627]"
                       : "text-slate-700 hover:text-slate-950"
@@ -375,10 +376,10 @@ export default function Navbar() {
                     />
                   )}
                 </Link>
-
+ 
                 <Link
                   href="/contact"
-                  className={`flex items-center px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
+                  className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
                     isActiveLink("/contact")
                       ? "text-[#e62627]"
                       : "text-slate-700 hover:text-slate-950"
@@ -396,7 +397,7 @@ export default function Navbar() {
             </div>
 
             {/* Right Section: Search & CTA */}
-            <div className="flex items-center gap-4 z-10">
+            <div className="flex items-center gap-3 xl:gap-4 z-10 shrink-0">
               <button
                 onClick={toggleSearch}
                 className="hidden md:flex p-2.5 rounded-xl transition-all duration-300 hover:bg-slate-100 text-slate-600"
