@@ -161,7 +161,7 @@ export default function Navbar() {
       { href: "/resources/faq", label: "FAQ" },
       { href: "/resources/nbu-statistics", label: "NBU Statistics" },
       { href: "https://bs.nbu.edu.ng/", label: "NBU Business School" },
-      { href: "/library", label: "Library" },
+      { href: "#", label: "Library" },
     ],
   };
 
