@@ -146,7 +146,7 @@ export default function Navbar() {
           { href: "/academics/faculties/law", label: "Law" },
         ],
       },
-      { href: "/academics/programs", label: "Programs" },
+      { href: "#", label: "Programs" },
     ],
     admissions: [
       { href: "/admission/undergraduate", label: "Undergraduate" },
