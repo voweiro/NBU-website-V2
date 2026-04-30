@@ -240,7 +240,7 @@ const SchoolsRequirements = () => {
             <p className="text-sm font-bold text-slate-500">Ready to join NBU? Begin your journey today.</p>
           </div>
           <button 
-            onClick={() => window.location.href = "https://nbunet.nbu.edu.ng/Account/login"}
+            onClick={() => window.location.href = "https://application.nbu.edu.ng"}
             className="px-8 py-5 bg-white text-[#e62627] border border-slate-100 rounded-2xl text-xs font-black uppercase tracking-widest shadow-sm hover:shadow-xl hover:bg-[#e62627] hover:text-white transition-all duration-300"
           >
             Fill the Form
