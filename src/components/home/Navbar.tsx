@@ -407,7 +407,7 @@ export default function Navbar() {
               </button>
 
               <Link
-                href="https://nbunet.nbu.edu.ng/Account/login"
+                href="https://application.nbu.edu.ng"
                 className="px-6 py-3 bg-[#e62627] text-white rounded-xl text-sm font-black uppercase tracking-wider shadow-[0_10px_20px_-5px_rgba(230,38,39,0.3)] hover:shadow-[0_15px_30px_-5px_rgba(230,38,39,0.4)] hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap hidden sm:block"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -647,7 +647,7 @@ export default function Navbar() {
                 {/* CTA in Sidebar */}
                 <div className="mt-8 pt-8 border-t border-white/10">
                   <Link
-                    href="https://nbunet.nbu.edu.ng/Account/login"
+                    href="https://application.nbu.edu.ng"
                     target="_blank"
                     className="block w-full py-4 bg-[#e62627] text-white rounded-xl text-center text-xs font-black uppercase tracking-widest shadow-lg shadow-red-600/20 active:scale-95 transition-transform"
                     onClick={closeMobileMenu}
