@@ -9,7 +9,7 @@ const features = [
     icon: <Wallet className="w-8 h-8" />,
     title: "Tuition & Fees",
     description: "Explore our flexible tuition structures and financial aid programs designed to make world-class education accessible.",
-    link: "/admission/tuition-fee",
+    link: "#",
     accent: "bg-blue-500"
   },
   {
@@ -23,7 +23,7 @@ const features = [
     icon: <GraduationCap className="w-8 h-8" />,
     title: "Apply to NBU",
     description: "Begin your transformation. Join a community of future leaders and innovators at Nigerian British University.",
-    link: "https://nbunet.nbu.edu.ng/Account/login",
+    link: "https://application.nbu.edu.ng",
     accent: "bg-amber-500"
   },
 ];
