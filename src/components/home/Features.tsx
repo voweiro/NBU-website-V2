@@ -9,7 +9,7 @@ const features = [
     icon: <Wallet className="w-8 h-8" />,
     title: "Tuition & Fees",
     description: "Explore our flexible tuition structures and financial aid programs designed to make world-class education accessible.",
-    link: "#",
+    link: "/admission/tuition-fee",
     accent: "bg-blue-500"
   },
   {

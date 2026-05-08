@@ -151,7 +151,7 @@ export default function Navbar() {
     admissions: [
       { href: "/admission/undergraduate", label: "Undergraduate" },
       { href: "#", label: "Postgraduate" },
-      { href: "#", label: "Tuition Fee" },
+      { href: "/admission/tuition-fee", label: "Tuition Fee" },
     ],
     resources: [
       { href: "https://vle.nbu.edu.ng/", label: "NBU-LMS" },

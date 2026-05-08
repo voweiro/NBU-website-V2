@@ -29,13 +29,10 @@ const TuitionFeesTable = () => {
     { programme: "Computing & IT", acceptance: "40,000", tuition: "1,100,000", development: "100,000", accommodation: "650,000", other: "656,000", totalNew: "2,526,000", totalReturning: "2,486,000" },
     { programme: "Management & Social Science", acceptance: "40,000", tuition: "900,000", development: "100,000", accommodation: "650,000", other: "576,000", totalNew: "2,266,000", totalReturning: "2,226,000" },
     { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,204,000", development: "100,000", accommodation: "650,000", other: "956,000", totalNew: "3,950,000", totalReturning: "3,910,000" },
-    { programme: "Biochemistry", acceptance: "4,000", tuition: "1,249,311", development: "100,000", accommodation: "650,000", other: "656,000", totalNew: "2,659,311", totalReturning: "2,655,311" },
-  ];
+  ]
 
   const medicalData = [
     { programme: "Medicine & Surgery", l100: "2,850,000", l200: "2,650,000", l300: "2,450,000", l400: "2,250,000" },
-    { programme: "Dentistry", l100: "2,400,000", l200: "2,200,000", l300: "2,000,000", l400: "1,800,000" },
-    { programme: "Pharmacy", l100: "1,950,000", l200: "1,750,000", l300: "1,550,000", l400: "1,350,000" },
     { programme: "Nursing", l100: "1,650,000", l200: "1,450,000", l300: "1,250,000", l400: "1,050,000" },
   ];
 
