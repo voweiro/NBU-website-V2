@@ -29,7 +29,7 @@ const footerLinks = [
     links: [
       {
         name: "Student Portal",
-        href: "https://nbunet.nbu.edu.ng/Account/logins",
+        href: "https://mynbu.nbu.edu.ng/login",
       },
       { name: "E-Library", href: "#" },
       { name: "News & Events", href: "#" },
