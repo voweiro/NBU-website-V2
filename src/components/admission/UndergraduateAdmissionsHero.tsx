@@ -62,7 +62,7 @@ const UndergraduateAdmissionsHero: React.FC<UndergraduateAdmissionsHeroProps> = 
               className="inline-block"
             >
               <span className="px-6 py-2 bg-[#e62627]/10 backdrop-blur-xl border border-[#e62627]/20 rounded-full text-[#e62627] font-black uppercase tracking-[0.4em] text-[10px] md:text-xs">
-                Admissions 2024/2025
+                Admissions 2026/2027
               </span>
             </motion.div>
           </div>
