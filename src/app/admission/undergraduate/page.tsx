@@ -16,9 +16,9 @@ export default function Undergraduate() {
           mainHeading="Undergraduate Admissions"
           subheading="Begin your academic journey with us"
           primaryButtonText="Apply Now"
-          primaryButtonAction={() => router.push("/https://application.nbu.edu.ng")}
+          primaryButtonAction={() => router.push("https://application.nbu.edu.ng/")}
           secondaryButtonText="Learn More"
-          secondaryButtonAction={() => router.push("/programs")}
+          secondaryButtonAction={() => router.push("#")}
         />
         <SchoolsRequirements />
       </main>
