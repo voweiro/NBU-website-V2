@@ -74,7 +74,7 @@ export default function ITComputingFacultyPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://nbunet.nbu.edu.ng/Account/login"
+              href="https://application.nbu.edu.ng/"
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 bg-[#e62627] text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-xl shadow-red-600/20 hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto"
