@@ -192,7 +192,7 @@ const SchoolsRequirements = () => {
                               )}
                               {school.id === "law" && (
                                 <p className="text-xs font-bold text-slate-400 italic leading-relaxed">
-                                  Cras faucibus nunc consequat pulvinar vivamus bibendum a sed egestas vestibulum nunc mattis quis velit diam.
+                                  Candidates should confirm all subject combinations with the current JAMB brochure.
                                 </p>
                               )}
                             </div>
