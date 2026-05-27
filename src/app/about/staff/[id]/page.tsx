@@ -77,13 +77,19 @@ export default function StaffProfilePage() {
                animate={{ opacity: 1, scale: 1 }}
                className="relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-200 shadow-2xl shadow-slate-200/50 group"
             >
-               <Image 
-                  src={resolveImageUrl(staff.image)}
-                  alt={staff.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-1000"
-                  priority
-               />
+               {staff.image ? (
+                 <Image 
+                    src={resolveImageUrl(staff.image)}
+                    alt={staff.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                    priority
+                 />
+               ) : (
+                 <div className="flex h-full w-full items-center justify-center bg-slate-900 text-white">
+                   <UserCircle2 className="h-24 w-24 opacity-80" />
+                 </div>
+               )}
                <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-slate-900 to-transparent pt-20">
                   <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#e62627] mb-2 block">
                     {staff.type === 'ACADEMIC' ? 'NBU Academic' : 'NBU Administrative'}

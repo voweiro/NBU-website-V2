@@ -238,12 +238,20 @@ function StaffCard({ member }: { member: StaffMember }) {
       className="group bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-slate-200/60 transition-all duration-500 overflow-hidden flex flex-col h-full"
     >
       <div className="relative h-72 overflow-hidden bg-slate-950">
-         <Image 
-            src={resolveImageUrl(member.image)} 
-            alt={member.name}
-            fill
-            className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
-         />
+         {member.image ? (
+           <Image 
+              src={resolveImageUrl(member.image)} 
+              alt={member.name}
+              fill
+              className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+           />
+         ) : (
+           <div className="flex h-full w-full items-center justify-center bg-slate-900 text-white">
+             <span className="text-7xl font-black uppercase tracking-tight">
+               {member.name.charAt(0)}
+             </span>
+           </div>
+         )}
          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
          
          <div className="absolute top-4 right-4">

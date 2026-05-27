@@ -75,6 +75,10 @@ export const staffApi = apiSlice.injectEndpoints({
       query: (body) => ({ url: '/staff', method: 'POST', body }),
       invalidatesTags: ['Staff'],
     }),
+    submitStaffProfile: builder.mutation<StaffMember, Partial<StaffMember>>({
+      query: (body) => ({ url: '/staff/submit', method: 'POST', body }),
+      invalidatesTags: ['Staff'],
+    }),
     updateStaff: builder.mutation<StaffMember, { id: string } & Partial<StaffMember>>({
       query: ({ id, ...body }) => ({ url: `/staff/${id}`, method: 'PUT', body }),
       invalidatesTags: ['Staff'],
@@ -90,6 +94,7 @@ export const {
   useGetStaffQuery,
   useGetStaffByIdQuery,
   useCreateStaffMutation,
+  useSubmitStaffProfileMutation,
   useUpdateStaffMutation,
   useDeleteStaffMutation,
 } = staffApi;

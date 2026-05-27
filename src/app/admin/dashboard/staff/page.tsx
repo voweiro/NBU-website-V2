@@ -24,7 +24,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Pencil, Trash2, Filter, UserCog } from 'lucide-react';
+import { Loader2, Plus, Pencil, Trash2, Filter, UserCog, ExternalLink } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import Link from 'next/link';
 import { resolveImageUrl } from '@/lib/utils';
@@ -56,6 +56,12 @@ export default function StaffPage() {
           <p className="text-sm text-slate-400">Manage digital profiles for university personnel</p>
         </div>
         <div className="flex items-center gap-3">
+           <Link href="/staff-submission" target="_blank" rel="noopener noreferrer">
+             <Button variant="outline" className="border-slate-200 bg-white text-slate-600 hover:text-red-700 font-black uppercase tracking-widest text-[10px] px-4 h-11 rounded-xl">
+               <ExternalLink className="w-4 h-4 mr-2" />
+               Submission Link
+             </Button>
+           </Link>
            <div className="flex items-center gap-2 bg-white border border-slate-100 rounded-xl px-2">
              <Filter className="w-3.5 h-3.5 text-slate-400 ml-1" />
              <Select value={filterType} onValueChange={(v) => setFilterType(v as typeof filterType)}>
