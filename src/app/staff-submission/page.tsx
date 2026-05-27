@@ -18,6 +18,13 @@ type Qualification = {
   year: string;
 };
 
+type SubmissionErrorResponse = {
+  data?: {
+    error?: string;
+    details?: Record<string, string>;
+  };
+};
+
 const emptyQualification: Qualification = {
   degree: '',
   institution: '',
@@ -33,6 +40,7 @@ export default function StaffSubmissionPage() {
   const [submittedName, setSubmittedName] = useState('');
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
+    inviteToken: '',
     name: '',
     position: '',
     image: '',
@@ -140,6 +148,7 @@ export default function StaffSubmissionPage() {
       image: '',
       bio: '',
       type: 'ACADEMIC',
+      inviteToken: '',
       facultyId: '',
       departmentId: '',
       unitId: '',
@@ -179,6 +188,7 @@ export default function StaffSubmissionPage() {
     }
 
     const payload = {
+      inviteToken: formData.inviteToken.trim(),
       name: formData.name.trim(),
       position: formData.position.trim(),
       image: formData.image.trim(),
@@ -224,8 +234,16 @@ export default function StaffSubmissionPage() {
       setSubmittedName(createdStaff.name);
       resetForm();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch {
-      setError('We could not submit your information. Please check the form and try again.');
+    } catch (submissionError: unknown) {
+      const response = submissionError as SubmissionErrorResponse;
+      const details = response.data?.details;
+      const message = response.data?.error;
+      const firstDetail = details && typeof details === 'object' ? Object.values(details)[0] : null;
+      setError(
+        typeof firstDetail === 'string'
+          ? firstDetail
+          : message || 'We could not submit your information. Please check the form and try again.'
+      );
     }
   };
 
@@ -261,6 +279,21 @@ export default function StaffSubmissionPage() {
 
         <form onSubmit={handleSubmit} className="overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-xl shadow-slate-200/60">
           <div className="space-y-10 p-6 md:p-10">
+            <section className="space-y-6">
+              <SectionHeader label="00" title="Invite Verification" />
+              <Field label="Invite Token" required>
+                <Input
+                  required
+                  value={formData.inviteToken}
+                  onChange={(event) => updateField('inviteToken', event.target.value)}
+                  placeholder="Enter the token shared by the university"
+                  className="h-12 rounded-xl font-mono uppercase tracking-wider"
+                />
+              </Field>
+            </section>
+
+            <div className="border-t border-slate-100" />
+
             <section className="space-y-6">
               <SectionHeader label="01" title="Basic Information" />
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

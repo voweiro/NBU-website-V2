@@ -58,6 +58,10 @@ export interface StaffQuery {
   unitId?: string;
 }
 
+export type StaffSubmissionPayload = Partial<StaffMember> & {
+  inviteToken: string;
+};
+
 export const staffApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getStaff: builder.query<StaffMember[], StaffQuery>({
@@ -75,7 +79,7 @@ export const staffApi = apiSlice.injectEndpoints({
       query: (body) => ({ url: '/staff', method: 'POST', body }),
       invalidatesTags: ['Staff'],
     }),
-    submitStaffProfile: builder.mutation<StaffMember, Partial<StaffMember>>({
+    submitStaffProfile: builder.mutation<StaffMember, StaffSubmissionPayload>({
       query: (body) => ({ url: '/staff/submit', method: 'POST', body }),
       invalidatesTags: ['Staff'],
     }),
