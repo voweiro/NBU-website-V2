@@ -690,7 +690,7 @@ const TuitionFeesTable = () => {
 
         {/* Global Disclaimer */}
         <div className="mt-20 text-center">
-          <p className="text-[#e62627] text-[10px] font-black leading-relaxed italic uppercase max-w-2xl mx-auto">
+          <p className="text-[#e62627] text-xs md:text-sm font-black leading-relaxed italic uppercase max-w-3xl mx-auto">
             * All fees are subject to change by the university management
             without prior notification. Please ensure all payments are verified
             through official channels.
