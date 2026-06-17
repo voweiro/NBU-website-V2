@@ -245,10 +245,10 @@ const TuitionFeesTable = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 border-l-8 border-l-blue-600"
+              className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 border-l-8 border-l-slate-700"
             >
               <div className="flex items-center gap-6 mb-8">
-                <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600">
                   <FileText className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-black text-slate-900">Terms & Conditions</h3>
@@ -261,9 +261,9 @@ const TuitionFeesTable = () => {
                   "A Late Registration Fee of ₦200,000.00 (Two Hundred Thousand naira) will be charged after the 3rd week of the semester.",
                   "All outstanding fees must be paid before the beginning of a new session if any."
                 ].map((term, idx) => (
-                  <li key={idx} className="flex gap-4 text-[10px] md:text-xs font-bold text-slate-500 leading-relaxed">
-                    <span className="shrink-0 w-5 h-5 bg-slate-50 rounded-full flex items-center justify-center text-[10px] font-black text-slate-400">{String.fromCharCode(97 + idx)}</span>
-                    {term}
+                  <li key={idx} className="flex gap-4 text-xs md:text-sm font-bold text-slate-500 leading-relaxed">
+                    <span className="shrink-0 w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-xs font-black text-slate-400">{String.fromCharCode(97 + idx)}</span>
+                    <span>{term}</span>
                   </li>
                 ))}
               </ul>
@@ -277,15 +277,15 @@ const TuitionFeesTable = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-slate-900 p-10 md:p-12 rounded-[3.5rem] shadow-2xl shadow-slate-900/10 text-white border-l-8 border-l-cyan-400"
+              className="bg-slate-900 p-10 md:p-12 rounded-[3.5rem] shadow-2xl shadow-slate-900/10 text-white border-l-8 border-l-[#e62627]"
             >
               <div className="flex items-center gap-6 mb-8">
-                <div className="w-14 h-14 bg-cyan-400/10 rounded-2xl flex items-center justify-center text-cyan-400">
+                <div className="w-14 h-14 bg-[#e62627]/10 rounded-2xl flex items-center justify-center text-[#e62627]">
                   <ClipboardList className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-black italic">Programme Notes</h3>
               </div>
-              <p className="text-slate-400 text-xs font-black uppercase tracking-widest mb-8">Programme-specific charges not captured in school fees:</p>
+              <p className="text-slate-300 text-xs md:text-sm font-bold uppercase tracking-widest mb-8">Programme-specific charges not captured in school fees:</p>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
                   "Matriculation / Orientation Pack \u2014 For all programmes",
@@ -295,9 +295,9 @@ const TuitionFeesTable = () => {
                   "Drawing Kits & Tools \u2014 Engineering",
                   "Code of Conduct Handbook \u2014 For all Programmes"
                 ].map((note, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-[10px] font-black text-slate-300">
-                    <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full" />
-                    {note}
+                  <li key={idx} className="flex items-start gap-3 text-xs md:text-sm font-semibold text-slate-200">
+                    <div className="w-1.5 h-1.5 bg-[#e62627] rounded-full mt-2 shrink-0" />
+                    <span>{note}</span>
                   </li>
                 ))}
               </ul>
@@ -323,29 +323,29 @@ const TuitionFeesTable = () => {
             </motion.div>
           </div>
 
-          {/* Bottom Row: Payment Portal */}
+          {/* Bottom Row: Application Portal Instructions */}
           <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
              <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
              <div className="relative z-10">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
                    <div>
                       <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">Official Transactions</motion.span>
-                      <h3 className="text-4xl font-black text-slate-900 italic">Payment Portal</h3>
+                      <h3 className="text-4xl font-black text-slate-900 italic">Application Portal</h3>
                    </div>
                    <Building2 className="w-12 h-12 text-slate-200" />
                 </div>
 
                 <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                  Kindly pay your school fees via the official payment portal:
+                  All school fees and tuition payments must be processed through the official <strong className="text-slate-900">NBU Application Portal</strong>. Kindly log in to your dashboard (where you submitted your application) to complete your payment.
                 </p>
                 <a 
-                  href="https://payment-portal.nbu.edu.ng" 
+                  href="https://application.nbu.edu.ng/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
                 >
                   <Wallet className="w-5 h-5" />
-                  Pay School Fees Online
+                  Go to Application Portal
                 </a>
              </div>
           </div>

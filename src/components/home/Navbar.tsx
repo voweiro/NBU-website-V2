@@ -151,7 +151,7 @@ export default function Navbar() {
     admissions: [
       { href: "/admission/undergraduate", label: "Undergraduate" },
       { href: "#", label: "Postgraduate" },
-      { href: "/admission/tuition-fee", label: "Tuition Fee" },
+      { href: "/admission/tuition-fee", label: "Tuition and Other charges" },
     ],
     resources: [
       { href: "https://vle.nbu.edu.ng/", label: "NBU-LMS" },
@@ -342,7 +342,7 @@ export default function Navbar() {
                     </AnimatePresence>
                   </div>
                 ))}
- 
+
                 <Link
                   href="https://payment-portal.nbu.edu.ng/"
                   className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
@@ -359,7 +359,7 @@ export default function Navbar() {
                     />
                   )}
                 </Link>
- 
+
                 <Link
                   href="/campus-life"
                   className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
@@ -376,7 +376,7 @@ export default function Navbar() {
                     />
                   )}
                 </Link>
- 
+
                 <Link
                   href="/contact"
                   className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
