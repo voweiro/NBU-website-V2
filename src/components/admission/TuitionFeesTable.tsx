@@ -2,15 +2,15 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Wallet, 
-  BookOpen, 
-  GraduationCap, 
-  CheckCircle, 
-  FileText, 
-  ClipboardList, 
-  Utensils, 
-  Building2 
+import {
+  Wallet,
+  BookOpen,
+  GraduationCap,
+  CheckCircle,
+  FileText,
+  ClipboardList,
+  Utensils,
+  Building2,
 } from "lucide-react";
 
 const TuitionFeesTable = () => {
@@ -23,47 +23,278 @@ const TuitionFeesTable = () => {
   ];
 
   const classicData = [
-    { programme: "Law", acceptance: "40,000", tuition: "1,218,037", development: "100,000", accommodation: "876,000", other: "915,963", total: "3,150,000" },
-    { programme: "Computing & Information Technology", acceptance: "40,000", tuition: "951,540", development: "100,000", accommodation: "876,000", other: "958,460", total: "2,926,000" },
-    { programme: "Management & Social Sciences", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "876,000", other: "878,963", total: "1,894,963" },
-    { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,743,000", development: "100,000", accommodation: "876,000", other: "1,282,963", total: "5,041,963" },
-    { programme: "Nursing", acceptance: "40,000", tuition: "1,270,037", development: "100,000", accommodation: "876,000", other: "1,213,963", total: "3,500,000" },
-    { programme: "Medical Laboratory Science", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "876,000", other: "1,213,963", total: "2,229,963" },
-    { programme: "Engineering", acceptance: "40,000", tuition: "750,000", development: "100,000", accommodation: "876,000", other: "1,184,000", total: "2,950,000" },
+    {
+      programme: "Law",
+      acceptance: "40,000",
+      tuition: "1,218,037",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "915,963",
+      total: "3,150,000",
+    },
+    {
+      programme: "Computing & Information Technology",
+      acceptance: "40,000",
+      tuition: "951,540",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "958,460",
+      total: "2,926,000",
+    },
+    {
+      programme: "Management & Social Sciences",
+      acceptance: "40,000",
+      tuition: "—",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "878,963",
+      total: "1,894,963",
+    },
+    {
+      programme: "Medicine & Surgery",
+      acceptance: "40,000",
+      tuition: "2,743,000",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "1,282,963",
+      total: "5,041,963",
+    },
+    {
+      programme: "Nursing",
+      acceptance: "40,000",
+      tuition: "1,270,037",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "1,213,963",
+      total: "3,500,000",
+    },
+    {
+      programme: "Medical Laboratory Science",
+      acceptance: "40,000",
+      tuition: "—",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "1,213,963",
+      total: "2,229,963",
+    },
+    {
+      programme: "Engineering",
+      acceptance: "40,000",
+      tuition: "750,000",
+      development: "100,000",
+      accommodation: "876,000",
+      other: "1,184,000",
+      total: "2,950,000",
+    },
   ];
 
   const deluxeData = [
-    { programme: "Law", acceptance: "40,000", tuition: "1,218,037", development: "100,000", accommodation: "1,360,000", other: "915,963", total: "3,634,000" },
-    { programme: "Computing & Information Technology", acceptance: "40,000", tuition: "951,540", development: "100,000", accommodation: "1,360,000", other: "958,460", total: "3,410,000" },
-    { programme: "Management & Social Sciences", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "1,360,000", other: "878,963", total: "2,378,963" },
-    { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,743,000", development: "100,000", accommodation: "1,360,000", other: "1,282,963", total: "5,525,963" },
-    { programme: "Nursing", acceptance: "40,000", tuition: "1,270,037", development: "100,000", accommodation: "1,360,000", other: "1,213,963", total: "3,984,000" },
-    { programme: "Medical Laboratory Science", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "1,360,000", other: "1,213,963", total: "2,713,963" },
-    { programme: "Engineering", acceptance: "40,000", tuition: "750,000", development: "100,000", accommodation: "1,360,000", other: "1,184,000", total: "3,434,000" },
+    {
+      programme: "Law",
+      acceptance: "40,000",
+      tuition: "1,218,037",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "915,963",
+      total: "3,634,000",
+    },
+    {
+      programme: "Computing & Information Technology",
+      acceptance: "40,000",
+      tuition: "951,540",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "958,460",
+      total: "3,410,000",
+    },
+    {
+      programme: "Management & Social Sciences",
+      acceptance: "40,000",
+      tuition: "—",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "878,963",
+      total: "2,378,963",
+    },
+    {
+      programme: "Medicine & Surgery",
+      acceptance: "40,000",
+      tuition: "2,743,000",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "1,282,963",
+      total: "5,525,963",
+    },
+    {
+      programme: "Nursing",
+      acceptance: "40,000",
+      tuition: "1,270,037",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "1,213,963",
+      total: "3,984,000",
+    },
+    {
+      programme: "Medical Laboratory Science",
+      acceptance: "40,000",
+      tuition: "—",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "1,213,963",
+      total: "2,713,963",
+    },
+    {
+      programme: "Engineering",
+      acceptance: "40,000",
+      tuition: "750,000",
+      development: "100,000",
+      accommodation: "1,360,000",
+      other: "1,184,000",
+      total: "3,434,000",
+    },
   ];
 
   const otherChargesData = [
-    { item: "Examination Fee", law: "60,000", computing: "60,000", mgt: "60,000", medicine: "60,000", nursing: "60,000", medlab: "60,000", engineering: "60,000", frequency: "Per session" },
-    { item: "Medical Care", law: "154,000", computing: "154,000", mgt: "154,000", medicine: "154,000", nursing: "154,000", medlab: "154,000", engineering: "154,000", frequency: "Per session" },
-    { item: "Learning Resource Center", law: "94,000", computing: "64,000", mgt: "64,000", medicine: "158,000", nursing: "100,000", medlab: "100,000", engineering: "100,000", frequency: "Per session" },
-    { item: "Extracurricular Fee", law: "58,000", computing: "58,000", mgt: "58,000", medicine: "58,000", nursing: "58,000", medlab: "58,000", engineering: "58,000", frequency: "Per session" },
-    { item: "Caution Fee / Repairs & Maintenance", law: "181,963", computing: "181,963", mgt: "181,963", medicine: "181,963", nursing: "181,963", medlab: "181,963", engineering: "181,963", frequency: "Per session" },
-    { item: "ICT / Digital Proficiency Training", law: "208,000", computing: "220,497", mgt: "201,000", medicine: "211,000", nursing: "200,000", medlab: "200,000", engineering: "170,037", frequency: "Per session" },
-    { item: "Result Verification", law: "30,000", computing: "30,000", mgt: "30,000", medicine: "30,000", nursing: "30,000", medlab: "30,000", engineering: "30,000", frequency: "One-off" },
-    { item: "Student Handbook", law: "10,000", computing: "10,000", mgt: "10,000", medicine: "10,000", nursing: "10,000", medlab: "10,000", engineering: "10,000", frequency: "One-off" },
-    { item: "Laboratory / Clinical Simulation Fee", law: "—", computing: "60,000", mgt: "—", medicine: "300,000", nursing: "300,000", medlab: "300,000", engineering: "300,000", frequency: "Per session" },
-    { item: "E-Portal (MYNBU)", law: "20,000", computing: "20,000", mgt: "20,000", medicine: "20,000", nursing: "20,000", medlab: "20,000", engineering: "20,000", frequency: "Per session" },
-    { item: "Entrepreneurship", law: "100,000", computing: "100,000", mgt: "100,000", medicine: "100,000", nursing: "100,000", medlab: "100,000", engineering: "100,000", frequency: "Per session" },
-    { item: "TOTAL", law: "915,963", computing: "958,460", mgt: "878,963", medicine: "1,282,963", nursing: "1,213,963", medlab: "1,213,963", engineering: "1,184,000", frequency: "—" },
+    {
+      item: "Examination Fee",
+      law: "60,000",
+      computing: "60,000",
+      mgt: "60,000",
+      medicine: "60,000",
+      nursing: "60,000",
+      medlab: "60,000",
+      engineering: "60,000",
+      frequency: "Per session",
+    },
+    {
+      item: "Medical Care",
+      law: "154,000",
+      computing: "154,000",
+      mgt: "154,000",
+      medicine: "154,000",
+      nursing: "154,000",
+      medlab: "154,000",
+      engineering: "154,000",
+      frequency: "Per session",
+    },
+    {
+      item: "Learning Resource Center",
+      law: "94,000",
+      computing: "64,000",
+      mgt: "64,000",
+      medicine: "158,000",
+      nursing: "100,000",
+      medlab: "100,000",
+      engineering: "100,000",
+      frequency: "Per session",
+    },
+    {
+      item: "Extracurricular Fee",
+      law: "58,000",
+      computing: "58,000",
+      mgt: "58,000",
+      medicine: "58,000",
+      nursing: "58,000",
+      medlab: "58,000",
+      engineering: "58,000",
+      frequency: "Per session",
+    },
+    {
+      item: "Caution Fee / Repairs & Maintenance",
+      law: "181,963",
+      computing: "181,963",
+      mgt: "181,963",
+      medicine: "181,963",
+      nursing: "181,963",
+      medlab: "181,963",
+      engineering: "181,963",
+      frequency: "Per session",
+    },
+    {
+      item: "ICT / Digital Proficiency Training",
+      law: "208,000",
+      computing: "220,497",
+      mgt: "201,000",
+      medicine: "211,000",
+      nursing: "200,000",
+      medlab: "200,000",
+      engineering: "170,037",
+      frequency: "Per session",
+    },
+    {
+      item: "Result Verification",
+      law: "30,000",
+      computing: "30,000",
+      mgt: "30,000",
+      medicine: "30,000",
+      nursing: "30,000",
+      medlab: "30,000",
+      engineering: "30,000",
+      frequency: "One-off",
+    },
+    {
+      item: "Student Handbook",
+      law: "10,000",
+      computing: "10,000",
+      mgt: "10,000",
+      medicine: "10,000",
+      nursing: "10,000",
+      medlab: "10,000",
+      engineering: "10,000",
+      frequency: "One-off",
+    },
+    {
+      item: "Laboratory / Clinical Simulation Fee",
+      law: "—",
+      computing: "60,000",
+      mgt: "—",
+      medicine: "300,000",
+      nursing: "300,000",
+      medlab: "300,000",
+      engineering: "300,000",
+      frequency: "Per session",
+    },
+    {
+      item: "E-Portal (MYNBU)",
+      law: "20,000",
+      computing: "20,000",
+      mgt: "20,000",
+      medicine: "20,000",
+      nursing: "20,000",
+      medlab: "20,000",
+      engineering: "20,000",
+      frequency: "Per session",
+    },
+    {
+      item: "Entrepreneurship",
+      law: "100,000",
+      computing: "100,000",
+      mgt: "100,000",
+      medicine: "100,000",
+      nursing: "100,000",
+      medlab: "100,000",
+      engineering: "100,000",
+      frequency: "Per session",
+    },
+    {
+      item: "TOTAL",
+      law: "915,963",
+      computing: "958,460",
+      mgt: "878,963",
+      medicine: "1,282,963",
+      nursing: "1,213,963",
+      medlab: "1,213,963",
+      engineering: "1,184,000",
+      frequency: "—",
+    },
   ];
 
   return (
     <section className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6">
-        
         {/* Section Header */}
         <div className="mb-16 text-center">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -71,39 +302,45 @@ const TuitionFeesTable = () => {
           >
             Financial Information
           </motion.span>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-black text-slate-900 mb-6"
           >
-            Tuition & <span className="text-slate-400">Academic Fees</span>
+            Tuition & <span className="text-slate-400">Other Charges</span>
           </motion.h2>
-          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">Academic Session 2026 / 2027 — First Year Students</p>
+          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">
+            Academic Session 2026 / 2027 — First Year Students
+          </p>
         </div>
 
         {/* Custom Premium Tabs */}
         <div className="flex justify-center mb-12">
           <div className="inline-flex bg-white p-2 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100">
-             {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative px-8 py-4 rounded-[1.5rem] flex items-center gap-3 transition-all duration-500 overflow-hidden ${
-                    activeTab === tab.id ? "text-white" : "text-slate-400 hover:text-slate-600"
-                  }`}
-                >
-                  {activeTab === tab.id && (
-                    <motion.div 
-                      layoutId="activeTabBg"
-                      className="absolute inset-0 bg-[#e62627]"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                    />
-                  )}
-                  <tab.icon className={`w-4 h-4 relative z-10`} />
-                  <span className="text-xs font-black uppercase tracking-widest relative z-10">{tab.label}</span>
-                </button>
-             ))}
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative px-8 py-4 rounded-[1.5rem] flex items-center gap-3 transition-all duration-500 overflow-hidden ${
+                  activeTab === tab.id
+                    ? "text-white"
+                    : "text-slate-400 hover:text-slate-600"
+                }`}
+              >
+                {activeTab === tab.id && (
+                  <motion.div
+                    layoutId="activeTabBg"
+                    className="absolute inset-0 bg-[#e62627]"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                <tab.icon className={`w-4 h-4 relative z-10`} />
+                <span className="text-xs font-black uppercase tracking-widest relative z-10">
+                  {tab.label}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -121,33 +358,63 @@ const TuitionFeesTable = () => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-900 text-white">
-                      <th className="px-8 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">Faculty / Course</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Acceptance</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Tuition</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Development</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Accommodation</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Other Charges</th>
-                      <th className="px-8 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">Total (New Students)</th>
+                      <th className="px-8 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">
+                        Faculty / Course
+                      </th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Acceptance
+                      </th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Tuition
+                      </th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Development
+                      </th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Accommodation
+                      </th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Other Charges
+                      </th>
+                      <th className="px-8 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">
+                        Total (New Students)
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {(activeTab === "classic" ? classicData : deluxeData).map((row, i) => (
-                      <motion.tr 
-                        key={i}
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.05 }}
-                        className="group hover:bg-slate-50 transition-colors"
-                      >
-                        <td className="px-8 py-6 text-sm font-black text-slate-800">{row.programme}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.acceptance}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">{row.tuition === "—" ? "—" : `₦${row.tuition}`}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.development}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.accommodation}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.other}</td>
-                        <td className="px-8 py-6 text-sm font-black text-slate-900 text-center bg-[#e62627]/5 group-hover:bg-[#e62627]/10 transition-colors">₦{row.total}</td>
-                      </motion.tr>
-                    ))}
+                    {(activeTab === "classic" ? classicData : deluxeData).map(
+                      (row, i) => (
+                        <motion.tr
+                          key={i}
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: i * 0.05 }}
+                          className="group hover:bg-slate-50 transition-colors"
+                        >
+                          <td className="px-8 py-6 text-sm font-black text-slate-800">
+                            {row.programme}
+                          </td>
+                          <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">
+                            ₦{row.acceptance}
+                          </td>
+                          <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">
+                            {row.tuition === "—" ? "—" : `₦${row.tuition}`}
+                          </td>
+                          <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">
+                            ₦{row.development}
+                          </td>
+                          <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">
+                            ₦{row.accommodation}
+                          </td>
+                          <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">
+                            ₦{row.other}
+                          </td>
+                          <td className="px-8 py-6 text-sm font-black text-slate-900 text-center bg-[#e62627]/5 group-hover:bg-[#e62627]/10 transition-colors">
+                            ₦{row.total}
+                          </td>
+                        </motion.tr>
+                      ),
+                    )}
                   </tbody>
                 </table>
               </motion.div>
@@ -164,35 +431,75 @@ const TuitionFeesTable = () => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-900 text-white">
-                      <th className="px-6 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">Item</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Law</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Computing</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Mgt & SS</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Medicine</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Nursing</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Med Lab</th>
-                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Engineering</th>
-                      <th className="px-4 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">Frequency</th>
+                      <th className="px-6 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">
+                        Item
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Law
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Computing
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Mgt & SS
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Medicine
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Nursing
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Med Lab
+                      </th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">
+                        Engineering
+                      </th>
+                      <th className="px-4 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">
+                        Frequency
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {otherChargesData.map((row, i) => (
-                      <motion.tr 
+                      <motion.tr
                         key={i}
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05 }}
                         className={`group hover:bg-slate-50 transition-colors ${row.item === "TOTAL" ? "bg-slate-50 font-black" : ""}`}
                       >
-                        <td className={`px-6 py-5 text-xs font-black ${row.item === "TOTAL" ? "text-slate-900" : "text-slate-700"}`}>{row.item}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.law === "—" ? "—" : `₦${row.law}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.computing === "—" ? "—" : `₦${row.computing}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.mgt === "—" ? "—" : `₦${row.mgt}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.medicine === "—" ? "—" : `₦${row.medicine}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.nursing === "—" ? "—" : `₦${row.nursing}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.medlab === "—" ? "—" : `₦${row.medlab}`}</td>
-                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.engineering === "—" ? "—" : `₦${row.engineering}`}</td>
-                        <td className="px-4 py-5 text-[10px] font-black text-center bg-[#e62627]/5 uppercase tracking-wider text-slate-600">{row.frequency}</td>
+                        <td
+                          className={`px-6 py-5 text-xs font-black ${row.item === "TOTAL" ? "text-slate-900" : "text-slate-700"}`}
+                        >
+                          {row.item}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.law === "—" ? "—" : `₦${row.law}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.computing === "—" ? "—" : `₦${row.computing}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.mgt === "—" ? "—" : `₦${row.mgt}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.medicine === "—" ? "—" : `₦${row.medicine}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.nursing === "—" ? "—" : `₦${row.nursing}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.medlab === "—" ? "—" : `₦${row.medlab}`}
+                        </td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">
+                          {row.engineering === "—"
+                            ? "—"
+                            : `₦${row.engineering}`}
+                        </td>
+                        <td className="px-4 py-5 text-[10px] font-black text-center bg-[#e62627]/5 uppercase tracking-wider text-slate-600">
+                          {row.frequency}
+                        </td>
                       </motion.tr>
                     ))}
                   </tbody>
@@ -204,11 +511,10 @@ const TuitionFeesTable = () => {
 
         {/* Additional Financial Details */}
         <div className="mt-32 space-y-20">
-          
           {/* Top Row: Payment Structure & Terms */}
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Payment Structure */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -218,17 +524,22 @@ const TuitionFeesTable = () => {
                 <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-[#e62627]">
                   <Wallet className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">Payment Structure</h3>
+                <h3 className="text-2xl font-black text-slate-900">
+                  Payment Structure
+                </h3>
               </div>
               <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                The University encourages full payment of fees on or before first-semester resumption. However, parents &amp; sponsors have the opportunity to pay fees in two installments:
+                The University encourages full payment of fees on or before
+                first-semester resumption. However, parents &amp; sponsors have
+                the opportunity to pay fees in two installments:
               </p>
               <ul className="space-y-4">
                 <li className="flex items-center gap-4 text-xs font-black text-slate-700">
                   <div className="w-5 h-5 bg-green-50 rounded-full flex items-center justify-center text-green-600">
                     <CheckCircle className="w-3 h-3" />
                   </div>
-                  Minimum of 50% of all fees due at the commencement of the session
+                  Minimum of 50% of all fees due at the commencement of the
+                  session
                 </li>
                 <li className="flex items-center gap-4 text-xs font-black text-slate-700">
                   <div className="w-5 h-5 bg-green-50 rounded-full flex items-center justify-center text-green-600">
@@ -240,7 +551,7 @@ const TuitionFeesTable = () => {
             </motion.div>
 
             {/* Terms & Conditions */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -251,7 +562,9 @@ const TuitionFeesTable = () => {
                 <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600">
                   <FileText className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">Terms & Conditions</h3>
+                <h3 className="text-2xl font-black text-slate-900">
+                  Terms & Conditions
+                </h3>
               </div>
               <ul className="space-y-6">
                 {[
@@ -259,10 +572,15 @@ const TuitionFeesTable = () => {
                   "Overpayment of fees will be credited into students' accounts and sorted out at graduation if it has not been fully utilized by then.",
                   "All students are required to register for their semester courses within the first three weeks of resumption. Registration is contingent on payment of all prescribed fees.",
                   "A Late Registration Fee of ₦200,000.00 (Two Hundred Thousand naira) will be charged after the 3rd week of the semester.",
-                  "All outstanding fees must be paid before the beginning of a new session if any."
+                  "All outstanding fees must be paid before the beginning of a new session if any.",
                 ].map((term, idx) => (
-                  <li key={idx} className="flex gap-4 text-xs md:text-sm font-bold text-slate-500 leading-relaxed">
-                    <span className="shrink-0 w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-xs font-black text-slate-400">{String.fromCharCode(97 + idx)}</span>
+                  <li
+                    key={idx}
+                    className="flex gap-4 text-xs md:text-sm font-bold text-slate-500 leading-relaxed"
+                  >
+                    <span className="shrink-0 w-6 h-6 bg-slate-100 rounded-full flex items-center justify-center text-xs font-black text-slate-400">
+                      {String.fromCharCode(97 + idx)}
+                    </span>
                     <span>{term}</span>
                   </li>
                 ))}
@@ -272,8 +590,8 @@ const TuitionFeesTable = () => {
 
           {/* Middle Row: Notes & Feeding */}
           <div className="grid lg:grid-cols-2 gap-12">
-             {/* Note Section */}
-             <motion.div 
+            {/* Note Section */}
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -285,7 +603,9 @@ const TuitionFeesTable = () => {
                 </div>
                 <h3 className="text-2xl font-black italic">Programme Notes</h3>
               </div>
-              <p className="text-slate-300 text-xs md:text-sm font-bold uppercase tracking-widest mb-8">Programme-specific charges not captured in school fees:</p>
+              <p className="text-slate-300 text-xs md:text-sm font-bold uppercase tracking-widest mb-8">
+                Programme-specific charges not captured in school fees:
+              </p>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
                   "Matriculation / Orientation Pack \u2014 For all programmes",
@@ -293,9 +613,12 @@ const TuitionFeesTable = () => {
                   "Laboratory Coats \u2014 Science Related Programmes",
                   "Scrubs \u2014 Nursing",
                   "Drawing Kits & Tools \u2014 Engineering",
-                  "Code of Conduct Handbook \u2014 For all Programmes"
+                  "Code of Conduct Handbook \u2014 For all Programmes",
                 ].map((note, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-xs md:text-sm font-semibold text-slate-200">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-xs md:text-sm font-semibold text-slate-200"
+                  >
                     <div className="w-1.5 h-1.5 bg-[#e62627] rounded-full mt-2 shrink-0" />
                     <span>{note}</span>
                   </li>
@@ -304,7 +627,7 @@ const TuitionFeesTable = () => {
             </motion.div>
 
             {/* Feeding Info */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -312,51 +635,66 @@ const TuitionFeesTable = () => {
               className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-center"
             >
               <div className="flex items-center gap-6 mb-6">
-                 <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400">
-                    <Utensils className="w-7 h-7" />
-                 </div>
-                 <h3 className="text-2xl font-black text-slate-900">Feeding Notice</h3>
+                <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400">
+                  <Utensils className="w-7 h-7" />
+                </div>
+                <h3 className="text-2xl font-black text-slate-900">
+                  Feeding Notice
+                </h3>
               </div>
               <p className="text-slate-500 font-bold text-sm leading-relaxed">
-                The University shall not be responsible for students&apos; feeding. Meals are available at the Restaurant on Campus where students are expected to pay for their meals.
+                The University shall not be responsible for students&apos;
+                feeding. Meals are available at the Restaurant on Campus where
+                students are expected to pay for their meals.
               </p>
             </motion.div>
           </div>
 
           {/* Bottom Row: Application Portal Instructions */}
           <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
-             <div className="relative z-10">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
-                   <div>
-                      <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">Official Transactions</motion.span>
-                      <h3 className="text-4xl font-black text-slate-900 italic">Application Portal</h3>
-                   </div>
-                   <Building2 className="w-12 h-12 text-slate-200" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
+            <div className="relative z-10">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
+                <div>
+                  <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
+                    Official Transactions
+                  </motion.span>
+                  <h3 className="text-4xl font-black text-slate-900 italic">
+                    Application Portal
+                  </h3>
                 </div>
+                <Building2 className="w-12 h-12 text-slate-200" />
+              </div>
 
-                <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                  All school fees and tuition payments must be processed through the official <strong className="text-slate-900">NBU Application Portal</strong>. Kindly log in to your dashboard (where you submitted your application) to complete your payment.
-                </p>
-                <a 
-                  href="https://application.nbu.edu.ng/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
-                >
-                  <Wallet className="w-5 h-5" />
-                  Go to Application Portal
-                </a>
-             </div>
+              <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
+                All school fees and tuition payments must be processed through
+                the official{" "}
+                <strong className="text-slate-900">
+                  NBU Application Portal
+                </strong>
+                . Kindly log in to your dashboard (where you submitted your
+                application) to complete your payment.
+              </p>
+              <a
+                href="https://application.nbu.edu.ng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
+              >
+                <Wallet className="w-5 h-5" />
+                Go to Application Portal
+              </a>
+            </div>
           </div>
-
         </div>
 
         {/* Global Disclaimer */}
         <div className="mt-20 text-center">
-            <p className="text-[#e62627] text-[10px] font-black leading-relaxed italic uppercase max-w-2xl mx-auto">
-              * All fees are subject to change by the university management without prior notification. Please ensure all payments are verified through official channels.
-            </p>
+          <p className="text-[#e62627] text-[10px] font-black leading-relaxed italic uppercase max-w-2xl mx-auto">
+            * All fees are subject to change by the university management
+            without prior notification. Please ensure all payments are verified
+            through official channels.
+          </p>
         </div>
       </div>
     </section>

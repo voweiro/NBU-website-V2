@@ -8,7 +8,7 @@ export default function Tuition() {
       <main className="w-full ">
         <UndergraduateAdmissionsHero
           backgroundImage={tuition.src}
-          mainHeading="Tuition Fees"
+          mainHeading="Tuition and Other Charges"
           subheading="Begin your academic journey with us"
           primaryButtonText="Apply Now"
           primaryButtonAction={() => (window.location.href = "/apply")}
