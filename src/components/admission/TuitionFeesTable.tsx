@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   Wallet, 
   BookOpen, 
-  AlertCircle, 
-  Stethoscope, 
   GraduationCap, 
   CheckCircle, 
   FileText, 
@@ -16,24 +14,47 @@ import {
 } from "lucide-react";
 
 const TuitionFeesTable = () => {
-  const [activeTab, setActiveTab] = useState("undergraduate");
+  const [activeTab, setActiveTab] = useState("classic");
 
   const tabs = [
-    { id: "undergraduate", label: "Undergraduate", icon: BookOpen },
-    { id: "medical", label: "Medical Sciences", icon: Stethoscope },
-    { id: "postgraduate", label: "Postgraduate", icon: GraduationCap },
+    { id: "classic", label: "Classic Accommodation", icon: BookOpen },
+    { id: "deluxe", label: "Deluxe Accommodation", icon: GraduationCap },
+    { id: "charges", label: "Other Charges", icon: ClipboardList },
   ];
 
-  const academicData = [
-    { programme: "LAW", acceptance: "40,000", tuition: "1,100,000", development: "100,000", accommodation: "650,000", other: "656,000", totalNew: "2,946,000", totalReturning: "2,906,000" },
-    { programme: "Computing & IT", acceptance: "40,000", tuition: "1,100,000", development: "100,000", accommodation: "650,000", other: "656,000", totalNew: "2,526,000", totalReturning: "2,486,000" },
-    { programme: "Management & Social Science", acceptance: "40,000", tuition: "900,000", development: "100,000", accommodation: "650,000", other: "576,000", totalNew: "2,266,000", totalReturning: "2,226,000" },
-    { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,204,000", development: "100,000", accommodation: "650,000", other: "956,000", totalNew: "3,950,000", totalReturning: "3,910,000" },
-  ]
+  const classicData = [
+    { programme: "Law", acceptance: "40,000", tuition: "1,218,037", development: "100,000", accommodation: "876,000", other: "915,963", total: "3,150,000" },
+    { programme: "Computing & Information Technology", acceptance: "40,000", tuition: "951,540", development: "100,000", accommodation: "876,000", other: "958,460", total: "2,926,000" },
+    { programme: "Management & Social Sciences", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "876,000", other: "878,963", total: "1,894,963" },
+    { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,743,000", development: "100,000", accommodation: "876,000", other: "1,282,963", total: "5,041,963" },
+    { programme: "Nursing", acceptance: "40,000", tuition: "1,270,037", development: "100,000", accommodation: "876,000", other: "1,213,963", total: "3,500,000" },
+    { programme: "Medical Laboratory Science", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "876,000", other: "1,213,963", total: "2,229,963" },
+    { programme: "Engineering", acceptance: "40,000", tuition: "750,000", development: "100,000", accommodation: "876,000", other: "1,184,000", total: "2,950,000" },
+  ];
 
-  const medicalData = [
-    { programme: "Medicine & Surgery", l100: "2,850,000", l200: "2,650,000", l300: "2,450,000", l400: "2,250,000" },
-    { programme: "Nursing", l100: "1,650,000", l200: "1,450,000", l300: "1,250,000", l400: "1,050,000" },
+  const deluxeData = [
+    { programme: "Law", acceptance: "40,000", tuition: "1,218,037", development: "100,000", accommodation: "1,360,000", other: "915,963", total: "3,634,000" },
+    { programme: "Computing & Information Technology", acceptance: "40,000", tuition: "951,540", development: "100,000", accommodation: "1,360,000", other: "958,460", total: "3,410,000" },
+    { programme: "Management & Social Sciences", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "1,360,000", other: "878,963", total: "2,378,963" },
+    { programme: "Medicine & Surgery", acceptance: "40,000", tuition: "2,743,000", development: "100,000", accommodation: "1,360,000", other: "1,282,963", total: "5,525,963" },
+    { programme: "Nursing", acceptance: "40,000", tuition: "1,270,037", development: "100,000", accommodation: "1,360,000", other: "1,213,963", total: "3,984,000" },
+    { programme: "Medical Laboratory Science", acceptance: "40,000", tuition: "—", development: "100,000", accommodation: "1,360,000", other: "1,213,963", total: "2,713,963" },
+    { programme: "Engineering", acceptance: "40,000", tuition: "750,000", development: "100,000", accommodation: "1,360,000", other: "1,184,000", total: "3,434,000" },
+  ];
+
+  const otherChargesData = [
+    { item: "Examination Fee", law: "60,000", computing: "60,000", mgt: "60,000", medicine: "60,000", nursing: "60,000", medlab: "60,000", engineering: "60,000", frequency: "Per session" },
+    { item: "Medical Care", law: "154,000", computing: "154,000", mgt: "154,000", medicine: "154,000", nursing: "154,000", medlab: "154,000", engineering: "154,000", frequency: "Per session" },
+    { item: "Learning Resource Center", law: "94,000", computing: "64,000", mgt: "64,000", medicine: "158,000", nursing: "100,000", medlab: "100,000", engineering: "100,000", frequency: "Per session" },
+    { item: "Extracurricular Fee", law: "58,000", computing: "58,000", mgt: "58,000", medicine: "58,000", nursing: "58,000", medlab: "58,000", engineering: "58,000", frequency: "Per session" },
+    { item: "Caution Fee / Repairs & Maintenance", law: "181,963", computing: "181,963", mgt: "181,963", medicine: "181,963", nursing: "181,963", medlab: "181,963", engineering: "181,963", frequency: "Per session" },
+    { item: "ICT / Digital Proficiency Training", law: "208,000", computing: "220,497", mgt: "201,000", medicine: "211,000", nursing: "200,000", medlab: "200,000", engineering: "170,037", frequency: "Per session" },
+    { item: "Result Verification", law: "30,000", computing: "30,000", mgt: "30,000", medicine: "30,000", nursing: "30,000", medlab: "30,000", engineering: "30,000", frequency: "One-off" },
+    { item: "Student Handbook", law: "10,000", computing: "10,000", mgt: "10,000", medicine: "10,000", nursing: "10,000", medlab: "10,000", engineering: "10,000", frequency: "One-off" },
+    { item: "Laboratory / Clinical Simulation Fee", law: "—", computing: "60,000", mgt: "—", medicine: "300,000", nursing: "300,000", medlab: "300,000", engineering: "300,000", frequency: "Per session" },
+    { item: "E-Portal (MYNBU)", law: "20,000", computing: "20,000", mgt: "20,000", medicine: "20,000", nursing: "20,000", medlab: "20,000", engineering: "20,000", frequency: "Per session" },
+    { item: "Entrepreneurship", law: "100,000", computing: "100,000", mgt: "100,000", medicine: "100,000", nursing: "100,000", medlab: "100,000", engineering: "100,000", frequency: "Per session" },
+    { item: "TOTAL", law: "915,963", computing: "958,460", mgt: "878,963", medicine: "1,282,963", nursing: "1,213,963", medlab: "1,213,963", engineering: "1,184,000", frequency: "—" },
   ];
 
   return (
@@ -58,7 +79,7 @@ const TuitionFeesTable = () => {
           >
             Tuition & <span className="text-slate-400">Academic Fees</span>
           </motion.h2>
-          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">Academic Session 2024 / 2025</p>
+          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">Academic Session 2026 / 2027 — First Year Students</p>
         </div>
 
         {/* Custom Premium Tabs */}
@@ -89,9 +110,9 @@ const TuitionFeesTable = () => {
         {/* Content Area */}
         <div className="bg-white rounded-[3rem] shadow-2xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
           <AnimatePresence mode="wait">
-            {activeTab === "undergraduate" && (
+            {(activeTab === "classic" || activeTab === "deluxe") && (
               <motion.div
-                key="undergrad"
+                key={activeTab}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
@@ -100,17 +121,17 @@ const TuitionFeesTable = () => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-900 text-white">
-                      <th className="px-8 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">Programme</th>
+                      <th className="px-8 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">Faculty / Course</th>
                       <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Acceptance</th>
                       <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Tuition</th>
                       <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Development</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Living</th>
-                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Others</th>
-                      <th className="px-8 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">New Students (Total)</th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Accommodation</th>
+                      <th className="px-4 py-8 font-black uppercase tracking-widest text-[10px] text-center">Other Charges</th>
+                      <th className="px-8 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">Total (New Students)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {academicData.map((row, i) => (
+                    {(activeTab === "classic" ? classicData : deluxeData).map((row, i) => (
                       <motion.tr 
                         key={i}
                         initial={{ opacity: 0, y: 5 }}
@@ -120,11 +141,11 @@ const TuitionFeesTable = () => {
                       >
                         <td className="px-8 py-6 text-sm font-black text-slate-800">{row.programme}</td>
                         <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.acceptance}</td>
-                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.tuition}</td>
+                        <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">{row.tuition === "—" ? "—" : `₦${row.tuition}`}</td>
                         <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.development}</td>
                         <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.accommodation}</td>
                         <td className="px-4 py-6 text-xs font-bold text-slate-500 text-center">₦{row.other}</td>
-                        <td className="px-8 py-6 text-sm font-black text-slate-900 text-center bg-[#e62627]/5 group-hover:bg-[#e62627]/10 transition-colors">₦{row.totalNew}</td>
+                        <td className="px-8 py-6 text-sm font-black text-slate-900 text-center bg-[#e62627]/5 group-hover:bg-[#e62627]/10 transition-colors">₦{row.total}</td>
                       </motion.tr>
                     ))}
                   </tbody>
@@ -132,56 +153,50 @@ const TuitionFeesTable = () => {
               </motion.div>
             )}
 
-            {activeTab === "medical" && (
+            {activeTab === "charges" && (
               <motion.div
-                key="medical"
+                key="charges"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="overflow-x-auto p-12"
+                className="overflow-x-auto custom-scrollbar"
               >
-                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {medicalData.map((row, i) => (
-                      <div key={i} className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:border-[#e62627]/30 transition-all group">
-                         <h4 className="font-black text-sm text-slate-900 mb-6 group-hover:text-[#e62627]">{row.programme}</h4>
-                         <div className="space-y-4">
-                            <div className="flex justify-between items-center">
-                               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">100 Level</span>
-                               <span className="text-xs font-black text-slate-900">₦{row.l100}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">200 Level</span>
-                               <span className="text-xs font-black text-slate-900">₦{row.l200}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">300 Level</span>
-                               <span className="text-xs font-black text-slate-900">₦{row.l300}</span>
-                            </div>
-                            <div className="flex justify-between items-center pt-2 border-t border-slate-200">
-                               <span className="text-[10px] font-black text-[#e62627] uppercase tracking-widest">Final Year</span>
-                               <span className="text-xs font-black text-slate-900">₦{row.l400}</span>
-                            </div>
-                         </div>
-                      </div>
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-900 text-white">
+                      <th className="px-6 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">Item</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Law</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Computing</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Mgt & SS</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Medicine</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Nursing</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Med Lab</th>
+                      <th className="px-3 py-8 font-black uppercase tracking-widest text-[10px] text-center">Engineering</th>
+                      <th className="px-4 py-8 last:rounded-tr-[3rem] font-black uppercase tracking-widest text-[10px] text-center bg-[#e62627]">Frequency</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {otherChargesData.map((row, i) => (
+                      <motion.tr 
+                        key={i}
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.05 }}
+                        className={`group hover:bg-slate-50 transition-colors ${row.item === "TOTAL" ? "bg-slate-50 font-black" : ""}`}
+                      >
+                        <td className={`px-6 py-5 text-xs font-black ${row.item === "TOTAL" ? "text-slate-900" : "text-slate-700"}`}>{row.item}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.law === "—" ? "—" : `₦${row.law}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.computing === "—" ? "—" : `₦${row.computing}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.mgt === "—" ? "—" : `₦${row.mgt}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.medicine === "—" ? "—" : `₦${row.medicine}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.nursing === "—" ? "—" : `₦${row.nursing}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.medlab === "—" ? "—" : `₦${row.medlab}`}</td>
+                        <td className="px-3 py-5 text-xs font-bold text-slate-500 text-center">{row.engineering === "—" ? "—" : `₦${row.engineering}`}</td>
+                        <td className="px-4 py-5 text-[10px] font-black text-center bg-[#e62627]/5 uppercase tracking-wider text-slate-600">{row.frequency}</td>
+                      </motion.tr>
                     ))}
-                 </div>
-              </motion.div>
-            )}
-
-            {activeTab === "postgraduate" && (
-              <motion.div
-                key="postgrad"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="p-24 text-center"
-              >
-                <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-8">
-                  <AlertCircle className="w-8 h-8 text-slate-400" />
-                </div>
-                <h3 className="text-2xl font-black text-slate-900 mb-4">Postgraduate Fees Pending</h3>
-                <p className="text-slate-500 font-semibold max-w-md mx-auto">
-                  Postgraduate fee structures are currently being finalized. Please contact the admissions office for temporary guidance.
-                </p>
+                  </tbody>
+                </table>
               </motion.div>
             )}
           </AnimatePresence>
@@ -206,20 +221,20 @@ const TuitionFeesTable = () => {
                 <h3 className="text-2xl font-black text-slate-900">Payment Structure</h3>
               </div>
               <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                The University encourages full payment of fees on or before first-semester resumption. However, parents & sponsors can pay in two installments:
+                The University encourages full payment of fees on or before first-semester resumption. However, parents &amp; sponsors have the opportunity to pay fees in two installments:
               </p>
               <ul className="space-y-4">
                 <li className="flex items-center gap-4 text-xs font-black text-slate-700">
                   <div className="w-5 h-5 bg-green-50 rounded-full flex items-center justify-center text-green-600">
                     <CheckCircle className="w-3 h-3" />
                   </div>
-                  Minimum of 50% at the start of the session
+                  Minimum of 50% of all fees due at the commencement of the session
                 </li>
                 <li className="flex items-center gap-4 text-xs font-black text-slate-700">
                   <div className="w-5 h-5 bg-green-50 rounded-full flex items-center justify-center text-green-600">
                     <CheckCircle className="w-3 h-3" />
                   </div>
-                  Balance before the second semester begins
+                  Balance before the commencement of the second semester
                 </li>
               </ul>
             </motion.div>
@@ -242,9 +257,9 @@ const TuitionFeesTable = () => {
                 {[
                   "The university will not entertain any refund of fees after payment has been effected for whatever reason.",
                   "Overpayment of fees will be credited into students' accounts and sorted out at graduation if it has not been fully utilized by then.",
-                  "Registration for courses is contingent on payment of all prescribed fees within the first three weeks of resumption.",
-                  "A Late Registration Fee of ₦200,000.00 will be charged after the 3rd week of the semester.",
-                  "All outstanding fees must be paid before the beginning of a new session."
+                  "All students are required to register for their semester courses within the first three weeks of resumption. Registration is contingent on payment of all prescribed fees.",
+                  "A Late Registration Fee of ₦200,000.00 (Two Hundred Thousand naira) will be charged after the 3rd week of the semester.",
+                  "All outstanding fees must be paid before the beginning of a new session if any."
                 ].map((term, idx) => (
                   <li key={idx} className="flex gap-4 text-[10px] md:text-xs font-bold text-slate-500 leading-relaxed">
                     <span className="shrink-0 w-5 h-5 bg-slate-50 rounded-full flex items-center justify-center text-[10px] font-black text-slate-400">{String.fromCharCode(97 + idx)}</span>
@@ -270,15 +285,15 @@ const TuitionFeesTable = () => {
                 </div>
                 <h3 className="text-2xl font-black italic">Programme Notes</h3>
               </div>
-              <p className="text-slate-400 text-xs font-black uppercase tracking-widest mb-8">Specific charges not captured in school fees:</p>
+              <p className="text-slate-400 text-xs font-black uppercase tracking-widest mb-8">Programme-specific charges not captured in school fees:</p>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  "Matriculation / Orientation Pack",
-                  "Laboratory Manuals",
-                  "Laboratory Coats",
-                  "Scrubs (Nursing)",
-                  "Drawing Kits & Tools",
-                  "Code of Conduct Handbook"
+                  "Matriculation / Orientation Pack \u2014 For all programmes",
+                  "Laboratory Manuals \u2014 Science Related Programmes",
+                  "Laboratory Coats \u2014 Science Related Programmes",
+                  "Scrubs \u2014 Nursing",
+                  "Drawing Kits & Tools \u2014 Engineering",
+                  "Code of Conduct Handbook \u2014 For all Programmes"
                 ].map((note, idx) => (
                   <li key={idx} className="flex items-center gap-3 text-[10px] font-black text-slate-300">
                     <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full" />
@@ -303,52 +318,35 @@ const TuitionFeesTable = () => {
                  <h3 className="text-2xl font-black text-slate-900">Feeding Notice</h3>
               </div>
               <p className="text-slate-500 font-bold text-sm leading-relaxed">
-                The University shall not be responsible for students&apos; feeding. Students are expected to manage their personal catering requirements within the available on-campus facilities.
+                The University shall not be responsible for students&apos; feeding. Meals are available at the Restaurant on Campus where students are expected to pay for their meals.
               </p>
             </motion.div>
           </div>
 
-          {/* Bottom Row: Bank Details */}
+          {/* Bottom Row: Payment Portal */}
           <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
              <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
              <div className="relative z-10">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-16">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
                    <div>
                       <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">Official Transactions</motion.span>
-                      <h3 className="text-4xl font-black text-slate-900 italic">Bank Account Details</h3>
+                      <h3 className="text-4xl font-black text-slate-900 italic">Payment Portal</h3>
                    </div>
                    <Building2 className="w-12 h-12 text-slate-200" />
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-10">
-                   {/* Fidelity Bank */}
-                   <div className="p-10 bg-slate-50 rounded-3xl border border-slate-100 border-l-4 border-l-[#e62627]">
-                      <h4 className="text-xl font-black text-slate-900 mb-6">Fidelity Bank</h4>
-                      <div className="space-y-1 mb-8">
-                         <p className="text-[10px] font-bold text-slate-400 uppercase">Account Name</p>
-                         <p className="text-xs font-black text-slate-800">NBU School Fees & Donor Account</p>
-                      </div>
-                      <div className="space-y-1 mb-8">
-                         <p className="text-[10px] font-bold text-slate-400 uppercase">Account Number</p>
-                         <p className="text-2xl font-black text-[#e62627]">5601459692</p>
-                      </div>
-                      <p className="text-[10px] font-black text-slate-400 italic">For: Law & Computing</p>
-                   </div>
-
-                   {/* Zenith Bank */}
-                   <div className="p-10 bg-slate-50 rounded-3xl border border-slate-100 border-l-4 border-l-blue-600">
-                      <h4 className="text-xl font-black text-slate-900 mb-6">Zenith Bank</h4>
-                      <div className="space-y-1 mb-8">
-                         <p className="text-[10px] font-bold text-slate-400 uppercase">Account Name</p>
-                         <p className="text-xs font-black text-slate-800">NBU School Fees & Donor Account</p>
-                      </div>
-                      <div className="space-y-1 mb-8">
-                         <p className="text-[10px] font-bold text-slate-400 uppercase">Account Number</p>
-                         <p className="text-2xl font-black text-blue-600">1228497953</p>
-                      </div>
-                      <p className="text-[10px] font-black text-slate-400 italic">For: Medicine, Nursing, Medical Lab, Mgt & Social Sciences, Engineering</p>
-                   </div>
-                </div>
+                <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
+                  Kindly pay your school fees via the official payment portal:
+                </p>
+                <a 
+                  href="https://payment-portal.nbu.edu.ng" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
+                >
+                  <Wallet className="w-5 h-5" />
+                  Pay School Fees Online
+                </a>
              </div>
           </div>
 
