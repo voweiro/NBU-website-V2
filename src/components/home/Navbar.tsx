@@ -343,7 +343,7 @@ export default function Navbar() {
                   </div>
                 ))}
 
-                <Link
+                {/* <Link
                   href="https://payment-portal.nbu.edu.ng/"
                   className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
                     isActiveLink("https://payment-portal.nbu.edu.ng/")
@@ -358,7 +358,7 @@ export default function Navbar() {
                       className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#e62627]"
                     />
                   )}
-                </Link>
+                </Link> */}
 
                 <Link
                   href="/campus-life"
@@ -609,7 +609,7 @@ export default function Navbar() {
                     );
                   })}
 
-                  <Link
+                  {/* <Link
                     href="https://payment-portal.nbu.edu.ng/"
                     onClick={closeMobileMenu}
                     className={`block p-4 rounded-xl text-base font-bold transition-all ${
@@ -619,7 +619,7 @@ export default function Navbar() {
                     }`}
                   >
                     Pay Fees
-                  </Link>
+                  </Link> */}
 
                   <Link
                     href="/campus-life"
