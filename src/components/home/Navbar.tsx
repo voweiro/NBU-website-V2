@@ -163,6 +163,12 @@ export default function Navbar() {
       { href: "https://bs.nbu.edu.ng/", label: "NBU Business School" },
       { href: "#", label: "Library" },
     ],
+    "institutes & research centres": [
+      {
+        href: "/institutes/ccet",
+        label: "Centre for Chinese Education & Technology (CCET)",
+      },
+    ],
   };
 
   const isActiveLink = (href: string): boolean => {

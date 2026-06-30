@@ -650,6 +650,57 @@ const TuitionFeesTable = () => {
             </motion.div>
           </div>
 
+          {/* Payment Information */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-[#e62627] p-10 md:p-16 rounded-[4rem] shadow-2xl shadow-[#e62627]/20 relative overflow-hidden mb-8 text-white"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
+            <div className="relative z-10">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
+                <div>
+                  <motion.span className="text-white/80 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
+                    Important Notice
+                  </motion.span>
+                  <h3 className="text-4xl font-black italic mb-3">
+                    Payment Information
+                  </h3>
+                  <p className="text-white/90 font-medium text-sm md:text-base max-w-xl leading-relaxed">
+                    Tuition fees for the following programmes should be paid to the respective account information below:
+                  </p>
+                </div>
+                <Wallet className="w-12 h-12 text-white/50" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
+                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Basic Medical, Mgt & Social Sciences and Engineering</h4>
+                  <p className="font-black text-2xl md:text-3xl">Zenith Bank</p>
+                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">1228497953</p>
+                </div>
+                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
+                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Law and CIT</h4>
+                  <p className="font-black text-2xl md:text-3xl">Fidelity Bank</p>
+                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">5601459692</p>
+                </div>
+              </div>
+
+              <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex-1">
+                  <p className="font-black text-xl mb-2">Contact Bursary</p>
+                  <p className="text-white/90 text-sm md:text-base leading-relaxed">For inquiries, call <br className="hidden md:block" /> <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong></p>
+                </div>
+                <div className="h-px w-full md:w-px md:h-20 bg-white/20"></div>
+                <div className="flex-1">
+                  <p className="font-black text-xl mb-2">Evidence of Payment</p>
+                  <p className="text-white/90 text-sm md:text-base leading-relaxed">Kindly send evidence of payment to these contacts in Bursary: <br className="hidden md:block" /> <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong></p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Bottom Row: Application Portal Instructions */}
           <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
@@ -660,20 +711,18 @@ const TuitionFeesTable = () => {
                     Official Transactions
                   </motion.span>
                   <h3 className="text-4xl font-black text-slate-900 italic">
-                    Application Portal
+                    My-NBU Portal
                   </h3>
                 </div>
                 <Building2 className="w-12 h-12 text-slate-200" />
               </div>
 
               <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                All school fees and tuition payments must be processed through
-                the official{" "}
+                Please note that <strong className="text-slate-900">Acceptance</strong> and <strong className="text-slate-900">Result Verification fees</strong> must be paid via the{" "}
                 <strong className="text-slate-900">
-                  NBU Application Portal
+                  My-NBU Portal
                 </strong>
-                . Kindly log in to your dashboard (where you submitted your
-                application) to complete your payment.
+                . Kindly log in to your dashboard and complete these payments from the applicant <em>My Fees</em> page.
               </p>
               <a
                 href="https://application.nbu.edu.ng/"
@@ -682,7 +731,7 @@ const TuitionFeesTable = () => {
                 className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
               >
                 <Wallet className="w-5 h-5" />
-                Go to Application Portal
+                Go to My-NBU Portal
               </a>
             </div>
           </div>
