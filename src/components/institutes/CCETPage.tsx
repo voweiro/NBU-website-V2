@@ -114,7 +114,7 @@ const CCETPage = () => {
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <a
-              href="https://application.nbu.edu.ng"
+              href="https://forms.gle/BadHnPw35iq1am868"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-all shadow-lg shadow-[#e62627]/30 hover:-translate-y-0.5"
@@ -368,7 +368,7 @@ const CCETPage = () => {
                     Email
                   </p>
                   <p className="text-slate-500 font-semibold text-sm break-all">
-                    udechukwu.patrick@nbu.edu.ng
+                    ccet@nbu.edu.ng
                   </p>
                 </div>
               </div>

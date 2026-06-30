@@ -650,59 +650,8 @@ const TuitionFeesTable = () => {
             </motion.div>
           </div>
 
-          {/* Payment Information */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-[#e62627] p-10 md:p-16 rounded-[4rem] shadow-2xl shadow-[#e62627]/20 relative overflow-hidden mb-8 text-white"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
-            <div className="relative z-10">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
-                <div>
-                  <motion.span className="text-white/80 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
-                    Important Notice
-                  </motion.span>
-                  <h3 className="text-4xl font-black italic mb-3">
-                    Payment Information
-                  </h3>
-                  <p className="text-white/90 font-medium text-sm md:text-base max-w-xl leading-relaxed">
-                    Tuition fees for the following programmes should be paid to the respective account information below:
-                  </p>
-                </div>
-                <Wallet className="w-12 h-12 text-white/50" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
-                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Basic Medical, Mgt & Social Sciences and Engineering</h4>
-                  <p className="font-black text-2xl md:text-3xl">Zenith Bank</p>
-                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">1228497953</p>
-                </div>
-                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
-                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Law and CIT</h4>
-                  <p className="font-black text-2xl md:text-3xl">Fidelity Bank</p>
-                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">5601459692</p>
-                </div>
-              </div>
-
-              <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="flex-1">
-                  <p className="font-black text-xl mb-2">Contact Bursary</p>
-                  <p className="text-white/90 text-sm md:text-base leading-relaxed">For inquiries, call <br className="hidden md:block" /> <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong></p>
-                </div>
-                <div className="h-px w-full md:w-px md:h-20 bg-white/20"></div>
-                <div className="flex-1">
-                  <p className="font-black text-xl mb-2">Evidence of Payment</p>
-                  <p className="text-white/90 text-sm md:text-base leading-relaxed">Kindly send evidence of payment to these contacts in Bursary: <br className="hidden md:block" /> <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong></p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
           {/* Bottom Row: Application Portal Instructions */}
-          <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
+          <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden mb-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
             <div className="relative z-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
@@ -735,6 +684,56 @@ const TuitionFeesTable = () => {
               </a>
             </div>
           </div>
+
+          {/* Payment Information */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-[#e62627] p-10 md:p-16 rounded-[4rem] shadow-2xl shadow-[#e62627]/20 relative overflow-hidden text-white"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
+            <div className="relative z-10">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
+                <div>
+                  <motion.span className="text-white/80 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
+                    Important Notice
+                  </motion.span>
+                  <h3 className="text-4xl font-black italic mb-3">
+                    Payment Information
+                  </h3>
+                  <p className="text-white/90 font-medium text-sm md:text-base max-w-xl leading-relaxed">
+                    Tuition fees and Other Charges for the following programmes should be paid to the respective account information below:
+                  </p>
+                </div>
+                <Wallet className="w-12 h-12 text-white/50" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
+                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Basic Medical, Mgt & Social Sciences and Engineering</h4>
+                  <p className="font-black text-2xl md:text-3xl">Zenith Bank</p>
+                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">1228497953</p>
+                </div>
+                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
+                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Law and CIT</h4>
+                  <p className="font-black text-2xl md:text-3xl">Fidelity Bank</p>
+                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">5601459692</p>
+                </div>
+              </div>
+
+              <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
+                <p className="font-black text-xl mb-2">Evidence of Payment</p>
+                <p className="text-white/90 text-sm md:text-base leading-relaxed">
+                  Kindly send evidence of payment to the Bursary contacts below: <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong>
+                  <br className="hidden md:block" />
+                  <span className="inline-block mt-2">
+                    Please ensure you include your <strong className="text-white">Student Name, Department, and Email Address</strong> with the payment evidence.
+                  </span>
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Global Disclaimer */}
