@@ -651,7 +651,7 @@ const TuitionFeesTable = () => {
           </div>
 
           {/* Bottom Row: Application Portal Instructions */}
-          <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden mb-8">
+          {/* <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden mb-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
             <div className="relative z-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
@@ -687,7 +687,7 @@ const TuitionFeesTable = () => {
                 Go to My-NBU Portal
               </a>
             </div>
-          </div>
+          </div> */}
 
           {/* Payment Information */}
           {/* <motion.div
