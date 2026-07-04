@@ -667,11 +667,15 @@ const TuitionFeesTable = () => {
               </div>
 
               <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                Please note that <strong className="text-slate-900">Acceptance</strong> and <strong className="text-slate-900">Result Verification fees</strong> must be paid via the{" "}
+                Please note that{" "}
+                <strong className="text-slate-900">Acceptance</strong> and{" "}
                 <strong className="text-slate-900">
-                  My-NBU Portal
-                </strong>
-                . Kindly log in to your dashboard and complete these payments from the applicant <em>My Fees</em> page.
+                  Result Verification fees
+                </strong>{" "}
+                must be paid via the{" "}
+                <strong className="text-slate-900">My-NBU Portal</strong>.
+                Kindly log in to your dashboard and complete these payments from
+                the applicant <em>My Fees</em> page.
               </p>
               <a
                 href="https://application.nbu.edu.ng/"
@@ -686,7 +690,7 @@ const TuitionFeesTable = () => {
           </div>
 
           {/* Payment Information */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -733,7 +737,7 @@ const TuitionFeesTable = () => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Global Disclaimer */}
