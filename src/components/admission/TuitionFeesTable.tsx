@@ -10,7 +10,6 @@ import {
   FileText,
   ClipboardList,
   Utensils,
-  Building2,
 } from "lucide-react";
 
 const TuitionFeesTable = () => {

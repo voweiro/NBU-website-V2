@@ -168,6 +168,10 @@ export default function Navbar() {
         href: "/institutes/ccet",
         label: "Centre for Chinese Education & Technology (CCET)",
       },
+      {
+        href: "/institutes/sustainability-research-innovation",
+        label: "Centre for Sustainability, Research & Innovation",
+      },
     ],
   };
 
