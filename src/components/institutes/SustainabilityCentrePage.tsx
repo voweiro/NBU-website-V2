@@ -318,7 +318,7 @@ export default function SustainabilityCentrePage() {
                   </p>
                 </div>
                 <a
-                  href="https://www.nbu.edu.ng/summercamp2026"
+                  href="https://forms.gle/VrCmZsvdodhr3c5r8"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 rounded-2xl bg-white px-8 py-4 text-sm font-black uppercase tracking-widest text-slate-900 transition-all hover:bg-slate-100 shrink-0"
