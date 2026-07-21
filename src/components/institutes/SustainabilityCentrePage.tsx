@@ -107,7 +107,8 @@ const summerCampDetails = [
   },
   {
     label: "Catering",
-    value: "Balanced full meals daily with breakfast, lunch, and dinner included",
+    value:
+      "Balanced full meals daily with breakfast, lunch, and dinner included",
   },
 ];
 
@@ -211,7 +212,9 @@ export default function SustainabilityCentrePage() {
               Research & Innovation
             </h1>
             <p className="text-lg md:text-xl text-white/70 font-medium max-w-3xl mx-auto leading-relaxed mt-8">
-              A central hub connecting sustainability, innovation, and research to advance sustainable futures through executive education, policy engagement, and grant stewardship.
+              A central hub connecting sustainability, innovation, and research
+              to advance sustainable futures through executive education, policy
+              engagement, and grant stewardship.
             </p>
           </motion.div>
 
@@ -222,7 +225,7 @@ export default function SustainabilityCentrePage() {
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <a
-              href="https://www.nbu.edu.ng/summercamp2026"
+              href="https://forms.gle/VrCmZsvdodhr3c5r8"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-all shadow-lg shadow-[#e62627]/30 hover:-translate-y-0.5"
@@ -253,7 +256,11 @@ export default function SustainabilityCentrePage() {
               Theme: Bridging the Gap
             </div>
             <p className="text-slate-500 font-medium text-base mt-6 max-w-3xl mx-auto leading-relaxed">
-              Equipping next-gen leaders for university and global success. Gain quality camp experience in just 5 days. This premium residential summer camp helps students between ages 13 and 18 build future-proof tech skills, leadership capacity, and sustainability awareness.
+              Equipping next-gen leaders for university and global success. Gain
+              quality camp experience in just 5 days. This premium residential
+              summer camp helps students between ages 13 and 18 build
+              future-proof tech skills, leadership capacity, and sustainability
+              awareness.
             </p>
           </motion.div>
 
@@ -303,8 +310,12 @@ export default function SustainabilityCentrePage() {
                   <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/50 mb-3">
                     Registration Lines
                   </p>
-                  <p className="text-base font-bold text-white/90">0806 504 6000 / 0814 557 1400</p>
-                  <p className="text-sm font-medium text-white/60 mt-1">www.nbu.edu.ng/summercamp2026</p>
+                  <p className="text-base font-bold text-white/90">
+                    0806 504 6000 / 0814 557 1400
+                  </p>
+                  <p className="text-sm font-medium text-white/60 mt-1">
+                    www.nbu.edu.ng/summercamp2026
+                  </p>
                 </div>
                 <a
                   href="https://www.nbu.edu.ng/summercamp2026"
@@ -397,7 +408,8 @@ export default function SustainabilityCentrePage() {
               Strategic & Measurable Impact
             </h2>
             <p className="text-slate-400 font-medium text-base mt-6 max-w-2xl mx-auto leading-relaxed">
-              We translate global imperatives into local action through dedicated pillars of engagement.
+              We translate global imperatives into local action through
+              dedicated pillars of engagement.
             </p>
           </motion.div>
 
@@ -481,7 +493,8 @@ export default function SustainabilityCentrePage() {
                 </div>
                 <h2 className="text-3xl font-black italic mb-4">Vision</h2>
                 <p className="text-white/70 font-medium leading-relaxed">
-                  To be a topmost centre for accelerating global sustainability solutions through research and innovation.
+                  To be a topmost centre for accelerating global sustainability
+                  solutions through research and innovation.
                 </p>
               </motion.div>
             </div>
@@ -537,15 +550,15 @@ export default function SustainabilityCentrePage() {
               </motion.div>
             ))}
           </div>
-          
+
           <motion.div {...fadeInUp} className="text-center mt-24 mb-12">
-             <h3 className="text-2xl md:text-3xl font-black text-slate-900 italic">
+            <h3 className="text-2xl md:text-3xl font-black text-slate-900 italic">
               Full Catalogue
             </h3>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-             {programmeCatalogue.map((programme, idx) => (
+            {programmeCatalogue.map((programme, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
@@ -632,12 +645,17 @@ export default function SustainabilityCentrePage() {
             </div>
 
             <div className="mt-12 pt-12 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div>
-                  <p className="text-slate-900 font-black text-xl italic mb-2">Join the next cohort</p>
-                  <p className="text-slate-500 text-sm font-medium">The Centre welcomes professionals, policymakers, and corporate leaders.</p>
-                </div>
+              <div>
+                <p className="text-slate-900 font-black text-xl italic mb-2">
+                  Join the next cohort
+                </p>
+                <p className="text-slate-500 text-sm font-medium">
+                  The Centre welcomes professionals, policymakers, and corporate
+                  leaders.
+                </p>
+              </div>
               <a
-                href="https://application.nbu.edu.ng"
+                href="https://forms.gle/VrCmZsvdodhr3c5r8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-[#e62627] text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-all shadow-lg shadow-[#e62627]/20 hover:-translate-y-0.5 shrink-0"
