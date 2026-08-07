@@ -1,5 +1,6 @@
 "use client";
 import TuitionFeesTable from "@/components/admission/TuitionFeesTable";
+import ReturningStudentsFees from "@/components/admission/ReturningStudentsFees";
 import UndergraduateAdmissionsHero from "@/components/admission/UndergraduateAdmissionsHero";
 import tuition from "@/asserts/nbu-pics.png";
 export default function Tuition() {
@@ -16,6 +17,7 @@ export default function Tuition() {
           secondaryButtonAction={() => (window.location.href = "/programs")}
         />
         <TuitionFeesTable />
+        <ReturningStudentsFees />
       </main>
     </>
   );

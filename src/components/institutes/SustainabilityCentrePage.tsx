@@ -17,6 +17,7 @@ import {
   Globe,
 } from "lucide-react";
 
+
 const centrePillars = [
   {
     icon: GraduationCap,
