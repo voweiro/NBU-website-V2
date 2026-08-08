@@ -239,7 +239,7 @@ export default function ReturningStudentsFees() {
           </AnimatePresence>
         </div>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-xs font-black uppercase leading-6 tracking-widest text-slate-400">
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm font-semibold leading-7 text-slate-600 md:text-base">
           These fees apply to returning students only. New students should use the first-year fee schedule above.
         </p>
       </div>
