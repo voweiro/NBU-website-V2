@@ -290,15 +290,15 @@ const TuitionFeesTable = () => {
   ];
 
   return (
-    <section className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-slate-50 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="mb-16 text-center">
+        <div className="mb-10 text-center md:mb-16">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-black uppercase tracking-[0.3em] text-[10px] md:text-xs mb-4 block text-[#e62627]"
+            className="mb-4 block text-[10px] font-black uppercase tracking-[0.22em] text-[#e62627] md:text-xs md:tracking-[0.3em]"
           >
             Financial Information
           </motion.span>
@@ -306,23 +306,23 @@ const TuitionFeesTable = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black text-slate-900 mb-6"
+            className="mb-5 text-3xl font-black text-slate-900 sm:text-4xl md:mb-6 md:text-5xl"
           >
             Tuition & <span className="text-slate-400">Other Charges</span>
           </motion.h2>
-          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">
+          <p className="text-xs font-bold uppercase leading-6 tracking-[0.18em] text-slate-500 sm:text-sm sm:tracking-widest">
             Academic Session 2026 / 2027 — First Year Students
           </p>
         </div>
 
         {/* Custom Premium Tabs */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex bg-white p-2 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100">
+        <div className="mb-8 overflow-x-auto pb-2 md:mb-12">
+          <div className="mx-auto inline-flex min-w-max rounded-3xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-200/50 md:rounded-[2rem]">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative px-8 py-4 rounded-[1.5rem] flex items-center gap-3 transition-all duration-500 overflow-hidden ${
+                className={`relative flex h-12 items-center gap-2 overflow-hidden rounded-2xl px-4 text-left transition-all duration-500 sm:gap-3 sm:px-6 md:rounded-[1.5rem] md:px-8 ${
                   activeTab === tab.id
                     ? "text-white"
                     : "text-slate-400 hover:text-slate-600"
@@ -335,8 +335,8 @@ const TuitionFeesTable = () => {
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
-                <tab.icon className={`w-4 h-4 relative z-10`} />
-                <span className="text-xs font-black uppercase tracking-widest relative z-10">
+                <tab.icon className="relative z-10 h-4 w-4 shrink-0" />
+                <span className="relative z-10 whitespace-nowrap text-[10px] font-black uppercase tracking-[0.14em] sm:text-xs sm:tracking-widest">
                   {tab.label}
                 </span>
               </button>
@@ -345,7 +345,7 @@ const TuitionFeesTable = () => {
         </div>
 
         {/* Content Area */}
-        <div className="bg-white rounded-[3rem] shadow-2xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+        <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl shadow-slate-200/60 md:rounded-[3rem]">
           <AnimatePresence mode="wait">
             {(activeTab === "classic" || activeTab === "deluxe") && (
               <motion.div
@@ -355,7 +355,7 @@ const TuitionFeesTable = () => {
                 exit={{ opacity: 0, x: -20 }}
                 className="overflow-x-auto custom-scrollbar"
               >
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[940px] border-collapse text-left">
                   <thead>
                     <tr className="bg-slate-900 text-white">
                       <th className="px-8 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">
@@ -428,7 +428,7 @@ const TuitionFeesTable = () => {
                 exit={{ opacity: 0, x: -20 }}
                 className="overflow-x-auto custom-scrollbar"
               >
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[980px] border-collapse text-left">
                   <thead>
                     <tr className="bg-slate-900 text-white">
                       <th className="px-6 py-8 first:rounded-tl-[3rem] font-black uppercase tracking-widest text-[10px]">
@@ -510,15 +510,15 @@ const TuitionFeesTable = () => {
         </div>
 
         {/* Additional Financial Details */}
-        <div className="mt-32 space-y-20">
+        <div className="mt-16 space-y-10 md:mt-32 md:space-y-20">
           {/* Top Row: Payment Structure & Terms */}
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Payment Structure */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 border-l-8 border-l-[#e62627]"
+              className="rounded-3xl border border-l-4 border-slate-100 border-l-[#e62627] bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8 md:rounded-[3.5rem] md:border-l-8 md:p-12"
             >
               <div className="flex items-center gap-6 mb-8">
                 <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-[#e62627]">
@@ -556,7 +556,7 @@ const TuitionFeesTable = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 border-l-8 border-l-slate-700"
+              className="rounded-3xl border border-l-4 border-slate-100 border-l-slate-700 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8 md:rounded-[3.5rem] md:border-l-8 md:p-12"
             >
               <div className="flex items-center gap-6 mb-8">
                 <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600">
@@ -589,13 +589,13 @@ const TuitionFeesTable = () => {
           </div>
 
           {/* Middle Row: Notes & Feeding */}
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Note Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-slate-900 p-10 md:p-12 rounded-[3.5rem] shadow-2xl shadow-slate-900/10 text-white border-l-8 border-l-[#e62627]"
+              className="rounded-3xl border-l-4 border-l-[#e62627] bg-slate-900 p-6 text-white shadow-2xl shadow-slate-900/10 sm:p-8 md:rounded-[3.5rem] md:border-l-8 md:p-12"
             >
               <div className="flex items-center gap-6 mb-8">
                 <div className="w-14 h-14 bg-[#e62627]/10 rounded-2xl flex items-center justify-center text-[#e62627]">
@@ -632,7 +632,7 @@ const TuitionFeesTable = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white p-10 md:p-12 rounded-[3.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-center"
+              className="flex flex-col justify-center rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8 md:rounded-[3.5rem] md:p-12"
             >
               <div className="flex items-center gap-6 mb-6">
                 <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400">
@@ -651,7 +651,7 @@ const TuitionFeesTable = () => {
           </div>
 
           {/* Bottom Row: Application Portal Instructions */}
-          <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden mb-8">
+          <div className="relative mb-8 overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8 md:rounded-[4rem] md:p-16">
             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
             <div className="relative z-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
@@ -659,7 +659,7 @@ const TuitionFeesTable = () => {
                   <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
                     Official Transactions
                   </motion.span>
-                  <h3 className="text-4xl font-black text-slate-900 italic">
+                  <h3 className="text-3xl font-black italic text-slate-900 md:text-4xl">
                     My-NBU Portal
                   </h3>
                 </div>
@@ -681,7 +681,7 @@ const TuitionFeesTable = () => {
                 href="https://application.nbu.edu.ng/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-[#e62627] text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#c51f20] transition-colors shadow-lg shadow-[#e62627]/20"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-[#e62627] px-6 py-4 text-center text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-[#e62627]/20 transition-colors hover:bg-[#c51f20] sm:w-auto sm:px-10 sm:py-5 sm:text-sm"
               >
                 <Wallet className="w-5 h-5" />
                 Go to My-NBU Portal
@@ -694,7 +694,7 @@ const TuitionFeesTable = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-[#e62627] p-10 md:p-16 rounded-[4rem] shadow-2xl shadow-[#e62627]/20 relative overflow-hidden text-white"
+            className="relative overflow-hidden rounded-3xl bg-[#e62627] p-6 text-white shadow-2xl shadow-[#e62627]/20 sm:p-8 md:rounded-[4rem] md:p-16"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
             <div className="relative z-10">
@@ -703,7 +703,7 @@ const TuitionFeesTable = () => {
                   <motion.span className="text-white/80 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
                     Important Notice
                   </motion.span>
-                  <h3 className="text-4xl font-black italic mb-3">
+                  <h3 className="mb-3 text-3xl font-black italic md:text-4xl">
                     Payment Information
                   </h3>
                   <p className="text-white/90 font-medium text-sm md:text-base max-w-xl leading-relaxed">
@@ -717,12 +717,12 @@ const TuitionFeesTable = () => {
                 <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
                   <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Basic Medical, Mgt & Social Sciences and Engineering</h4>
                   <p className="font-black text-2xl md:text-3xl">Zenith Bank</p>
-                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">1228497953</p>
+                  <p className="mt-3 break-all font-mono text-2xl font-black tracking-wider md:text-4xl">1228497953</p>
                 </div>
                 <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
                   <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Law and CIT</h4>
                   <p className="font-black text-2xl md:text-3xl">Fidelity Bank</p>
-                  <p className="font-black text-3xl md:text-4xl tracking-wider font-mono mt-3">5601459692</p>
+                  <p className="mt-3 break-all font-mono text-2xl font-black tracking-wider md:text-4xl">5601459692</p>
                 </div>
               </div>
 

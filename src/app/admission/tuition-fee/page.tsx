@@ -36,38 +36,38 @@ export default function Tuition() {
           secondaryButtonText="View Fees"
           secondaryButtonAction={() => (window.location.href = "#fee-category")}
         />
-        <section id="fee-category" className="bg-slate-50 pt-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="mb-10 text-center">
-              <p className="mb-3 text-[10px] font-black uppercase tracking-[0.3em] text-[#e62627] md:text-xs">
+        <section id="fee-category" className="bg-slate-50 pt-14 md:pt-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="mb-8 text-center md:mb-10">
+              <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#e62627] md:text-xs md:tracking-[0.3em]">
                 Select Fee Schedule
               </p>
-              <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
+              <h2 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl md:text-5xl">
                 Choose Your Student Category
               </h2>
             </div>
 
-            <div className="grid gap-4 rounded-[2rem] border border-slate-100 bg-white p-3 shadow-xl shadow-slate-200/60 md:grid-cols-2">
+            <div className="grid gap-3 rounded-3xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-200/60 sm:p-3 md:grid-cols-2 md:gap-4 md:rounded-[2rem]">
               {feeAudiences.map((audience) => (
                 <button
                   key={audience.id}
                   type="button"
                   onClick={() => setActiveAudience(audience.id)}
-                  className={`flex min-h-24 items-center gap-4 rounded-[1.5rem] px-5 text-left transition-all duration-300 ${
+                  className={`flex min-h-20 w-full items-center gap-3 rounded-2xl px-4 text-left transition-all duration-300 sm:min-h-24 sm:gap-4 sm:rounded-[1.5rem] sm:px-5 ${
                     activeAudience === audience.id
                       ? "bg-[#e62627] text-white shadow-lg shadow-red-600/20"
                       : "bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
                   <span
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${
                       activeAudience === audience.id ? "bg-white/15 text-white" : "bg-white text-[#e62627]"
                     }`}
                   >
-                    <audience.icon className="h-5 w-5" />
+                    <audience.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
-                  <span>
-                    <span className="block text-sm font-black uppercase tracking-widest">
+                  <span className="min-w-0">
+                    <span className="block text-xs font-black uppercase tracking-[0.14em] sm:text-sm sm:tracking-widest">
                       {audience.label}
                     </span>
                     <span

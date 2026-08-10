@@ -119,15 +119,15 @@ export default function ReturningStudentsFees() {
   );
 
   return (
-    <section className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <section className="bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <div className="max-w-3xl">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-4 block text-[10px] font-black uppercase tracking-[0.3em] text-[#e62627] md:text-xs"
+              className="mb-4 block text-[10px] font-black uppercase tracking-[0.22em] text-[#e62627] md:text-xs md:tracking-[0.3em]"
             >
               2026 / 2027 Academic Session
             </motion.span>
@@ -135,7 +135,7 @@ export default function ReturningStudentsFees() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl font-black leading-tight text-slate-900 md:text-5xl"
+              className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl md:text-5xl"
             >
               Returning Students <span className="text-slate-400">School Fees</span>
             </motion.h2>
@@ -148,27 +148,27 @@ export default function ReturningStudentsFees() {
             href="/documents/returning-students-fees-2026-2027.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-6 text-xs font-black uppercase tracking-widest text-slate-700 transition hover:border-[#e62627] hover:bg-red-50 hover:text-[#e62627]"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-6 text-xs font-black uppercase tracking-widest text-slate-700 transition hover:border-[#e62627] hover:bg-red-50 hover:text-[#e62627] sm:w-auto"
           >
             <Download className="h-4 w-4" />
             Download PDF
           </Link>
         </div>
 
-        <div className="mb-10 grid gap-4 md:grid-cols-3">
+        <div className="mb-8 grid gap-3 sm:gap-4 md:mb-10 md:grid-cols-3">
           <SummaryTile label="Active View" value={activeTotalLabel} icon={WalletCards} />
           <SummaryTile label="Fidelity Bank Faculties" value={String(bankCounts.FIDELITY)} icon={Landmark} />
           <SummaryTile label="Zenith Bank Faculties" value={String(bankCounts.ZENITH)} icon={Landmark} />
         </div>
 
-        <div className="mb-8 flex overflow-x-auto pb-2">
-          <div className="inline-flex rounded-[2rem] border border-slate-100 bg-slate-50 p-2">
+        <div className="mb-8 overflow-x-auto pb-2">
+          <div className="inline-flex min-w-max rounded-3xl border border-slate-100 bg-slate-50 p-2 md:rounded-[2rem]">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex h-12 items-center gap-3 rounded-[1.5rem] px-6 text-xs font-black uppercase tracking-widest transition ${
+                className={`relative flex h-12 items-center gap-2 rounded-2xl px-4 text-[10px] font-black uppercase tracking-[0.14em] transition sm:gap-3 sm:px-6 sm:text-xs sm:tracking-widest md:rounded-[1.5rem] ${
                   activeTab === tab.id ? "text-white" : "text-slate-400 hover:text-slate-700"
                 }`}
               >
@@ -186,7 +186,7 @@ export default function ReturningStudentsFees() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-xl shadow-slate-200/50">
+        <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl shadow-slate-200/50 md:rounded-[2rem]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -195,7 +195,7 @@ export default function ReturningStudentsFees() {
               exit={{ opacity: 0, x: -18 }}
               className="overflow-x-auto custom-scrollbar"
             >
-              <table className="w-full min-w-[920px] border-collapse text-left">
+              <table className="w-full min-w-[860px] border-collapse text-left">
                 <thead>
                   <tr className="bg-slate-950 text-white">
                     <th className="px-6 py-7 text-[10px] font-black uppercase tracking-widest">Faculty / Course</th>
