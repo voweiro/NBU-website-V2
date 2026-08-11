@@ -9,7 +9,8 @@ import { Building2, Download, Home, Landmark, WalletCards } from "lucide-react";
 type FeeRow = {
   faculty: string;
   tuition: string;
-  medical: string;
+  development: string;
+  otherCharges: string;
   accommodation: string;
   total: string;
   bank: "FIDELITY" | "ZENITH";
@@ -18,44 +19,51 @@ type FeeRow = {
 const baseRows = [
   {
     faculty: "Law",
-    tuition: "2,223,000.00",
-    medical: "201,400.00",
+    tuition: "1,303,000.00",
+    development: "100,000.00",
+    otherCharges: "1,021,400.00",
     bank: "FIDELITY" as const,
   },
   {
     faculty: "Computing and Information Technology",
-    tuition: "1,802,600.00",
-    medical: "201,400.00",
+    tuition: "900,000.00",
+    development: "100,000.00",
+    otherCharges: "1,004,000.00",
     bank: "FIDELITY" as const,
   },
   {
     faculty: "Management and Social Sciences",
-    tuition: "1,542,600.00",
-    medical: "201,400.00",
+    tuition: "700,000.00",
+    development: "100,000.00",
+    otherCharges: "944,000.00",
     bank: "ZENITH" as const,
   },
   {
     faculty: "Medicine & Surgery",
-    tuition: "3,226,600.00",
-    medical: "201,400.00",
+    tuition: "2,000,000.00",
+    development: "100,000.00",
+    otherCharges: "1,328,000.00",
     bank: "ZENITH" as const,
   },
   {
     faculty: "Nursing",
-    tuition: "2,626,600.00",
-    medical: "201,400.00",
+    tuition: "1,400,000.00",
+    development: "100,000.00",
+    otherCharges: "1,328,000.00",
     bank: "ZENITH" as const,
   },
   {
     faculty: "Medical Laboratory Science",
-    tuition: "2,226,600.00",
-    medical: "201,400.00",
+    tuition: "1,000,000.00",
+    development: "100,000.00",
+    otherCharges: "1,328,000.00",
     bank: "ZENITH" as const,
   },
   {
     faculty: "Engineering",
-    tuition: "2,226,600.00",
-    medical: "201,400.00",
+    tuition: "1,000,000.00",
+    development: "100,000.00",
+    otherCharges: "1,328,000.00",
     bank: "ZENITH" as const,
   },
 ];
@@ -195,12 +203,13 @@ export default function ReturningStudentsFees() {
               exit={{ opacity: 0, x: -18 }}
               className="overflow-x-auto custom-scrollbar"
             >
-              <table className="w-full min-w-[860px] border-collapse text-left">
+              <table className="w-full min-w-[960px] border-collapse text-left">
                 <thead>
                   <tr className="bg-slate-950 text-white">
                     <th className="px-6 py-7 text-[10px] font-black uppercase tracking-widest">Faculty / Course</th>
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Tuition</th>
-                    <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Medical Fee</th>
+                    <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Development</th>
+                    <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Other Charges</th>
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Accommodation</th>
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Bank</th>
                     <th className="bg-[#e62627] px-6 py-7 text-center text-[10px] font-black uppercase tracking-widest">Total Fees</th>
@@ -217,7 +226,8 @@ export default function ReturningStudentsFees() {
                     >
                       <td className="px-6 py-6 text-sm font-black text-slate-800">{row.faculty}</td>
                       <MoneyCell value={row.tuition} />
-                      <MoneyCell value={row.medical} />
+                      <MoneyCell value={row.development} />
+                      <MoneyCell value={row.otherCharges} />
                       <MoneyCell value={row.accommodation} />
                       <td className="px-4 py-6 text-center">
                         <span className={`rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-widest ${

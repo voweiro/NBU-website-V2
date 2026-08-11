@@ -173,6 +173,10 @@ export default function Navbar() {
         label: "Centre for Sustainability, Research & Innovation",
       },
     ],
+    "campus life": [
+      { href: "/campus-life", label: "Campus Overview" },
+      { href: "/campus-life/hostels", label: "Hostels & Accommodation" },
+    ],
   };
 
   const isActiveLink = (href: string): boolean => {
@@ -370,22 +374,7 @@ export default function Navbar() {
                   )}
                 </Link> */}
 
-                <Link
-                  href="/campus-life"
-                  className={`flex items-center px-4 py-2 rounded-xl text-[14px] 2xl:text-[15px] font-bold transition-all duration-200 relative whitespace-nowrap ${
-                    isActiveLink("/campus-life")
-                      ? "text-[#e62627]"
-                      : "text-slate-700 hover:text-slate-950"
-                  }`}
-                >
-                  Campus Life
-                  {isActiveLink("/campus-life") && (
-                    <motion.span
-                      layoutId="activeNav"
-                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#e62627]"
-                    />
-                  )}
-                </Link>
+
 
                 <Link
                   href="/contact"
@@ -631,17 +620,7 @@ export default function Navbar() {
                     Pay Fees
                   </Link> */}
 
-                  <Link
-                    href="/campus-life"
-                    onClick={closeMobileMenu}
-                    className={`block p-4 rounded-xl text-base font-bold transition-all ${
-                      isActiveLink("/campus-life")
-                        ? "text-[#e62627]"
-                        : "text-white"
-                    }`}
-                  >
-                    Campus Life
-                  </Link>
+
 
                   <Link
                     href="/contact"
