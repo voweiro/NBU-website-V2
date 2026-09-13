@@ -127,7 +127,7 @@ export default function Navbar() {
     ],
     academics: [
       {
-        href: "#",
+        href: "/academics/faculties",
         label: "Faculties",
         subItems: [
           {
@@ -146,22 +146,22 @@ export default function Navbar() {
           { href: "/academics/faculties/law", label: "Law" },
         ],
       },
-      { href: "#", label: "Programs" },
+      { href: "/academics/programs", label: "Programs" },
     ],
     admissions: [
       { href: "/admission/undergraduate", label: "Undergraduate" },
-      { href: "#", label: "Postgraduate" },
       { href: "/admission/tuition-fee", label: "Tuition and Other charges" },
     ],
     resources: [
       { href: "https://vle.nbu.edu.ng/", label: "NBU-LMS" },
       { href: "/resources/academic-calendar", label: "Academic Calendar" },
       { href: "/news", label: "News & Updates" },
+      { href: "/careers", label: "Careers" },
       { href: "/resources/nbulletin", label: "N-Bulletin" },
       { href: "/resources/faq", label: "FAQ" },
       { href: "/resources/nbu-statistics", label: "NBU Statistics" },
       { href: "https://bs.nbu.edu.ng/", label: "NBU Business School" },
-      { href: "#", label: "Library" },
+      { href: "/library", label: "Library" },
     ],
     "institutes & research centres": [
       {

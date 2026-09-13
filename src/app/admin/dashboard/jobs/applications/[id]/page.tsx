@@ -1,0 +1,123 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { ArrowLeft, ExternalLink, Loader2, MailCheck, Save } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useGetJobApplicationByIdQuery, useUpdateJobApplicationStatusMutation } from '@/store/services/jobsService';
+import type { ApplicationStatus } from '@/store/services/jobsService';
+
+export default function JobApplicationReviewPage() {
+  const params = useParams();
+  const id = params.id as string;
+  const { data: application, isLoading } = useGetJobApplicationByIdQuery(id, { skip: !id });
+  const [updateStatus, { isLoading: saving }] = useUpdateJobApplicationStatusMutation();
+  const [status, setStatus] = useState<ApplicationStatus>('SUBMITTED');
+  const [adminNotes, setAdminNotes] = useState('');
+  const [interviewLink, setInterviewLink] = useState('');
+  const [nextStepInstructions, setNextStepInstructions] = useState('');
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!application) return;
+    setStatus(application.status);
+    setAdminNotes(application.adminNotes || '');
+    setInterviewLink(application.interviewLink || '');
+    setNextStepInstructions(application.nextStepInstructions || '');
+  }, [application]);
+
+  const handleSave = async (sendEmail: boolean) => {
+    if (!application) return;
+    setMessage('');
+    const result = await updateStatus({ id: application.id, status, adminNotes, interviewLink, nextStepInstructions, sendEmail }).unwrap();
+    setMessage(sendEmail ? (result.mail.sent ? 'Status saved and email sent.' : 'Status saved. Email not sent: ' + (result.mail.reason || 'mail unavailable')) : 'Status saved without sending email.');
+  };
+
+  if (isLoading || !application) {
+    return <div className="flex justify-center py-24"><Loader2 className="w-10 h-10 animate-spin text-red-600" /></div>;
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-6 pb-20">
+      <Link href="/admin/dashboard/jobs" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-red-600">
+        <ArrowLeft className="w-4 h-4" /> Back to Jobs
+      </Link>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6">
+          <div>
+            <p className="text-xs font-black uppercase tracking-widest text-red-600">{application.job?.title}</p>
+            <h2 className="text-3xl font-black text-slate-900 mt-2">{application.fullName}</h2>
+            <p className="text-slate-500">{application.email}{application.phone ? ' / ' + application.phone : ''}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <Info label="Current Role" value={application.currentRole} />
+            <Info label="Experience" value={application.yearsOfExperience} />
+            <Info label="Portfolio" value={application.portfolioUrl} link />
+            <Info label="LinkedIn" value={application.linkedInUrl} link />
+            <Info label="Resume" value={application.resumeUrl} link />
+          </div>
+
+          <div>
+            <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-3">Cover Letter</h3>
+            <div className="rounded-2xl bg-slate-50 p-5 text-sm leading-7 text-slate-700 whitespace-pre-line">{application.coverLetter}</div>
+          </div>
+        </section>
+
+        <aside className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6 h-fit">
+          <div className="space-y-2">
+            <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Application Status</Label>
+            <Select value={status} onValueChange={(value) => setStatus(value as ApplicationStatus)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="SUBMITTED">Submitted</SelectItem>
+                <SelectItem value="REVIEWING">Reviewing</SelectItem>
+                <SelectItem value="APPROVED">Proceed</SelectItem>
+                <SelectItem value="REJECTED">Reject</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Google Calendar Booking Link</Label>
+            <Input value={interviewLink} onChange={(e) => setInterviewLink(e.target.value)} placeholder="https://calendar.app.google/..." className="rounded-xl border-slate-200" />
+          </div>
+          <div className="space-y-2">
+            <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Next Step Instructions</Label>
+            <Textarea value={nextStepInstructions} onChange={(e) => setNextStepInstructions(e.target.value)} rows={5} className="rounded-xl border-slate-200" />
+          </div>
+          <div className="space-y-2">
+            <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Internal Notes</Label>
+            <Textarea value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} rows={5} className="rounded-xl border-slate-200" />
+          </div>
+          {message && <p className="rounded-2xl bg-slate-50 p-3 text-xs font-bold text-slate-600">{message}</p>}
+          <div className="space-y-3">
+            <Button onClick={() => handleSave(true)} disabled={saving} className="w-full bg-red-600 hover:bg-red-700 text-white rounded-2xl h-12 font-black uppercase tracking-widest text-xs">
+              {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <MailCheck className="w-4 h-4 mr-2" />}
+              Save and Email
+            </Button>
+            <Button onClick={() => handleSave(false)} disabled={saving} variant="outline" className="w-full rounded-2xl h-12 font-black uppercase tracking-widest text-xs">
+              <Save className="w-4 h-4 mr-2" /> Save Only
+            </Button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function Info({ label, value, link }: { label: string; value?: string | null; link?: boolean }) {
+  return (
+    <div className="rounded-2xl border border-slate-100 p-4">
+      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">{label}</p>
+      {value ? (
+        link ? <a href={value} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-red-600 break-all">Open <ExternalLink className="w-3 h-3" /></a> : <p className="text-sm font-bold text-slate-800">{value}</p>
+      ) : <p className="text-sm text-slate-300">Not provided</p>}
+    </div>
+  );
+}

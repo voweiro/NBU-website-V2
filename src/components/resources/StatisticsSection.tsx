@@ -78,14 +78,14 @@ const StatisticsSection = () => {
                whileInView={{ opacity: 1, scale: 1 }}
                className="h-[400px] md:h-[500px] w-full bg-white rounded-[3rem] shadow-xl shadow-slate-100 border border-slate-50 p-8"
             >
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 320, height: 350 }}>
                 <PieChart>
                   <Pie
                     data={budgetaryAllocation}
                     cx="50%"
                     cy="50%"
-                    innerRadius={100}
-                    outerRadius={160}
+                    innerRadius="50%"
+                    outerRadius="80%"
                     paddingAngle={8}
                     dataKey="value"
                     animationDuration={1500}
@@ -161,7 +161,7 @@ const StatisticsSection = () => {
                     <div className="px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-widest">Base Session</div>
                  </div>
                  <div className="h-[350px] mb-8">
-                    <ResponsiveContainer width="100%" height="100%">
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 320, height: 350 }}>
                       <PieChart>
                         <Pie
                           data={students2023_2024}
@@ -204,7 +204,7 @@ const StatisticsSection = () => {
                     <div className="px-4 py-1.5 bg-[#e62627] text-white rounded-full text-[10px] font-black uppercase tracking-widest">Current Session</div>
                  </div>
                  <div className="h-[350px] mb-8">
-                    <ResponsiveContainer width="100%" height="100%">
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 320, height: 350 }}>
                       <PieChart>
                         <Pie
                           data={students2024_2025}

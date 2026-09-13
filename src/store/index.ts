@@ -9,6 +9,7 @@ import './services/bulletinsService';
 import './services/newsService';
 import './services/staffService';
 import './services/mediaService';
+import './services/jobsService';
 
 export const store = configureStore({
   reducer: {

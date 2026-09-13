@@ -2,12 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+
 import {
-  FaFacebookF,
-  FaTwitter,
-  FaInstagram,
-  FaLinkedinIn,
   FaPhoneAlt,
   FaMapMarkerAlt,
 } from "react-icons/fa";
@@ -31,24 +27,14 @@ const footerLinks = [
         name: "Student Portal",
         href: "https://mynbu.nbu.edu.ng/login",
       },
-      { name: "E-Library", href: "#" },
-      { name: "News & Events", href: "#" },
-      { name: "N-bulletin", href: "/nbulletin" },
-      { name: "FAQ", href: "/faq" },
+      { name: "E-Library", href: "/library" },
+      { name: "News & Events", href: "/news" },
+      { name: "N-bulletin", href: "/resources/nbulletin" },
+      { name: "FAQ", href: "/resources/faq" },
     ],
   },
 ];
 
-const socialLinks = [
-  { icon: FaFacebookF, href: "#", color: "hover:bg-blue-600" },
-  { icon: FaTwitter, href: "#", color: "hover:bg-sky-500" },
-  {
-    icon: FaInstagram,
-    href: "#",
-    color: "hover:bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600",
-  },
-  { icon: FaLinkedinIn, href: "#", color: "hover:bg-blue-700" },
-];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -84,19 +70,6 @@ export default function Footer() {
               heart of Nigeria.
             </p>
 
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social, idx) => (
-                <motion.a
-                  key={idx}
-                  href={social.href}
-                  whileHover={{ y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 ${social.color} hover:text-white text-gray-400`}
-                >
-                  <social.icon size={18} />
-                </motion.a>
-              ))}
-            </div>
           </div>
 
           {/* Navigation Links */}
@@ -127,28 +100,14 @@ export default function Footer() {
               <div className="absolute top-0 right-0 -mr-8 -mt-8 w-24 h-24 bg-[#e62627] rounded-full blur-[40px] opacity-20 group-hover:opacity-40 transition-opacity" />
 
               <h3 className="text-white font-semibold text-xl mb-2">
-                Newsletter
+                University Updates
               </h3>
               <p className="text-sm text-gray-400 mb-6">
                 Stay updated with the latest news, events, and academic updates
                 from NBU.
               </p>
 
-              <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-                <div className="relative">
-                  <input
-                    type="email"
-                    placeholder="your@email.com"
-                    className="w-full px-4 py-3 bg-slate-900/50 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#e62627]/50 focus:border-[#e62627] transition-all text-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute right-2 top-1.5 bottom-1.5 px-4 bg-[#e62627] text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2 text-xs font-semibold"
-                  >
-                    Join
-                  </button>
-                </div>
-              </form>
+              <Link href="/news" className="inline-block px-4 py-3 bg-[#e62627] text-white rounded-lg hover:bg-red-700 text-sm font-semibold">Read the latest news</Link>
             </div>
 
             {/* Contact Info Snippet */}
@@ -176,20 +135,7 @@ export default function Footer() {
           <p className="text-sm text-gray-500">
             © {currentYear} Nigeria British University. All rights reserved.
           </p>
-          <div className="flex items-center gap-8 text-sm">
-            <Link
-              href="/privacy-policy"
-              className="text-gray-500 hover:text-white transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-gray-500 hover:text-white transition-colors"
-            >
-              Terms of Use
-            </Link>
-          </div>
+
         </div>
       </div>
     </footer>

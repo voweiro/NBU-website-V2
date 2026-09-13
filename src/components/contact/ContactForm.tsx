@@ -5,6 +5,18 @@ import { motion } from "framer-motion";
 import { Send, User, Mail, MessageSquare } from "lucide-react";
 
 const ContactForm = () => {
+  const [emailOpened, setEmailOpened] = React.useState(false);
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    if (!name || !email || !message) return;
+    const body = [message, '', 'Name: ' + name, 'Reply email: ' + email].join('\n');
+    window.location.href = 'mailto:enquiries@nbu.edu.ng?subject=' + encodeURIComponent('Website enquiry from ' + name) + '&body=' + encodeURIComponent(body);
+    setEmailOpened(true);
+  };
   return (
     <section className="py-24 bg-slate-50 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1000px] bg-white -z-10 skew-y-3 origin-top-left" />
@@ -25,25 +37,25 @@ const ContactForm = () => {
                   </p>
                </div>
 
-               <form className="space-y-6">
+               <form className="space-y-6" onSubmit={handleSubmit}>
                  <div className="grid md:grid-cols-2 gap-6">
                    <div className="space-y-2">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Full Name</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4" htmlFor="contact-name">Full Name</label>
                      <div className="relative group">
                        <User className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300 group-focus-within:text-[#e62627] transition-colors" />
                        <input 
-                         type="text" 
+                         type="text" id="contact-name" name="name" required maxLength={100} 
                          className="w-full pl-16 pr-8 py-5 bg-slate-50 border-2 border-transparent focus:border-[#e62627]/20 focus:bg-white rounded-2xl outline-none transition-all font-bold text-slate-900"
                          placeholder="John Doe"
                        />
                      </div>
                    </div>
                    <div className="space-y-2">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Email Address</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4" htmlFor="contact-email">Email Address</label>
                      <div className="relative group">
                        <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300 group-focus-within:text-[#e62627] transition-colors" />
                        <input 
-                         type="email" 
+                         type="email" id="contact-email" name="email" required maxLength={254} 
                          className="w-full pl-16 pr-8 py-5 bg-slate-50 border-2 border-transparent focus:border-[#e62627]/20 focus:bg-white rounded-2xl outline-none transition-all font-bold text-slate-900"
                          placeholder="john@example.com"
                        />
@@ -52,10 +64,10 @@ const ContactForm = () => {
                  </div>
 
                  <div className="space-y-2">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Your Message</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4" htmlFor="contact-message">Your Message</label>
                    <div className="relative group">
                      <MessageSquare className="absolute left-6 top-7 w-5 h-5 text-slate-300 group-focus-within:text-[#e62627] transition-colors" />
-                     <textarea 
+                     <textarea id="contact-message" name="message" required maxLength={1500} 
                        className="w-full pl-16 pr-8 py-6 bg-slate-50 border-2 border-transparent focus:border-[#e62627]/20 focus:bg-white rounded-[2rem] outline-none transition-all font-bold text-slate-900 h-48 resize-none"
                        placeholder="How can we help you?"
                      ></textarea>
@@ -64,8 +76,12 @@ const ContactForm = () => {
 
                  <button className="w-full py-6 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-xs hover:bg-[#e62627] transition-all flex items-center justify-center gap-4 group">
                    <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                   Send Message
+                   Open Email App
                  </button>
+                 <p className="text-sm text-slate-500" role="status">
+                   {emailOpened ? 'Send the prepared message in your email app. If it did not open, email enquiries@nbu.edu.ng directly.' : 'This opens a prepared message in your email app for you to send.'}
+                 </p>
+                 <a href="mailto:enquiries@nbu.edu.ng" className="block text-sm underline">enquiries@nbu.edu.ng</a>
                </form>
             </motion.div>
           </div>
@@ -80,7 +96,7 @@ const ContactForm = () => {
                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#e62627] rounded-full blur-[60px] opacity-20" />
                    <h3 className="text-xl font-black mb-4 tracking-widest uppercase">Response Time</h3>
                    <p className="text-white/60 text-sm font-medium leading-relaxed">
-                      Our support team typically responds to all inquiries within 24 business hours. For urgent matters, please use the live chat or call us directly.
+                      For urgent enquiries, use the contact details on this page. Messages are sent through your email app.
                    </p>
                 </div>
 

@@ -20,7 +20,8 @@ import {
   ShieldCheck,
   School,
   Building2,
-  Calendar
+  Calendar,
+  Briefcase
 } from 'lucide-react';
 
 const navItems = [
@@ -43,6 +44,11 @@ const navItems = [
     label: 'N-Bulletin',
     href: '/admin/dashboard/bulletins',
     icon: <BookOpen className="w-5 h-5" />,
+  },
+  {
+    label: 'Jobs',
+    href: '/admin/dashboard/jobs',
+    icon: <Briefcase className="w-5 h-5" />,
   },
   {
     label: 'Staff Directory',
