@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { JobInput, JobPost } from '@/store/services/jobsService';
 
 const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -21,6 +22,7 @@ type FormState = {
   department: string;
   location: string;
   employmentType: string;
+  workArrangement: string;
   summary: string;
   description: string;
   responsibilities: string;
@@ -37,6 +39,7 @@ const initialState = (job?: JobPost): FormState => ({
   department: job?.department || '',
   location: job?.location || '',
   employmentType: job?.employmentType || '',
+  workArrangement: job?.workArrangement || 'ONSITE',
   summary: job?.summary || '',
   description: job?.description || '',
   responsibilities: toLines(job?.responsibilities),
@@ -80,6 +83,7 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
         department: form.department || null,
         location: form.location || null,
         employmentType: form.employmentType || null,
+        workArrangement: form.workArrangement as JobInput['workArrangement'],
         summary: form.summary,
         description: form.description,
         responsibilities: fromLines(form.responsibilities),
@@ -118,7 +122,7 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
             <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Slug</Label>
             <Input required value={form.slug} onChange={(e) => updateField('slug', slugify(e.target.value))} className="rounded-xl border-slate-200 h-10 bg-slate-50 font-mono text-sm" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="space-y-2">
               <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Department</Label>
               <Input value={form.department} onChange={(e) => updateField('department', e.target.value)} className="rounded-xl border-slate-200" />
@@ -130,6 +134,17 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
             <div className="space-y-2">
               <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Employment Type</Label>
               <Input value={form.employmentType} onChange={(e) => updateField('employmentType', e.target.value)} placeholder="Full-time" className="rounded-xl border-slate-200" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Work Arrangement</Label>
+              <Select value={form.workArrangement} onValueChange={(value) => updateField('workArrangement', value)}>
+                <SelectTrigger className="h-10"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ONSITE">Onsite</SelectItem>
+                  <SelectItem value="REMOTE">Remote</SelectItem>
+                  <SelectItem value="HYBRID">Hybrid</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <div className="space-y-2">
@@ -180,3 +195,4 @@ function TextareaBlock({ label, value, onChange }: { label: string; value: strin
     </div>
   );
 }
+

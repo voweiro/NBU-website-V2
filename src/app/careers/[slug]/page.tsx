@@ -3,13 +3,15 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, Briefcase, Calendar, CheckCircle2, Loader2, MapPin, Send } from 'lucide-react';
+import { ArrowLeft, Briefcase, Calendar, CheckCircle2, Loader2, MapPin, Monitor, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useApplyForJobMutation, useGetJobBySlugQuery } from '@/store/services/jobsService';
 import type { ApplicationInput } from '@/store/services/jobsService';
+
+const formatArrangement = (value?: string) => value ? value.charAt(0) + value.slice(1).toLowerCase() : 'Onsite';
 
 const emptyApplication: ApplicationInput = {
   fullName: '',
@@ -83,6 +85,7 @@ export default function JobDetailPage() {
           <div className="flex flex-wrap gap-4 mt-6 text-sm text-white/70">
             {job.department && <span className="inline-flex items-center gap-2"><Briefcase className="w-4 h-4 text-red-400" />{job.department}</span>}
             {job.location && <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-red-400" />{job.location}</span>}
+            <span className="inline-flex items-center gap-2"><Monitor className="w-4 h-4 text-red-400" />{formatArrangement(job.workArrangement)}</span>
             {job.closingDate && <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4 text-red-400" />Closes {new Date(job.closingDate).toLocaleDateString()}</span>}
           </div>
         </div>

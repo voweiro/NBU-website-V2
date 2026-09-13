@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Briefcase, Calendar, FileText, Loader2, Mail, Pencil, Plus, Trash2, User } from 'lucide-react';
+import { Briefcase, Calendar, FileText, Loader2, Mail, Monitor, Pencil, Plus, Trash2, User } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import { useDeleteJobMutation, useGetAllJobsQuery, useGetJobApplicationsQuery } from '@/store/services/jobsService';
+
+const formatArrangement = (value?: string) => value ? value.charAt(0) + value.slice(1).toLowerCase() : 'Onsite';
 
 const statusStyles: Record<string, string> = {
   SUBMITTED: 'bg-blue-50 text-blue-700',
@@ -59,6 +61,7 @@ export default function JobsAdminPage() {
                 <TableHead className="pl-6 py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Role</TableHead>
                 <TableHead className="py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Closing</TableHead>
                 <TableHead className="py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Status</TableHead>
+                <TableHead className="py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Work Mode</TableHead>
                 <TableHead className="py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Applications</TableHead>
                 <TableHead className="pr-6 py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest text-right">Actions</TableHead>
               </TableRow>
@@ -78,6 +81,7 @@ export default function JobsAdminPage() {
                       {job.isPublished ? 'PUBLISHED' : 'DRAFT'}
                     </Badge>
                   </TableCell>
+                  <TableCell><span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"><Monitor className="w-3.5 h-3.5" />{formatArrangement(job.workArrangement)}</span></TableCell>
                   <TableCell className="text-sm font-bold text-slate-700">{job._count?.applications ?? 0}</TableCell>
                   <TableCell className="text-right pr-6">
                     <div className="flex justify-end gap-1">

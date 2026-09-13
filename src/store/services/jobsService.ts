@@ -1,6 +1,7 @@
-import { apiSlice } from '../apiSlice';
+﻿import { apiSlice } from '../apiSlice';
 
 export type ApplicationStatus = 'SUBMITTED' | 'REVIEWING' | 'APPROVED' | 'REJECTED';
+export type WorkArrangement = 'ONSITE' | 'REMOTE' | 'HYBRID';
 
 export interface JobPost {
   id: string;
@@ -9,6 +10,7 @@ export interface JobPost {
   department?: string | null;
   location?: string | null;
   employmentType?: string | null;
+  workArrangement: WorkArrangement;
   summary: string;
   description: string;
   responsibilities: string[];
@@ -110,3 +112,5 @@ export const {
   useGetJobApplicationByIdQuery,
   useUpdateJobApplicationStatusMutation,
 } = jobsApi;
+
+

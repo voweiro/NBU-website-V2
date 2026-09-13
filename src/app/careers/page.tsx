@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Briefcase, Calendar, Loader2, MapPin } from 'lucide-react';
+import { ArrowRight, Briefcase, Calendar, Loader2, MapPin, Monitor } from 'lucide-react';
 import { useGetJobsQuery } from '@/store/services/jobsService';
+
+const formatArrangement = (value?: string) => value ? value.charAt(0) + value.slice(1).toLowerCase() : 'Onsite';
 
 export default function CareersPage() {
   const { data: jobs, isLoading } = useGetJobsQuery();
@@ -43,6 +45,7 @@ export default function CareersPage() {
                     <div className="flex flex-wrap gap-3 mt-3 text-xs font-bold text-slate-500">
                       {job.department && <span className="inline-flex items-center gap-1"><Briefcase className="w-3.5 h-3.5" />{job.department}</span>}
                       {job.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{job.location}</span>}
+                      <span className="inline-flex items-center gap-1"><Monitor className="w-3.5 h-3.5" />{formatArrangement(job.workArrangement)}</span>
                       {job.closingDate && <span className="inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />Closes {new Date(job.closingDate).toLocaleDateString()}</span>}
                     </div>
                   </div>
