@@ -52,13 +52,13 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-8">
             <Link href="/" className="inline-block group">
               <div className="flex items-center gap-4">
-                <div className="relative p-2 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 group-hover:border-[#e62627]/50 transition-colors">
+                <div className="relative p-3 bg-white rounded-2xl border border-white/20 shadow-xl shadow-black/20 group-hover:border-[#e62627]/50 transition-colors">
                   <Image
                     src={logo}
                     alt="NBU Logo"
                     width={64}
                     height={64}
-                    className="h-12 w-auto lg:h-14"
+                    className="h-14 w-auto lg:h-16"
                   />
                 </div>
               </div>
