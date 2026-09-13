@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useGetJobApplicationByIdQuery, useUpdateJobApplicationStatusMutation } from '@/store/services/jobsService';
 import type { ApplicationStatus } from '@/store/services/jobsService';
+import { resolveImageUrl } from '@/lib/utils';
 
 export default function JobApplicationReviewPage() {
   const params = useParams();
@@ -116,8 +117,9 @@ function Info({ label, value, link }: { label: string; value?: string | null; li
     <div className="rounded-2xl border border-slate-100 p-4">
       <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">{label}</p>
       {value ? (
-        link ? <a href={value} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-red-600 break-all">Open <ExternalLink className="w-3 h-3" /></a> : <p className="text-sm font-bold text-slate-800">{value}</p>
+        link ? <a href={resolveImageUrl(value)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-red-600 break-all">Open <ExternalLink className="w-3 h-3" /></a> : <p className="text-sm font-bold text-slate-800">{value}</p>
       ) : <p className="text-sm text-slate-300">Not provided</p>}
     </div>
   );
 }
+
