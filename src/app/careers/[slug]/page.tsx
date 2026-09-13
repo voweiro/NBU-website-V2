@@ -126,11 +126,11 @@ export default function JobDetailPage() {
                 <Input
                   type="file"
                   required
-                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  accept=".pdf,application/pdf"
                   onChange={(event) => setResumeFile(event.target.files?.[0] || null)}
                   className="rounded-xl border-slate-200 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1 file:text-xs file:font-bold file:text-slate-700"
                 />
-                <p className="text-xs text-slate-400">PDF, DOC, or DOCX. Maximum 5MB.</p>
+                <p className="text-xs text-slate-400">PDF only. Maximum 5MB.</p>
               </div>
               <div className="space-y-2">
                 <Label className="text-xs font-black uppercase tracking-widest text-slate-500">Cover Letter</Label>
