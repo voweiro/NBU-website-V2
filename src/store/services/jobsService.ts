@@ -46,7 +46,7 @@ export interface JobApplication {
 }
 
 export type JobInput = Omit<Partial<JobPost>, 'id' | 'createdAt' | 'updatedAt' | '_count' | 'applications'>;
-export type ApplicationInput = Pick<JobApplication, 'fullName' | 'email' | 'phone' | 'currentRole' | 'yearsOfExperience' | 'portfolioUrl' | 'linkedInUrl' | 'resumeUrl' | 'coverLetter'>;
+export type ApplicationInput = Pick<JobApplication, 'fullName' | 'email' | 'phone' | 'currentRole' | 'yearsOfExperience' | 'portfolioUrl' | 'linkedInUrl' | 'coverLetter'>;
 
 export const jobsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -78,7 +78,7 @@ export const jobsApi = apiSlice.injectEndpoints({
       query: (id) => ({ url: '/jobs/' + id, method: 'DELETE' }),
       invalidatesTags: ['Jobs', 'JobApplications'],
     }),
-    applyForJob: builder.mutation<{ application: JobApplication; mail: unknown }, { jobId: string; body: ApplicationInput }>({
+    applyForJob: builder.mutation<{ application: JobApplication; mail: unknown }, { jobId: string; body: ApplicationInput | FormData }>({
       query: ({ jobId, body }) => ({ url: '/jobs/' + jobId + '/apply', method: 'POST', body }),
       invalidatesTags: ['JobApplications'],
     }),

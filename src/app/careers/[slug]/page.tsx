@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -19,7 +19,6 @@ const emptyApplication: ApplicationInput = {
   yearsOfExperience: '',
   portfolioUrl: '',
   linkedInUrl: '',
-  resumeUrl: '',
   coverLetter: '',
 };
 
@@ -29,6 +28,7 @@ export default function JobDetailPage() {
   const { data: job, isLoading, isError } = useGetJobBySlugQuery(slug, { skip: !slug });
   const [applyForJob, { isLoading: submitting }] = useApplyForJobMutation();
   const [form, setForm] = useState<ApplicationInput>(emptyApplication);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
@@ -39,9 +39,17 @@ export default function JobDetailPage() {
     if (!job) return;
     setError('');
     try {
-      await applyForJob({ jobId: job.id, body: form }).unwrap();
+      if (!resumeFile) {
+        setError('Please upload your CV or resume.');
+        return;
+      }
+      const body = new FormData();
+      Object.entries(form).forEach(([key, value]) => body.append(key, value || ''));
+      body.append('resume', resumeFile);
+      await applyForJob({ jobId: job.id, body }).unwrap();
       setSubmitted(true);
       setForm(emptyApplication);
+      setResumeFile(null);
     } catch (err) {
       const apiError = err as { data?: { error?: string; errors?: Record<string, string> } };
       setError(apiError.data?.error || Object.values(apiError.data?.errors || {})[0] || 'Could not submit application');
@@ -113,7 +121,17 @@ export default function JobDetailPage() {
               <Field label="Years of Experience" value={form.yearsOfExperience || ''} onChange={(value) => updateField('yearsOfExperience', value)} />
               <Field label="Portfolio URL" type="url" value={form.portfolioUrl || ''} onChange={(value) => updateField('portfolioUrl', value)} />
               <Field label="LinkedIn URL" type="url" value={form.linkedInUrl || ''} onChange={(value) => updateField('linkedInUrl', value)} />
-              <Field label="CV/Resume URL" type="url" value={form.resumeUrl || ''} onChange={(value) => updateField('resumeUrl', value)} />
+              <div className="space-y-2">
+                <Label className="text-xs font-black uppercase tracking-widest text-slate-500">CV/Resume File</Label>
+                <Input
+                  type="file"
+                  required
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  onChange={(event) => setResumeFile(event.target.files?.[0] || null)}
+                  className="rounded-xl border-slate-200 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1 file:text-xs file:font-bold file:text-slate-700"
+                />
+                <p className="text-xs text-slate-400">PDF, DOC, or DOCX. Maximum 5MB.</p>
+              </div>
               <div className="space-y-2">
                 <Label className="text-xs font-black uppercase tracking-widest text-slate-500">Cover Letter</Label>
                 <Textarea required minLength={40} rows={7} value={form.coverLetter || ''} onChange={(e) => updateField('coverLetter', e.target.value)} className="rounded-xl border-slate-200" />
@@ -150,3 +168,4 @@ function Field({ label, value, onChange, type = 'text', required }: { label: str
     </div>
   );
 }
+
