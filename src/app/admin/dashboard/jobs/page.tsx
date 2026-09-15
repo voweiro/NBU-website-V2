@@ -1,13 +1,16 @@
-'use client';
+﻿'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Briefcase, Calendar, FileText, Loader2, Mail, Monitor, Pencil, Plus, Trash2, User } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import Pagination from '@/components/ui/pagination';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import { useDeleteJobMutation, useGetAllJobsQuery, useGetJobApplicationsQuery } from '@/store/services/jobsService';
+
+const APPLICATIONS_PER_PAGE = 15;
 
 const formatArrangement = (value?: string) => value ? value.charAt(0) + value.slice(1).toLowerCase() : 'Onsite';
 
@@ -23,6 +26,18 @@ export default function JobsAdminPage() {
   const { data: applications, isLoading: loadingApplications } = useGetJobApplicationsQuery();
   const [deleteJob, { isLoading: deleting }] = useDeleteJobMutation();
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [applicationsPage, setApplicationsPage] = useState(1);
+
+  const totalApplications = applications?.length ?? 0;
+  const paginatedApplications = useMemo(() => {
+    const start = (applicationsPage - 1) * APPLICATIONS_PER_PAGE;
+    return (applications || []).slice(start, start + APPLICATIONS_PER_PAGE);
+  }, [applications, applicationsPage]);
+
+  useEffect(() => {
+    const totalPages = Math.max(1, Math.ceil(totalApplications / APPLICATIONS_PER_PAGE));
+    if (applicationsPage > totalPages) setApplicationsPage(totalPages);
+  }, [applicationsPage, totalApplications]);
 
   const handleDelete = async () => {
     if (!deleteId) return;
@@ -108,7 +123,8 @@ export default function JobsAdminPage() {
           ) : !applications?.length ? (
             <div className="p-12 text-center text-slate-400"><FileText className="w-10 h-10 mx-auto mb-3 text-slate-300" />No applications yet.</div>
           ) : (
-            <Table>
+            <>
+              <Table>
               <TableHeader className="bg-slate-50/50">
                 <TableRow>
                   <TableHead className="pl-6 py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Applicant</TableHead>
@@ -118,7 +134,7 @@ export default function JobsAdminPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {applications.slice(0, 10).map((application) => (
+                {paginatedApplications.map((application) => (
                   <TableRow key={application.id} className="border-slate-50 hover:bg-slate-50/50">
                     <TableCell className="pl-6 py-5">
                       <div className="flex flex-col gap-1">
@@ -137,6 +153,14 @@ export default function JobsAdminPage() {
                 ))}
               </TableBody>
             </Table>
+              <Pagination
+                page={applicationsPage}
+                totalItems={totalApplications}
+                pageSize={APPLICATIONS_PER_PAGE}
+                onPageChange={setApplicationsPage}
+                itemLabel="applications"
+              />
+            </>
           )}
         </div>
       </section>
@@ -151,3 +175,4 @@ export default function JobsAdminPage() {
     </div>
   );
 }
+
