@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import { Loader2, ArrowLeft, Save, RefreshCcw } from 'lucide-react';
 import Link from 'next/link';
 import MediaUpload from '@/components/admin/MediaUpload';
+import HeroImageSettings from '@/components/admin/HeroImageSettings';
 
 export default function EditHeroSlidePage() {
   const router = useRouter();
@@ -22,6 +23,8 @@ export default function EditHeroSlidePage() {
 
   const [formData, setFormData] = useState({
     src: '',
+    imageFit: 'contain',
+    imagePosition: 'center',
     heading: '',
     subheading: '',
     primaryBtnText: '',
@@ -37,6 +40,8 @@ export default function EditHeroSlidePage() {
     if (slide) {
       setFormData({
         src: slide.src || '',
+        imageFit: slide.imageFit || 'contain',
+        imagePosition: slide.imagePosition || 'center',
         heading: slide.heading || '',
         subheading: slide.subheading || '',
         primaryBtnText: slide.primaryBtnText || '',
@@ -112,8 +117,10 @@ export default function EditHeroSlidePage() {
           <MediaUpload 
             value={formData.src}
             onChange={(url) => updateField('src', url)}
-            label="Slide Image (S3 Upload)"
+            label="Slide Image"
           />
+
+          <HeroImageSettings slide={formData} onChange={updateField} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 

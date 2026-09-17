@@ -3,6 +3,8 @@ import { apiSlice } from '../apiSlice';
 export interface HeroSlide {
   id: string;
   src: string;
+  imageFit?: string;
+  imagePosition?: string;
   heading: string;
   subheading: string;
   primaryBtnText: string;

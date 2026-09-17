@@ -1,133 +1,78 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import { resolveImageUrl } from "@/lib/utils";
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { useGetHeroSlidesQuery } from '@/store/services/heroSlidesService';
+import HeroSlideContent from './HeroSlideContent';
 
-import { useGetHeroSlidesQuery } from "@/store/services/heroSlidesService";
-
-const variants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? "100%" : "-100%",
-    opacity: 0,
-  }),
-  center: {
-    zIndex: 1,
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    zIndex: 0,
-    x: direction < 0 ? "100%" : "-100%",
-    opacity: 0,
-  }),
-};
-
-const HeroSlider = () => {
+export default function HeroSlider() {
   const { data: slides, isLoading } = useGetHeroSlidesQuery();
-  const [[page, direction], setPage] = useState([0, 0]);
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const count = slides?.length || 0;
 
   useEffect(() => {
-    if (!slides || slides.length === 0) return;
-    const interval = setInterval(() => {
-      setPage([page + 1, 1]);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [page, slides]);
+    if (count < 2 || paused || interacting || reduceMotion) return;
+    const timer = setInterval(() => setPage((value) => value + 1), 8000);
+    return () => clearInterval(timer);
+  }, [count, page, paused, interacting, reduceMotion]);
 
-  if (isLoading) return <div className="w-full h-screen bg-slate-900 animate-pulse" />;
-  if (!slides || slides.length === 0) return null;
-
-  const current = ((page % slides.length) + slides.length) % slides.length;
+  if (isLoading) return <div className="min-h-[640px] w-full animate-pulse bg-slate-900" />;
+  if (!slides?.length) return null;
+  const current = ((page % count) + count) % count;
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-slate-900">
-      {/* Background Image Slider */}
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+    <section
+      className="relative overflow-hidden bg-slate-900 pt-24 lg:pt-28 2xl:pt-40"
+      aria-label="University highlights"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setInteracting(false); }}
+    >
+      <div className="mx-auto max-w-screen-2xl">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
-            key={page}
-            custom={direction}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.5 },
-            }}
-            className="absolute inset-0"
+            key={slides[current].id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={(current + 1) + ' of ' + count}
           >
-            <Image
-              src={resolveImageUrl(slides[current].src)}
-              alt={slides[current].heading}
-              fill
-              className="object-cover object-center"
-              priority
-            />
-            {/* Dark Professional Overlay */}
-            <div className="absolute inset-0 bg-black/50 lg:bg-gradient-to-r lg:from-black/80 lg:to-transparent" />
+            <HeroSlideContent slide={slides[current]} priority={current === 0} />
           </motion.div>
         </AnimatePresence>
-      </div>
-
-      {/* Slide Text Content - Left Aligned */}
-      <div className="relative z-10 flex items-center h-full max-w-screen-2xl mx-auto px-6 lg:px-24">
-        <div className="max-w-4xl text-left">
-          <motion.div
-            key={current}
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[1.1] tracking-tight mb-6">
-              {slides[current].heading.split(' ').map((word, i) => (
-                <span key={i} className={i === slides[current].heading.split(' ').length - 1 ? "text-[#e62627]" : "text-white"}>
-                  {word}{' '}
-                </span>
+        {count > 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-4 px-6 pb-6 lg:px-16">
+            <div className="flex flex-wrap gap-1" aria-label="Choose slide">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  aria-label={'Show slide ' + (index + 1) + ': ' + slide.heading}
+                  aria-current={index === current ? 'true' : undefined}
+                  onClick={() => setPage(index)}
+                  className="flex h-11 w-11 items-center justify-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className={'h-1.5 w-8 rounded-full ' + (index === current ? 'bg-red-500' : 'bg-white/40')} />
+                </button>
               ))}
-            </h1>
-            
-            <p className="text-lg md:text-xl lg:text-2xl text-white/90 font-medium mb-10 max-w-2xl leading-relaxed">
-              {slides[current].subheading}
-            </p>
-
-            <div className="flex flex-wrap gap-5">
-              {slides[current].primaryBtnText && (
-                <Link href={slides[current].primaryBtnLink || '#'}>
-                  <button className="px-8 py-4 bg-[#e62627] text-white rounded-xl text-base font-black uppercase tracking-wider shadow-2xl hover:bg-[#c41e1e] hover:-translate-y-1 transition-all duration-300">
-                    {slides[current].primaryBtnText} →
-                  </button>
-                </Link>
-              )}
-              {slides[current].secBtnText && (
-                <Link href={slides[current].secBtnLink || '#'}>
-                  <button className="px-8 py-4 bg-white/10 text-white backdrop-blur-md border-2 border-white/30 rounded-xl text-base font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-300">
-                    {slides[current].secBtnText}
-                  </button>
-                </Link>
-              )}
             </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Navigation Indicators */}
-      <div className="absolute bottom-10 left-6 lg:left-24 z-20 flex gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setPage([i, i > current ? 1 : -1])}
-            className={`h-1.5 transition-all duration-500 rounded-full ${
-              i === current ? "w-12 bg-[#e62627]" : "w-6 bg-white/30 hover:bg-white/50"
-            }`}
-          />
-        ))}
+            <div className="flex items-center gap-2">
+              <button type="button" aria-label="Previous slide" onClick={() => setPage((value) => value - 1)} className="rounded-full border border-white/30 p-3 text-white hover:bg-white/10"><ChevronLeft className="h-5 w-5" /></button>
+              {!reduceMotion && <button type="button" aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => setPaused(!paused)} className="rounded-full border border-white/30 p-3 text-white hover:bg-white/10">{paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}</button>}
+              <button type="button" aria-label="Next slide" onClick={() => setPage((value) => value + 1)} className="rounded-full border border-white/30 p-3 text-white hover:bg-white/10"><ChevronRight className="h-5 w-5" /></button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
-};
-
-export default HeroSlider;
+}
