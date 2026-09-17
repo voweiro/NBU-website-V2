@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import "@/styles/globals.css";
-import Navbar from "@/components/home/Navbar";
-import Footer from "@/components/home/Footer";
+import SiteChrome from "@/components/SiteChrome";
 import StoreProvider from "@/components/StoreProvider";
 import AdmissionDisclaimerModal from "@/components/shared/AdmissionDisclaimerModal";
 import { Inter, Outfit } from "next/font/google";
@@ -39,9 +38,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${outfit.variable} font-inter antialiased`}>
         <StoreProvider>
           <AdmissionDisclaimerModal />
-          <Navbar />
-          {children}
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </StoreProvider>
       </body>
     </html>

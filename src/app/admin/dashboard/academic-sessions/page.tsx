@@ -9,7 +9,8 @@ import {
   ChevronUp,
   AlertCircle,
   Clock,
-  PlusCircle
+  PlusCircle,
+  Pencil
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -18,10 +19,14 @@ import {
   useUpdateSessionMutation, 
   useDeleteSessionMutation,
   useCreateSemesterMutation,
+  useUpdateSemesterMutation,
   useDeleteSemesterMutation,
   useCreateEventMutation,
+  useUpdateEventMutation,
   useDeleteEventMutation,
   AcademicSession,
+  Semester,
+  CalendarEvent,
   CalendarCategory
 } from '@/store/services/academicsService';
 import { Button } from '@/components/ui/button';
@@ -50,12 +55,18 @@ export default function AcademicSessionsPage() {
   const [updateSession] = useUpdateSessionMutation();
   const [deleteSession] = useDeleteSessionMutation();
   const [createSemester] = useCreateSemesterMutation();
+  const [updateSemester] = useUpdateSemesterMutation();
   const [deleteSemester] = useDeleteSemesterMutation();
   const [createEvent] = useCreateEventMutation();
+  const [updateEvent] = useUpdateEventMutation();
   const [deleteEvent] = useDeleteEventMutation();
 
   const [expandedSession, setExpandedSession] = useState<string | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
+  const [editingSemesterId, setEditingSemesterId] = useState<string | null>(null);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
   const [isAddSemesterModalOpen, setIsAddSemesterModalOpen] = useState(false);
   
@@ -70,16 +81,26 @@ export default function AcademicSessionsPage() {
     category: 'ACADEMIC' as CalendarCategory
   });
 
-  const handleCreateSession = async () => {
-    if (!newSessionName) return;
+  const handleSaveSession = async () => {
+    const name = newSessionName.trim();
+    if (!name || isSaving) return;
+    setIsSaving(true);
     try {
-      await createSession({ name: newSessionName }).unwrap();
-      toast.success('Academic session created');
-      setNewSessionName('');
+      if (editingSessionId) await updateSession({ id: editingSessionId, name }).unwrap();
+      else await createSession({ name }).unwrap();
+      toast.success(editingSessionId ? 'Academic session updated' : 'Academic session created');
       setIsCreateModalOpen(false);
     } catch {
-      toast.error('Failed to create session');
+      toast.error('Failed to save academic session');
+    } finally {
+      setIsSaving(false);
     }
+  };
+
+  const openEditSession = (session: AcademicSession) => {
+    setEditingSessionId(session.id);
+    setNewSessionName(session.name);
+    setIsCreateModalOpen(true);
   };
 
   const handleToggleActive = async (session: AcademicSession) => {
@@ -91,16 +112,26 @@ export default function AcademicSessionsPage() {
     }
   };
 
-  const handleAddSemester = async () => {
-    if (!newSemesterName || !selectedSession) return;
+  const handleSaveSemester = async () => {
+    const name = newSemesterName.trim();
+    if (!name || isSaving || (!editingSemesterId && !selectedSession)) return;
+    setIsSaving(true);
     try {
-      await createSemester({ sessionId: selectedSession, name: newSemesterName }).unwrap();
-      toast.success('Semester added');
-      setNewSemesterName('');
+      if (editingSemesterId) await updateSemester({ id: editingSemesterId, name }).unwrap();
+      else await createSemester({ sessionId: selectedSession!, name }).unwrap();
+      toast.success(editingSemesterId ? 'Semester updated' : 'Semester added');
       setIsAddSemesterModalOpen(false);
     } catch {
-      toast.error('Failed to add semester');
+      toast.error('Failed to save semester');
+    } finally {
+      setIsSaving(false);
     }
+  };
+
+  const openEditSemester = (semester: Semester) => {
+    setEditingSemesterId(semester.id);
+    setNewSemesterName(semester.name);
+    setIsAddSemesterModalOpen(true);
   };
 
   const formatDateStruct = (dateStr: string) => {
@@ -123,17 +154,36 @@ export default function AcademicSessionsPage() {
     return `${dayName}, ${dateNum}${suffix} ${monthName}, ${year}`;
   };
 
-  const handleAddEvent = async () => {
-    if (!newEvent.date || !newEvent.event || !selectedSemester) return;
+  const toDateInput = (value: string) => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    const parsed = new Date(value.replace(/(\d+)(st|nd|rd|th)/gi, '$1'));
+    if (isNaN(parsed.getTime())) return '';
+    const year = parsed.getFullYear();
+    const month = String(parsed.getMonth() + 1).padStart(2, '0');
+    const day = String(parsed.getDate()).padStart(2, '0');
+    return [year, month, day].join('-');
+  };
+
+  const handleSaveEvent = async () => {
+    if (!newEvent.date || !newEvent.event.trim() || isSaving || (!editingEventId && !selectedSemester)) return;
+    setIsSaving(true);
     try {
-      const formattedDate = formatDateStruct(newEvent.date);
-      await createEvent({ semesterId: selectedSemester, ...newEvent, date: formattedDate }).unwrap();
-      toast.success('Calendar event added');
-      setNewEvent({ date: '', event: '', category: 'ACADEMIC' });
+      const data = { ...newEvent, event: newEvent.event.trim(), date: formatDateStruct(newEvent.date) };
+      if (editingEventId) await updateEvent({ id: editingEventId, ...data }).unwrap();
+      else await createEvent({ semesterId: selectedSemester!, ...data }).unwrap();
+      toast.success(editingEventId ? 'Calendar event updated' : 'Calendar event added');
       setIsAddEventModalOpen(false);
     } catch {
-      toast.error('Failed to add event');
+      toast.error('Failed to save calendar event');
+    } finally {
+      setIsSaving(false);
     }
+  };
+
+  const openEditEvent = (event: CalendarEvent) => {
+    setEditingEventId(event.id);
+    setNewEvent({ date: toDateInput(event.date), event: event.event, category: event.category });
+    setIsAddEventModalOpen(true);
   };
 
   const getCategoryColor = (cat: CalendarCategory) => {
@@ -159,9 +209,9 @@ export default function AcademicSessionsPage() {
            <p className="text-slate-500 font-medium max-w-xl">Manage university sessions, semesters, and the public academic calendar schedule.</p>
         </div>
         
-        <Dialog open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen}>
+        <Dialog open={isCreateModalOpen} onOpenChange={(open) => { setIsCreateModalOpen(open); if (!open) { setEditingSessionId(null); setNewSessionName(''); } }}>
           <DialogTrigger asChild>
-            <Button className="bg-slate-900 hover:bg-red-600 text-white rounded-2xl px-8 h-14 font-black uppercase tracking-widest text-[10px] transition-all shadow-xl shadow-slate-900/10 active:scale-95 flex gap-3">
+            <Button onClick={() => { setEditingSessionId(null); setNewSessionName(''); }} className="bg-slate-900 hover:bg-red-600 text-white rounded-2xl px-8 h-14 font-black uppercase tracking-widest text-[10px] transition-all shadow-xl shadow-slate-900/10 active:scale-95 flex gap-3">
               <Plus className="w-4 h-4" />
               New Academic Session
             </Button>
@@ -169,8 +219,8 @@ export default function AcademicSessionsPage() {
           <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-md">
             <div className="bg-slate-900 p-8 text-white">
               <DialogHeader>
-                <DialogTitle className="text-2xl font-black uppercase tracking-widest text-white">Add Session</DialogTitle>
-                <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Initialize a new academic year</p>
+                <DialogTitle className="text-2xl font-black uppercase tracking-widest text-white">{editingSessionId ? 'Edit Session' : 'Add Session'}</DialogTitle>
+                <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] mt-2">{editingSessionId ? 'Update the academic year name' : 'Initialize a new academic year'}</p>
               </DialogHeader>
             </div>
             <div className="p-8 space-y-6">
@@ -183,8 +233,8 @@ export default function AcademicSessionsPage() {
                   className="rounded-2xl h-14 border-slate-100 bg-slate-50 font-black text-slate-900 text-lg placeholder:text-slate-200"
                 />
               </div>
-              <Button onClick={handleCreateSession} className="w-full bg-red-600 hover:bg-slate-900 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px] transition-all flex gap-3">
-                Create Session
+              <Button onClick={handleSaveSession} disabled={isSaving || !newSessionName.trim()} className="w-full bg-red-600 hover:bg-slate-900 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px] transition-all flex gap-3">
+                {isSaving ? 'Saving...' : editingSessionId ? 'Save Changes' : 'Create Session'}
               </Button>
             </div>
           </DialogContent>
@@ -226,6 +276,9 @@ export default function AcademicSessionsPage() {
                 </div>
 
                 <div className="flex items-center gap-4">
+                   <Button variant="outline" className="rounded-2xl h-12 px-4 text-slate-500 hover:text-blue-600" onClick={() => openEditSession(session)} aria-label={'Edit ' + session.name}>
+                     <Pencil className="w-4 h-4 mr-2" /> Edit
+                   </Button>
                    <Button 
                      onClick={() => handleToggleActive(session)}
                      variant="outline" 
@@ -243,6 +296,8 @@ export default function AcademicSessionsPage() {
                      onClick={(e) => {
                          e.stopPropagation();
                          setSelectedSession(session.id);
+                         setEditingSemesterId(null);
+                         setNewSemesterName('');
                          setIsAddSemesterModalOpen(true);
                      }}
                    >
@@ -284,12 +339,17 @@ export default function AcademicSessionsPage() {
                                   <Button 
                                     onClick={() => {
                                        setSelectedSemester(semester.id);
+                                       setEditingEventId(null);
+                                       setNewEvent({ date: '', event: '', category: 'ACADEMIC' });
                                        setIsAddEventModalOpen(true);
                                     }}
                                     className="bg-slate-900 hover:bg-[#e62627] text-white rounded-xl h-10 px-4 text-[9px] font-black uppercase tracking-widest flex gap-2"
                                   >
                                      <PlusCircle className="w-3.5 h-3.5" />
                                      Add Event
+                                  </Button>
+                                  <Button variant="ghost" size="icon" aria-label={'Edit ' + semester.name} onClick={() => openEditSemester(semester)} className="w-10 h-10 rounded-xl text-slate-500 hover:text-blue-600">
+                                    <Pencil className="w-4 h-4" />
                                   </Button>
                                   <Button 
                                     variant="ghost" 
@@ -318,9 +378,13 @@ export default function AcademicSessionsPage() {
                                        </div>
                                        <p className="text-[15px] font-bold text-slate-700 group-hover:text-red-600 transition-colors">{event.event}</p>
                                     </div>
+                                    <Button variant="ghost" size="icon" aria-label={'Edit ' + event.event} onClick={() => openEditEvent(event)} className="w-10 h-10 rounded-xl text-slate-500 hover:text-blue-600">
+                                      <Pencil className="w-4 h-4" />
+                                    </Button>
                                     <Button 
                                       variant="ghost" 
                                       size="icon"
+                                      aria-label={'Delete ' + event.event}
                                       onClick={() => deleteEvent(event.id)}
                                       className="w-10 h-10 rounded-xl opacity-0 group-hover:opacity-100 text-slate-300 hover:text-red-600 transition-all"
                                     >
@@ -354,11 +418,11 @@ export default function AcademicSessionsPage() {
       )}
 
       {/* Add Semester Modal */}
-      <Dialog open={isAddSemesterModalOpen} onOpenChange={setIsAddSemesterModalOpen}>
+      <Dialog open={isAddSemesterModalOpen} onOpenChange={(open) => { setIsAddSemesterModalOpen(open); if (!open) { setEditingSemesterId(null); setNewSemesterName(''); } }}>
         <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-md">
            <div className="bg-slate-900 p-8 text-white">
              <DialogHeader>
-               <DialogTitle className="text-2xl font-black uppercase tracking-widest">Define Semester</DialogTitle>
+               <DialogTitle className="text-2xl font-black uppercase tracking-widest">{editingSemesterId ? 'Edit Semester' : 'Define Semester'}</DialogTitle>
              </DialogHeader>
            </div>
            <div className="p-8 space-y-6">
@@ -371,19 +435,19 @@ export default function AcademicSessionsPage() {
                   className="rounded-2xl h-14 bg-slate-50 font-black text-lg"
                 />
               </div>
-              <Button onClick={handleAddSemester} className="w-full bg-red-600 hover:bg-slate-900 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px]">
-                Confirm Configuration
+              <Button onClick={handleSaveSemester} disabled={isSaving || !newSemesterName.trim()} className="w-full bg-red-600 hover:bg-slate-900 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px]">
+                {isSaving ? 'Saving...' : editingSemesterId ? 'Save Changes' : 'Add Semester'}
               </Button>
            </div>
         </DialogContent>
       </Dialog>
 
       {/* Add Event Modal */}
-      <Dialog open={isAddEventModalOpen} onOpenChange={setIsAddEventModalOpen}>
+      <Dialog open={isAddEventModalOpen} onOpenChange={(open) => { setIsAddEventModalOpen(open); if (!open) { setEditingEventId(null); setNewEvent({ date: '', event: '', category: 'ACADEMIC' }); } }}>
         <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-lg">
            <div className="bg-[#e62627] p-8 text-white">
              <DialogHeader>
-               <DialogTitle className="text-2xl font-black uppercase tracking-widest">Schedule Milestone</DialogTitle>
+               <DialogTitle className="text-2xl font-black uppercase tracking-widest">{editingEventId ? 'Edit Milestone' : 'Schedule Milestone'}</DialogTitle>
              </DialogHeader>
            </div>
            <div className="p-8 space-y-6">
@@ -422,8 +486,8 @@ export default function AcademicSessionsPage() {
                   className="rounded-2xl h-14 bg-slate-50 font-black"
                 />
               </div>
-              <Button onClick={handleAddEvent} className="w-full bg-slate-900 hover:bg-red-600 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px]">
-                Add Milestone to Calendar
+              <Button onClick={handleSaveEvent} disabled={isSaving || !newEvent.date || !newEvent.event.trim()} className="w-full bg-slate-900 hover:bg-red-600 text-white rounded-2xl h-14 font-black uppercase tracking-widest text-[10px]">
+                {isSaving ? 'Saving...' : editingEventId ? 'Save Changes' : 'Add Milestone to Calendar'}
               </Button>
            </div>
         </DialogContent>
