@@ -33,26 +33,16 @@ export default function HeroImageSettings({ slide, onChange }: {
     <div className="space-y-5 rounded-2xl border border-slate-200 p-5">
       <div>
         <h3 className="font-bold text-slate-900">Image display</h3>
-        <p className="mt-1 text-sm text-slate-500">Choose how this slide appears: complete artwork, or a photo banner with text and action buttons.</p>
+        <p className="mt-1 text-sm text-slate-500">Full image displays artwork only. Banner with text displays your heading, description, and buttons on the left, with the complete image on the right.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="hero-image-fit">Slide style</Label>
-          <select id="hero-image-fit" value={slide.imageFit || 'contain'} onChange={(e) => onChange('imageFit', e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">
-            <option value="contain">Full image ? artwork only</option>
-            <option value="cover">Banner ? photo with text</option>
+          <select id="hero-image-fit" value={slide.imageFit || 'cover'} onChange={(e) => onChange('imageFit', e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">
+            <option value="contain">Full image (artwork only)</option>
+            <option value="cover">Banner with text (text left, image right)</option>
           </select>
         </div>
-        {slide.imageFit === 'cover' && (
-          <div className="space-y-2">
-            <Label htmlFor="hero-image-position">Keep this area visible</Label>
-            <select id="hero-image-position" value={slide.imagePosition || 'center'} onChange={(e) => onChange('imagePosition', e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">
-              {['top left', 'top', 'top right', 'left', 'center', 'right', 'bottom left', 'bottom', 'bottom right'].map((position) => (
-                <option key={position} value={position}>{position.replace(/\b\w/g, (c) => c.toUpperCase())}</option>
-              ))}
-            </select>
-          </div>
-        )}
       </div>
       {slide.src && (
         <div className="space-y-3">
@@ -71,7 +61,7 @@ export default function HeroImageSettings({ slide, onChange }: {
               <HeroSlideContent slide={slide} preview />
             </div>
           </div>
-          <p className="text-xs text-slate-500">Full image preserves the entire artwork on a neutral background. Landscape artwork (for example, 1920 ? 900) fills more of the banner; portrait images leave space at the sides. Banner style places your heading and buttons over the photo.</p>
+          <p className="text-xs text-slate-500">Banner with text uses a light blue background, a dark heading and buttons beside the uncropped image. On mobile, the image sits below the text. Choose Full image only when your artwork already includes all the text.</p>
         </div>
       )}
     </div>

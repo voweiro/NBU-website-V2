@@ -8,7 +8,7 @@ export default function HeroSlideFields({ slide, onChange }: {
   slide: SlideContent;
   onChange: (key: keyof SlideContent, value: string) => void;
 }) {
-  const banner = slide.imageFit === 'cover';
+  const banner = slide.imageFit !== 'contain';
   const field = (key: keyof SlideContent, label: string, placeholder: string, required = false) => (
     <div className="space-y-2">
       <Label htmlFor={'slide-' + key}>{label}</Label>
@@ -28,7 +28,7 @@ export default function HeroSlideFields({ slide, onChange }: {
       {field('heading', banner ? 'Banner heading' : 'Image description', banner ? 'Welcome to NBU' : 'Describe the announcement in this image', true)}
       {banner ? (
         <>
-          {field('subheading', 'Banner description', 'Supporting text displayed over the photo')}
+          {field('subheading', 'Banner description', 'Supporting text displayed beside the image')}
           <div className="grid gap-4 md:grid-cols-2">
             {field('primaryBtnText', 'Primary button text', 'Apply Now')}
             {field('primaryBtnLink', 'Primary button link', '/admission/undergraduate')}

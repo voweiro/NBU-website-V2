@@ -70,7 +70,7 @@ export default function HeroSlidesPage() {
               <div className="relative h-56 bg-slate-200">
                 {slide.src && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={resolveImageUrl(slide.src)} alt={slide.heading} className="w-full h-full" style={{ objectFit: slide.imageFit === 'cover' ? 'cover' : 'contain' }} />
+                  <img src={resolveImageUrl(slide.src)} alt={slide.heading} className="w-full h-full" style={{ objectFit: slide.imageFit !== 'contain' ? 'cover' : 'contain' }} />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-8">
                   <div>
@@ -85,7 +85,7 @@ export default function HeroSlidesPage() {
               <CardFooter className="p-6 flex items-center justify-between bg-white border-t border-slate-50">
                 <div className="flex flex-col">
                   <span className="text-[10px] uppercase font-black text-slate-400 tracking-widest leading-none mb-1">Priority</span>
-                  <span className="text-sm font-bold text-slate-700">Order #{slide.order} ? {slide.imageFit === 'cover' ? 'Banner' : 'Full image'}</span>
+                  <span className="text-sm font-bold text-slate-700">Order #{slide.order} ? {slide.imageFit !== 'contain' ? 'Banner' : 'Full image'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Link href={`/admin/dashboard/hero-slides/edit/${slide.id}`}>

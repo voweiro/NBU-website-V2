@@ -13,44 +13,28 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
   preview?: boolean;
   priority?: boolean;
 }) {
-  const cover = slide.imageFit === 'cover';
+  // Older API responses have no display mode; preserve their headings and links.
+  const banner = slide.imageFit !== 'contain';
   const Heading = preview ? 'h2' : 'h1';
-  const image = slide.src ? (
-    <Image
-      src={resolveImageUrl(slide.src)}
-      alt={slide.heading || 'University announcement'}
-      fill
-      sizes="100vw"
-      style={{ objectFit: cover ? 'cover' : 'contain', objectPosition: cover ? slide.imagePosition || 'center' : 'center' }}
-      priority={priority}
-    />
-  ) : null;
+  const imageProps = {
+    src: resolveImageUrl(slide.src),
+    alt: slide.heading || 'University announcement',
+    priority,
+  };
 
   return (
     <div className={styles.container + (preview ? ' ' + styles.preview : '')}>
-      <div className={cover ? styles.cover : styles.full}>
-        <div className={styles.image}>
-          {!cover && slide.primaryBtnLink && !preview ? (
-            <Link href={slide.primaryBtnLink} className={styles.posterLink} aria-label={slide.heading + (slide.primaryBtnText ? ': ' + slide.primaryBtnText : '')}>
-              {image}
-            </Link>
-          ) : image}
-        </div>
-        {cover && (
-          <>
-            <div className={styles.overlay} />
+      {banner ? (
+        <div className={styles.banner}>
+          <div className={styles.bannerLayout}>
             <div className={styles.content}>
-              <div className={styles.copy}>
-                <Heading className={styles.heading}>
-                  {slide.heading}
-                </Heading>
-                {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
-              </div>
+              <Heading className={styles.heading}>{slide.heading}</Heading>
+              {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
               <div className={styles.actions}>
                 {slide.primaryBtnText && (preview ? (
-                  <span className={styles.primary}>{slide.primaryBtnText} &rarr;</span>
+                  <span className={styles.primary}>{slide.primaryBtnText}</span>
                 ) : (
-                  <Link className={styles.primary} href={slide.primaryBtnLink || '#'}>{slide.primaryBtnText} &rarr;</Link>
+                  <Link className={styles.primary} href={slide.primaryBtnLink || '#'}>{slide.primaryBtnText}</Link>
                 ))}
                 {slide.secBtnText && (preview ? (
                   <span className={styles.secondary}>{slide.secBtnText}</span>
@@ -59,9 +43,24 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
                 ))}
               </div>
             </div>
-          </>
-        )}
-      </div>
+            <div className={styles.bannerImage}>
+              {slide.src && <Image {...imageProps} alt={imageProps.alt} width={1600} height={1600} sizes="(min-width: 768px) 45vw, 100vw" />}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.full}>
+          <div className={styles.fullImage}>
+            {slide.src && (slide.primaryBtnLink && !preview ? (
+              <Link href={slide.primaryBtnLink} className={styles.posterLink} aria-label={slide.heading + (slide.primaryBtnText ? ': ' + slide.primaryBtnText : '')}>
+                <Image {...imageProps} alt={imageProps.alt} fill sizes="100vw" style={{ objectFit: 'contain' }} />
+              </Link>
+            ) : (
+              <Image {...imageProps} alt={imageProps.alt} fill sizes="100vw" style={{ objectFit: 'contain' }} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

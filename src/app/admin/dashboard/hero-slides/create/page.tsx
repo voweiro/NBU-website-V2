@@ -19,7 +19,7 @@ export default function CreateHeroSlidePage() {
 
   const [formData, setFormData] = useState({
     src: '',
-    imageFit: 'contain',
+    imageFit: 'cover',
     imagePosition: 'center',
     heading: '',
     subheading: '',

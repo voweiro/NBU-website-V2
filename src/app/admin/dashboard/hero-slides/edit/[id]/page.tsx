@@ -24,7 +24,7 @@ export default function EditHeroSlidePage() {
 
   const [formData, setFormData] = useState({
     src: '',
-    imageFit: 'contain',
+    imageFit: 'cover',
     imagePosition: 'center',
     heading: '',
     subheading: '',
@@ -41,7 +41,7 @@ export default function EditHeroSlidePage() {
     if (slide) {
       setFormData({
         src: slide.src || '',
-        imageFit: slide.imageFit || 'contain',
+        imageFit: slide.imageFit || 'cover',
         imagePosition: slide.imagePosition || 'center',
         heading: slide.heading || '',
         subheading: slide.subheading || '',
