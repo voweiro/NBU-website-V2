@@ -11,6 +11,7 @@ import { Loader2, ArrowLeft, Save } from 'lucide-react';
 import Link from 'next/link';
 import MediaUpload from '@/components/admin/MediaUpload';
 import HeroImageSettings from '@/components/admin/HeroImageSettings';
+import HeroSlideFields from '@/components/admin/HeroSlideFields';
 
 export default function CreateHeroSlidePage() {
   const router = useRouter();
@@ -57,7 +58,7 @@ export default function CreateHeroSlidePage() {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Create Hero Slide</h2>
-            <p className="text-sm text-slate-500">Add a new cinematic banner to your homepage</p>
+            <p className="text-sm text-slate-500">Add a new homepage slide to your homepage</p>
           </div>
         </div>
       </div>
@@ -74,74 +75,9 @@ export default function CreateHeroSlidePage() {
 
           <HeroImageSettings slide={formData} onChange={updateField} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <HeroSlideFields slide={formData} onChange={updateField} />
 
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Main Heading</Label>
-                <Input
-                  required
-                  value={formData.heading}
-                  onChange={(e) => updateField('heading', e.target.value)}
-                  placeholder="e.g. Welcome to NBU"
-                  className="rounded-xl border-slate-200 h-12"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Subheading / Description</Label>
-                <Input
-                  value={formData.subheading}
-                  onChange={(e) => updateField('subheading', e.target.value)}
-                  placeholder="Supporting text for the slide..."
-                  className="rounded-xl border-slate-200 h-12"
-                />
-              </div>
-            </div>
-
-            {/* Right Column (Buttons) */}
             <div className="space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Primary Button</Label>
-                  <Input
-                    value={formData.primaryBtnText}
-                    onChange={(e) => updateField('primaryBtnText', e.target.value)}
-                    placeholder="Apply Now"
-                    className="rounded-xl border-slate-200 h-12"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Link</Label>
-                  <Input
-                    value={formData.primaryBtnLink}
-                    onChange={(e) => updateField('primaryBtnLink', e.target.value)}
-                    placeholder="/admission"
-                    className="rounded-xl border-slate-200 h-12"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Secondary Button</Label>
-                  <Input
-                    value={formData.secBtnText}
-                    onChange={(e) => updateField('secBtnText', e.target.value)}
-                    placeholder="Portals"
-                    className="rounded-xl border-slate-200 h-12"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Link</Label>
-                  <Input
-                    value={formData.secBtnLink}
-                    onChange={(e) => updateField('secBtnLink', e.target.value)}
-                    placeholder="/portals"
-                    className="rounded-xl border-slate-200 h-12"
-                  />
-                </div>
-              </div>
-
               <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
                 <div className="space-y-1">
                   <p className="text-xs font-black text-slate-700 uppercase">Visibility</p>
