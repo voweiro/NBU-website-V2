@@ -33,16 +33,26 @@ export default function HeroImageSettings({ slide, onChange }: {
     <div className="space-y-5 rounded-2xl border border-slate-200 p-5">
       <div>
         <h3 className="font-bold text-slate-900">Image display</h3>
-        <p className="mt-1 text-sm text-slate-500">Full image displays artwork only. Banner with text displays your heading, description, and buttons on the left, with the complete image on the right.</p>
+        <p className="mt-1 text-sm text-slate-500">Full width places text and buttons over an edge-to-edge photo. Banner places text on the left and the complete image on the right.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="hero-image-fit">Slide style</Label>
           <select id="hero-image-fit" value={slide.imageFit || 'cover'} onChange={(e) => onChange('imageFit', e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">
-            <option value="contain">Full image (artwork only)</option>
-            <option value="cover">Banner with text (text left, image right)</option>
+            <option value="cover">Full width (photo with overlaid text)</option>
+            <option value="contain">Banner (text left, image right)</option>
           </select>
         </div>
+        {slide.imageFit !== 'contain' && (
+          <div className="space-y-2">
+            <Label htmlFor="hero-image-position">Photo focus</Label>
+            <select id="hero-image-position" value={slide.imagePosition || 'center'} onChange={(event) => onChange('imagePosition', event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">
+              {['top left', 'top', 'top right', 'left', 'center', 'right', 'bottom left', 'bottom', 'bottom right'].map((position) => (
+                <option key={position} value={position}>{position}</option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
       {slide.src && (
         <div className="space-y-3">
@@ -61,7 +71,7 @@ export default function HeroImageSettings({ slide, onChange }: {
               <HeroSlideContent slide={slide} preview />
             </div>
           </div>
-          <p className="text-xs text-slate-500">Banner with text uses a light blue background, a dark heading and buttons beside the uncropped image. On mobile, the image sits below the text. Choose Full image only when your artwork already includes all the text.</p>
+          <p className="text-xs text-slate-500">Banner uses a light blue background with dark text beside the uncropped image, stacking on mobile. Full width fills the hero with your photo and displays white text over it; use Photo focus to keep the subject visible.</p>
         </div>
       )}
     </div>

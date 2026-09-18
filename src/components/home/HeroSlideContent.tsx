@@ -14,7 +14,8 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
   priority?: boolean;
 }) {
   // Older API responses have no display mode; preserve their headings and links.
-  const banner = slide.imageFit !== 'contain';
+  const banner = slide.imageFit === 'contain';
+  const words = slide.heading.trim().split(/\s+/);
   const Heading = preview ? 'h2' : 'h1';
   const imageProps = {
     src: resolveImageUrl(slide.src),
@@ -49,15 +50,30 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
           </div>
         </div>
       ) : (
-        <div className={styles.full}>
-          <div className={styles.fullImage}>
-            {slide.src && (slide.primaryBtnLink && !preview ? (
-              <Link href={slide.primaryBtnLink} className={styles.posterLink} aria-label={slide.heading + (slide.primaryBtnText ? ': ' + slide.primaryBtnText : '')}>
-                <Image {...imageProps} alt={imageProps.alt} fill sizes="100vw" style={{ objectFit: 'contain' }} />
-              </Link>
-            ) : (
-              <Image {...imageProps} alt={imageProps.alt} fill sizes="100vw" style={{ objectFit: 'contain' }} />
-            ))}
+        <div className={styles.cover}>
+          <div className={styles.coverImage}>
+            {slide.src && <Image {...imageProps} alt={imageProps.alt} fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: slide.imagePosition || 'center' }} />}
+          </div>
+          <div className={styles.overlay} aria-hidden="true" />
+          <div className={styles.coverContent}>
+            <Heading className={styles.heading}>
+              {words.map((word, index) => (
+                <span key={index} className={index === words.length - 1 ? styles.accent : undefined}>{word}{' '}</span>
+              ))}
+            </Heading>
+            {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
+            <div className={styles.actions}>
+              {slide.primaryBtnText && (preview ? (
+                <span className={styles.primary}>{slide.primaryBtnText}</span>
+              ) : (
+                <Link className={styles.primary} href={slide.primaryBtnLink || '#'}>{slide.primaryBtnText}</Link>
+              ))}
+              {slide.secBtnText && (preview ? (
+                <span className={styles.secondary}>{slide.secBtnText}</span>
+              ) : (
+                <Link className={styles.secondary} href={slide.secBtnLink || '#'}>{slide.secBtnText}</Link>
+              ))}
+            </div>
           </div>
         </div>
       )}

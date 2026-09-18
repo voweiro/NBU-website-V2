@@ -31,7 +31,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className={styles.slider + (slides[current].imageFit === 'contain' ? ' ' + styles.imageOnly : '')}
+      className={styles.slider}
       aria-label="University highlights"
       aria-roledescription="carousel"
       onMouseEnter={() => setHovered(true)}

@@ -21,8 +21,6 @@
 .arrow:focus-visible { outline: 3px solid #e62627; outline-offset: -3px; }
 .previous { left: 0; }
 .next { right: 0; }
-.imageOnly .arrow { top: calc(50% + var(--site-nav-bottom, 96px) / 2); color: #172538; background: #ffffffb3; }
-.imageOnly .arrow:hover { background: #fff; }
 .pause {
   position: absolute;
   top: calc(var(--site-nav-bottom, 96px) + 12px);
