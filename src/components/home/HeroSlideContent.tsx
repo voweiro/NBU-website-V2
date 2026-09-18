@@ -18,15 +18,20 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
   const Heading = preview ? 'h2' : 'h1';
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container + (preview ? ' ' + styles.preview : '')}>
       <div className={cover ? styles.cover : styles.full}>
+        {!cover && slide.src && (
+          <div className={styles.backdrop} aria-hidden="true">
+            <Image src={resolveImageUrl(slide.src)} alt="" fill sizes="100vw" quality={50} />
+          </div>
+        )}
         <div className={styles.image}>
           {slide.src && (
             <Image
               src={resolveImageUrl(slide.src)}
               alt={slide.heading || 'University announcement'}
               fill
-              sizes={cover ? '100vw' : '(min-width: 768px) 55vw, 100vw'}
+              sizes="100vw"
               style={{ objectFit: cover ? 'cover' : 'contain', objectPosition: cover ? slide.imagePosition || 'center' : 'center' }}
               priority={priority}
             />
@@ -34,12 +39,14 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
         </div>
         {cover && <div className={styles.overlay} />}
         <div className={styles.content}>
+          <div className={styles.copy}>
           <Heading className={styles.heading}>
             {words.map((word, i) => (
               <span key={i} className={i === words.length - 1 ? styles.accent : undefined}>{word}{' '}</span>
             ))}
           </Heading>
           {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
+          </div>
           <div className={styles.actions}>
             {slide.primaryBtnText && (preview ? (
               <span className={styles.primary}>{slide.primaryBtnText} &rarr;</span>
