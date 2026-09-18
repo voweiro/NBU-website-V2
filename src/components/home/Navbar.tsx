@@ -25,6 +25,24 @@ export default function Navbar() {
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
 
+  // Reserve the actual fixed navbar height for uncropped hero artwork.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      document.documentElement.style.setProperty('--site-nav-bottom', Math.ceil(nav.getBoundingClientRect().bottom + 16) + 'px');
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      document.documentElement.style.removeProperty('--site-nav-bottom');
+    };
+  }, [pathname]);
+
   // Close mobile menu on route change
   useEffect(() => {
     setIsMobileOpen(false);

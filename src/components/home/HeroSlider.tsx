@@ -65,11 +65,11 @@ export default function HeroSlider() {
                 </button>
               ))}
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            {slides[current].imageFit === 'cover' && <div className="flex shrink-0 items-center gap-2">
               <button type="button" aria-label="Previous slide" onClick={() => setPage((value) => value - 1)} className="rounded-full border border-white/40 bg-black/20 p-3 text-white backdrop-blur-md hover:bg-black/40"><ChevronLeft className="h-5 w-5" /></button>
               {!reduceMotion && <button type="button" aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => setPaused(!paused)} className="rounded-full border border-white/40 bg-black/20 p-3 text-white backdrop-blur-md hover:bg-black/40">{paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}</button>}
               <button type="button" aria-label="Next slide" onClick={() => setPage((value) => value + 1)} className="rounded-full border border-white/40 bg-black/20 p-3 text-white backdrop-blur-md hover:bg-black/40"><ChevronRight className="h-5 w-5" /></button>
-            </div>
+            </div>}
           </div>
         )}
       </div>

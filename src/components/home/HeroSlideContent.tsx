@@ -16,6 +16,16 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
   const cover = slide.imageFit === 'cover';
   const words = slide.heading.trim().split(/\s+/);
   const Heading = preview ? 'h2' : 'h1';
+  const image = slide.src ? (
+    <Image
+      src={resolveImageUrl(slide.src)}
+      alt={slide.heading || 'University announcement'}
+      fill
+      sizes="100vw"
+      style={{ objectFit: cover ? 'cover' : 'contain', objectPosition: cover ? slide.imagePosition || 'center' : 'center' }}
+      priority={priority}
+    />
+  ) : null;
 
   return (
     <div className={styles.container + (preview ? ' ' + styles.preview : '')}>
@@ -26,40 +36,39 @@ export default function HeroSlideContent({ slide, preview = false, priority = fa
           </div>
         )}
         <div className={styles.image}>
-          {slide.src && (
-            <Image
-              src={resolveImageUrl(slide.src)}
-              alt={slide.heading || 'University announcement'}
-              fill
-              sizes="100vw"
-              style={{ objectFit: cover ? 'cover' : 'contain', objectPosition: cover ? slide.imagePosition || 'center' : 'center' }}
-              priority={priority}
-            />
-          )}
+          {!cover && slide.primaryBtnLink && !preview ? (
+            <Link href={slide.primaryBtnLink} className={styles.posterLink} aria-label={slide.heading + (slide.primaryBtnText ? ': ' + slide.primaryBtnText : '')}>
+              {image}
+            </Link>
+          ) : image}
         </div>
-        {cover && <div className={styles.overlay} />}
-        <div className={styles.content}>
-          <div className={styles.copy}>
-          <Heading className={styles.heading}>
-            {words.map((word, i) => (
-              <span key={i} className={i === words.length - 1 ? styles.accent : undefined}>{word}{' '}</span>
-            ))}
-          </Heading>
-          {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
-          </div>
-          <div className={styles.actions}>
-            {slide.primaryBtnText && (preview ? (
-              <span className={styles.primary}>{slide.primaryBtnText} &rarr;</span>
-            ) : (
-              <Link className={styles.primary} href={slide.primaryBtnLink || '#'}>{slide.primaryBtnText} &rarr;</Link>
-            ))}
-            {slide.secBtnText && (preview ? (
-              <span className={styles.secondary}>{slide.secBtnText}</span>
-            ) : (
-              <Link className={styles.secondary} href={slide.secBtnLink || '#'}>{slide.secBtnText}</Link>
-            ))}
-          </div>
-        </div>
+        {cover && (
+          <>
+            <div className={styles.overlay} />
+            <div className={styles.content}>
+              <div className={styles.copy}>
+                <Heading className={styles.heading}>
+                  {words.map((word, i) => (
+                    <span key={i} className={i === words.length - 1 ? styles.accent : undefined}>{word}{' '}</span>
+                  ))}
+                </Heading>
+                {slide.subheading && <p className={styles.description}>{slide.subheading}</p>}
+              </div>
+              <div className={styles.actions}>
+                {slide.primaryBtnText && (preview ? (
+                  <span className={styles.primary}>{slide.primaryBtnText} &rarr;</span>
+                ) : (
+                  <Link className={styles.primary} href={slide.primaryBtnLink || '#'}>{slide.primaryBtnText} &rarr;</Link>
+                ))}
+                {slide.secBtnText && (preview ? (
+                  <span className={styles.secondary}>{slide.secBtnText}</span>
+                ) : (
+                  <Link className={styles.secondary} href={slide.secBtnLink || '#'}>{slide.secBtnText}</Link>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

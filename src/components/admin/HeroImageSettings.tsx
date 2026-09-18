@@ -71,7 +71,7 @@ export default function HeroImageSettings({ slide, onChange }: {
               <HeroSlideContent slide={slide} preview />
             </div>
           </div>
-          <p className="text-xs text-slate-500">Full image shows the complete artwork over a soft backdrop with its caption below. Fill banner places the photo edge to edge behind the heading. The preview is scaled to fit this panel.</p>
+          <p className="text-xs text-slate-500">Full image shows only the artwork; clicking it opens the primary button link when set. Fill banner displays the heading and buttons over the photo. The preview is scaled to fit this panel.</p>
         </div>
       )}
     </div>
