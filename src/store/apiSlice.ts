@@ -15,6 +15,6 @@ export const apiSlice = createApi({
       return headers;
     },
   }),
-  tagTypes: ['HeroSlides', 'Bulletins', 'News', 'Staff', 'Media', 'Academics', 'Officers', 'Jobs', 'JobApplications'],
+  tagTypes: ['HeroSlides', 'Bulletins', 'News', 'Staff', 'Media', 'Academics', 'Officers', 'Jobs', 'JobApplications', 'Library'],
   endpoints: () => ({}),
 });

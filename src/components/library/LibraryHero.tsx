@@ -1,40 +1,19 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-
-export const LibraryHero = () => {
-  return (
-    <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-slate-900">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/40 to-slate-900 z-10" />
-        <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80')] bg-cover bg-center animate-ken-burns" />
+import Image from 'next/image';
+import type { LibraryContent } from '@/types/library';
+import { resolveImageUrl } from '@/lib/utils';
+export function LibraryHero({ content }: { content: LibraryContent }) {
+  return <section className="relative isolate overflow-hidden bg-[#073b78] px-6 pb-16 text-white" style={{ paddingTop: 'calc(var(--site-nav-bottom, 144px) + 64px)' }}>
+    {content.heroImage && <><Image src={resolveImageUrl(content.heroImage)} alt="" fill priority sizes="100vw" className="-z-20 object-cover" /><div className="absolute inset-0 -z-10 bg-slate-950/75" /></>}
+    <div className="mx-auto max-w-7xl">
+      <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-blue-200">{content.title}</p>
+      <h1 className="max-w-4xl text-4xl font-black leading-tight md:text-6xl">{content.tagline || content.title}</h1>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {content.catalogueUrl && <a href={content.catalogueUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-red-600 px-6 py-4 font-bold text-white hover:bg-red-700">Search the catalogue</a>}
+        <a href="#library-resources" className="rounded-xl border border-white/50 px-6 py-4 font-bold text-white hover:bg-white/10">Explore e-resources</a>
       </div>
-      
-      <div className="relative z-20 text-center max-w-5xl px-6">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-[#e62627] font-black uppercase tracking-[0.4em] text-sm mb-6 block"
-        >
-          NBU University Library
-        </motion.span>
-        <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-4xl md:text-7xl font-black text-white mb-8 tracking-tight leading-tight"
-        >
-          Gateway to Knowledge, <br />
-          <span className="text-slate-400">Pathway to Excellence</span>
-        </motion.h1>
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="w-24 h-1 bg-[#e62627] mx-auto rounded-full" 
-        />
-      </div>
-    </section>
-  );
-};
+      <nav aria-label="Library sections" className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/20 pt-6 text-sm font-semibold text-blue-100">
+        <a href="#library-about">About the library</a><a href="#library-services">Services & hours</a><a href="#library-team">Our team</a><a href="#library-contact">Contact</a>
+      </nav>
+    </div>
+  </section>;
+}

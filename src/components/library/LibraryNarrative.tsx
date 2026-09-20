@@ -1,66 +1,10 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { ScrollText, Target, Eye } from "lucide-react";
-
-export const LibraryNarrative = () => {
-  return (
-    <section className="py-24 max-w-7xl mx-auto px-6">
-      <div className="grid lg:grid-cols-2 gap-20 items-start">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="space-y-10"
-        >
-          <div>
-            <h3 className="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
-              <ScrollText className="text-[#e62627]" /> Our History
-            </h3>
-            <p className="text-slate-600 text-lg leading-relaxed font-semibold">
-              Founded in September 2023 following our NUC approval, the NBU Library started with 417 books. 
-              Today, our collection has grown into thousands of titles, journals, and digital assets spanning 
-              Computing, Engineering, Law, Medical Sciences, and the Arts.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100">
-              <Target className="w-8 h-8 text-[#e62627] mb-6" />
-              <h4 className="text-xl font-black text-slate-900 mb-4">Our Mission</h4>
-              <p className="text-slate-600 text-sm font-bold leading-relaxed">
-                To provide quality information resources that foster scholarship, innovation, and lifelong learning 
-                through cutting-edge technology.
-              </p>
-            </div>
-            <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100">
-              <Eye className="w-8 h-8 text-blue-600 mb-6" />
-              <h4 className="text-xl font-black text-slate-900 mb-4">Our Vision</h4>
-              <p className="text-slate-600 text-sm font-bold leading-relaxed">
-                To be a world-class leading center of knowledge that supports global excellence in teaching, 
-                learning, and research.
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-           initial={{ opacity: 0, scale: 0.95 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
-           className="relative aspect-square md:aspect-video lg:aspect-square bg-slate-200 rounded-[3rem] overflow-hidden shadow-2xl"
-        >
-          <Image 
-            src="https://images.unsplash.com/photo-1521587760476-6c12a71048ca?auto=format&fit=crop&q=80" 
-            alt="Knowledge Portal"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[#e62627]/10" />
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+import type { LibraryContent } from '@/types/library';
+export function LibraryNarrative({ content }: { content: LibraryContent }) {
+  return <section id="library-about" className="mx-auto max-w-7xl scroll-mt-40 px-6 py-16 md:py-24">
+    <div className="grid gap-12 lg:grid-cols-2">
+      <div><p className="mb-3 text-xs font-bold uppercase tracking-widest text-red-600">Our story</p><h2 className="mb-6 text-3xl font-black text-slate-900">A growing home for knowledge</h2><p className="whitespace-pre-line leading-8 text-slate-600">{content.history}</p></div>
+      <div className="space-y-5">{[['Our vision', content.vision], ['Our mission', content.mission]].map(([title,text]) => text && <article key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-7"><h3 className="mb-3 text-xl font-bold text-slate-900">{title}</h3><p className="whitespace-pre-line leading-7 text-slate-600">{text}</p></article>)}</div>
+    </div>
+    {content.values.length > 0 && <div className="mt-16"><h2 className="mb-6 text-2xl font-black text-slate-900">Our core values</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.values.map((value,index) => <article key={index} className="border-l-4 border-red-600 bg-slate-50 p-6"><h3 className="mb-2 font-bold text-slate-900">{value.title}</h3><p className="leading-6 text-slate-600">{value.description}</p></article>)}</div></div>}
+  </section>;
+}

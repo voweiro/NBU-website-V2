@@ -1,68 +1,8 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { libraryStaff } from "./types";
-
-const SectionHeader = ({ subtitle, title }: { subtitle: string; title: string }) => (
-  <div className="mb-16">
-    <motion.span 
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      className="font-black uppercase tracking-[0.3em] text-xs mb-4 block text-[#e62627]"
-    >
-      {subtitle}
-    </motion.span>
-    <motion.h2 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-4xl md:text-5xl font-black leading-tight text-slate-900"
-    >
-      {title}
-    </motion.h2>
-  </div>
-);
-
-export const LibraryStaff = () => {
-  return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader subtitle="Expertise" title="Our Library Team" />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-          {libraryStaff.map((member, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 3) * 0.1 }}
-              className="group text-center"
-            >
-              <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden mb-8 shadow-2xl shadow-slate-200">
-                <div className="absolute inset-0 bg-slate-200 animate-pulse" />
-                <Image 
-                  src={member.image} 
-                  alt={member.name}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                {/* Glassmorphic Badge Overlay */}
-                <div className="absolute inset-x-6 bottom-6 p-6 bg-white/80 backdrop-blur-xl rounded-[2rem] border border-white translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                    <p className="text-[#e62627] font-black uppercase tracking-widest text-[10px] mb-1">Position</p>
-                    <p className="text-slate-900 font-black text-xs">{member.title}</p>
-                </div>
-              </div>
-              <h4 className="text-2xl font-black text-slate-900 group-hover:text-[#e62627] transition-colors">{member.name}</h4>
-              <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px] mt-2 mb-4">{member.degree || "Librarian Specialist"}</p>
-              {member.subtitle && <p className="text-slate-500 text-xs font-semibold italic">{member.subtitle}</p>}
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+import Image from 'next/image';
+import { UserRound } from 'lucide-react';
+import { resolveImageUrl } from '@/lib/utils';
+import type { LibraryContent } from '@/types/library';
+export function LibraryStaff({ content }: { content: LibraryContent }) {
+  if (!content.staff.length) return null;
+  return <section id="library-team" className="scroll-mt-40 bg-slate-50 px-6 py-16"><div className="mx-auto max-w-7xl"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-red-600">People behind the library</p><h2 className="mb-10 text-3xl font-black text-slate-900">Our library team</h2><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{content.staff.map((member,index) => <article key={index} className="overflow-hidden rounded-2xl border border-slate-200 bg-white"><div className="relative aspect-[4/5] bg-slate-100">{member.image ? <Image src={resolveImageUrl(member.image)} alt={member.name} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" /> : <div className="flex h-full items-center justify-center"><UserRound className="h-16 w-16 text-slate-400" aria-hidden="true" /></div>}</div><div className="p-5"><h3 className="text-lg font-bold text-slate-900">{member.name}</h3>{member.qualifications && <p className="mt-1 text-xs font-semibold text-slate-500">{member.qualifications}</p>}<p className="mt-3 text-sm leading-6 text-[#073b78]">{member.role}</p></div></article>)}</div></div></section>;
+}

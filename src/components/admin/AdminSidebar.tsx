@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 
 const navItems = [
+  { label: 'Library', href: '/admin/dashboard/library', icon: <BookOpen className="w-5 h-5" /> },
   {
     label: 'Overview',
     href: '/admin/dashboard',
