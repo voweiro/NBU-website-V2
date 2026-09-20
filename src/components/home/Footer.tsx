@@ -3,10 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import {
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-} from "react-icons/fa";
+import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import logo from "@/asserts/logo.png";
 
 const footerLinks = [
@@ -34,7 +31,6 @@ const footerLinks = [
     ],
   },
 ];
-
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -69,7 +65,6 @@ export default function Footer() {
               driven by innovation, excellence, and global standards in the
               heart of Nigeria.
             </p>
-
           </div>
 
           {/* Navigation Links */}
@@ -107,7 +102,12 @@ export default function Footer() {
                 from NBU.
               </p>
 
-              <Link href="/news" className="inline-block px-4 py-3 bg-[#e62627] text-white rounded-lg hover:bg-red-700 text-sm font-semibold">Read the latest news</Link>
+              <Link
+                href="/news"
+                className="inline-block px-4 py-3 bg-[#e62627] text-white rounded-lg hover:bg-red-700 text-sm font-semibold"
+              >
+                Read the latest news
+              </Link>
             </div>
 
             {/* Contact Info Snippet */}
@@ -124,7 +124,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
                   <FaPhoneAlt size={14} />
                 </div>
-                <p>+234 703 256 5918</p>
+                <p>+234 706 075 0979</p>
               </div>
             </div>
           </div>
@@ -135,7 +135,6 @@ export default function Footer() {
           <p className="text-sm text-gray-500">
             © {currentYear} Nigeria British University. All rights reserved.
           </p>
-
         </div>
       </div>
     </footer>
