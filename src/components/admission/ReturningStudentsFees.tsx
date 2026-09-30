@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { ElementType } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Building2, Download, Home, Landmark, WalletCards } from "lucide-react";
+import { Building2, Download, Home, WalletCards } from "lucide-react";
+
+import FeePaymentNotice from "./FeePaymentNotice";
 
 type FeeRow = {
   faculty: string;
@@ -13,7 +15,6 @@ type FeeRow = {
   otherCharges: string;
   accommodation: string;
   total: string;
-  bank: "FIDELITY" | "ZENITH";
 };
 
 const baseRows = [
@@ -22,49 +23,42 @@ const baseRows = [
     tuition: "1,303,000.00",
     development: "100,000.00",
     otherCharges: "1,021,400.00",
-    bank: "FIDELITY" as const,
   },
   {
     faculty: "Computing and Information Technology",
     tuition: "900,000.00",
     development: "100,000.00",
     otherCharges: "1,004,000.00",
-    bank: "FIDELITY" as const,
   },
   {
     faculty: "Management and Social Sciences",
     tuition: "700,000.00",
     development: "100,000.00",
     otherCharges: "944,000.00",
-    bank: "ZENITH" as const,
   },
   {
     faculty: "Medicine & Surgery",
     tuition: "2,000,000.00",
     development: "100,000.00",
     otherCharges: "1,328,000.00",
-    bank: "ZENITH" as const,
   },
   {
     faculty: "Nursing",
     tuition: "1,400,000.00",
     development: "100,000.00",
     otherCharges: "1,328,000.00",
-    bank: "ZENITH" as const,
   },
   {
     faculty: "Medical Laboratory Science",
     tuition: "1,000,000.00",
     development: "100,000.00",
     otherCharges: "1,328,000.00",
-    bank: "ZENITH" as const,
   },
   {
     faculty: "Engineering",
     tuition: "1,000,000.00",
     development: "100,000.00",
     otherCharges: "1,328,000.00",
-    bank: "ZENITH" as const,
   },
 ];
 
@@ -114,18 +108,6 @@ export default function ReturningStudentsFees() {
   const rows = activeTab === "classic" ? classicRows : deluxeRows;
   const activeTotalLabel = activeTab === "classic" ? "Classic Accommodation" : "Deluxe Accommodation";
 
-  const bankCounts = useMemo(
-    () =>
-      rows.reduce(
-        (counts, row) => ({
-          ...counts,
-          [row.bank]: counts[row.bank] + 1,
-        }),
-        { FIDELITY: 0, ZENITH: 0 }
-      ),
-    [rows]
-  );
-
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -163,10 +145,10 @@ export default function ReturningStudentsFees() {
           </Link>
         </div>
 
-        <div className="mb-8 grid gap-3 sm:gap-4 md:mb-10 md:grid-cols-3">
+        <FeePaymentNotice />
+
+        <div className="mb-8 md:mb-10">
           <SummaryTile label="Active View" value={activeTotalLabel} icon={WalletCards} />
-          <SummaryTile label="Fidelity Bank Faculties" value={String(bankCounts.FIDELITY)} icon={Landmark} />
-          <SummaryTile label="Zenith Bank Faculties" value={String(bankCounts.ZENITH)} icon={Landmark} />
         </div>
 
         <div className="mb-8 overflow-x-auto pb-2">
@@ -211,7 +193,6 @@ export default function ReturningStudentsFees() {
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Development</th>
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Other Charges</th>
                     <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Accommodation</th>
-                    <th className="px-4 py-7 text-center text-[10px] font-black uppercase tracking-widest">Bank</th>
                     <th className="bg-[#e62627] px-6 py-7 text-center text-[10px] font-black uppercase tracking-widest">Total Fees</th>
                   </tr>
                 </thead>
@@ -229,15 +210,7 @@ export default function ReturningStudentsFees() {
                       <MoneyCell value={row.development} />
                       <MoneyCell value={row.otherCharges} />
                       <MoneyCell value={row.accommodation} />
-                      <td className="px-4 py-6 text-center">
-                        <span className={`rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-widest ${
-                          row.bank === "FIDELITY"
-                            ? "bg-indigo-50 text-indigo-700"
-                            : "bg-emerald-50 text-emerald-700"
-                        }`}>
-                          {row.bank}
-                        </span>
-                      </td>
+
                       <td className="bg-red-50/60 px-6 py-6 text-center text-sm font-black text-slate-950 transition-colors group-hover:bg-red-100">
                         NGN {row.total}
                       </td>

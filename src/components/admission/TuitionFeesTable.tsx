@@ -10,8 +10,9 @@ import {
   FileText,
   ClipboardList,
   Utensils,
-  Building2,
 } from "lucide-react";
+
+import FeePaymentNotice from "./FeePaymentNotice";
 
 const TuitionFeesTable = () => {
   const [activeTab, setActiveTab] = useState("classic");
@@ -314,6 +315,8 @@ const TuitionFeesTable = () => {
             Academic Session 2026 / 2027 — First Year Students
           </p>
         </div>
+
+        <FeePaymentNotice />
 
         {/* Custom Premium Tabs */}
         <div className="mb-8 overflow-x-auto pb-2 md:mb-12">
@@ -650,94 +653,12 @@ const TuitionFeesTable = () => {
             </motion.div>
           </div>
 
-          {/* Bottom Row: Application Portal Instructions */}
-          <div className="relative mb-8 overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8 md:rounded-[4rem] md:p-16">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-20 -mt-20 blur-3xl" />
-            <div className="relative z-10">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
-                <div>
-                  <motion.span className="text-[#e62627] font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
-                    Official Transactions
-                  </motion.span>
-                  <h3 className="text-3xl font-black italic text-slate-900 md:text-4xl">
-                    My-NBU Portal
-                  </h3>
-                </div>
-                <Building2 className="w-12 h-12 text-slate-200" />
-              </div>
-
-              <p className="text-slate-600 font-bold text-sm leading-relaxed mb-8">
-                Please note that{" "}
-                <strong className="text-slate-900">Acceptance</strong> and{" "}
-                <strong className="text-slate-900">
-                  Result Verification fees
-                </strong>{" "}
-                must be paid via the{" "}
-                <strong className="text-slate-900">My-NBU Portal</strong>.
-                Kindly log in to your dashboard and complete these payments from
-                the applicant <em>My Fees</em> page.
-              </p>
-              <a
-                href="https://application.nbu.edu.ng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-[#e62627] px-6 py-4 text-center text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-[#e62627]/20 transition-colors hover:bg-[#c51f20] sm:w-auto sm:px-10 sm:py-5 sm:text-sm"
-              >
-                <Wallet className="w-5 h-5" />
-                Go to My-NBU Portal
-              </a>
-            </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-slate-900">Payment assistance</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              For assistance with fee payments, contact the Bursary on <a href="tel:+2348037334477" className="font-bold text-[#073b78] underline">0803 733 4477</a> or <a href="tel:+2347066944981" className="font-bold text-[#073b78] underline">0706 694 4981</a>.
+            </p>
           </div>
-
-          {/* Payment Information */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-[#e62627] p-6 text-white shadow-2xl shadow-[#e62627]/20 sm:p-8 md:rounded-[4rem] md:p-16"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl" />
-            <div className="relative z-10">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
-                <div>
-                  <motion.span className="text-white/80 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">
-                    Important Notice
-                  </motion.span>
-                  <h3 className="mb-3 text-3xl font-black italic md:text-4xl">
-                    Payment Information
-                  </h3>
-                  <p className="text-white/90 font-medium text-sm md:text-base max-w-xl leading-relaxed">
-                    Tuition fees and Other Charges for the following programmes should be paid to the respective account information below:
-                  </p>
-                </div>
-                <Wallet className="w-12 h-12 text-white/50" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
-                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Basic Medical, Mgt & Social Sciences and Engineering</h4>
-                  <p className="font-black text-2xl md:text-3xl">Zenith Bank</p>
-                  <p className="mt-3 break-all font-mono text-2xl font-black tracking-wider md:text-4xl">1228497953</p>
-                </div>
-                <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
-                  <h4 className="font-bold text-sm md:text-lg mb-2 text-white/90">Law and CIT</h4>
-                  <p className="font-black text-2xl md:text-3xl">Fidelity Bank</p>
-                  <p className="mt-3 break-all font-mono text-2xl font-black tracking-wider md:text-4xl">5601459692</p>
-                </div>
-              </div>
-
-              <div className="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm border border-white/20">
-                <p className="font-black text-xl mb-2">Evidence of Payment</p>
-                <p className="text-white/90 text-sm md:text-base leading-relaxed">
-                  Kindly send evidence of payment to the Bursary contacts below: <strong className="text-lg">0803 733 4477</strong> or <strong className="text-lg">07066944981</strong>
-                  <br className="hidden md:block" />
-                  <span className="inline-block mt-2">
-                    Please ensure you include your <strong className="text-white">Student Name, Department, and Email Address</strong> with the payment evidence.
-                  </span>
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* Global Disclaimer */}
