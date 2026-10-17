@@ -8,7 +8,7 @@ export function LibraryHero({ content }: { content: LibraryContent }) {
       <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-blue-200">{content.title}</p>
       <h1 className="max-w-4xl text-4xl font-black leading-tight md:text-6xl">{content.tagline || content.title}</h1>
       <div className="mt-8 flex flex-wrap gap-3">
-        {content.catalogueUrl && <a href={content.catalogueUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-red-600 px-6 py-4 font-bold text-white hover:bg-red-700">Search the catalogue</a>}
+        {content.referenceServiceUrl && <a href={content.referenceServiceUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-red-600 px-6 py-4 font-bold text-white hover:bg-red-700">Library Reference Service</a>}
         <a href="#library-resources" className="rounded-xl border border-white/50 px-6 py-4 font-bold text-white hover:bg-white/10">Explore e-resources</a>
       </div>
       <nav aria-label="Library sections" className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/20 pt-6 text-sm font-semibold text-blue-100">
