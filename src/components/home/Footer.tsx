@@ -28,6 +28,7 @@ const footerLinks = [
       { name: "News & Events", href: "/news" },
       { name: "N-bulletin", href: "/resources/nbulletin" },
       { name: "FAQ", href: "/resources/faq" },
+      { name: "AI Policy", href: "/resources/ai-policy" },
     ],
   },
 ];
