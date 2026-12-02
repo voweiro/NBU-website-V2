@@ -3,21 +3,22 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ExternalLink, Loader2, MailCheck, Save } from 'lucide-react';
+import { ArrowLeft, Bookmark, ExternalLink, Loader2, MailCheck, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useGetJobApplicationByIdQuery, useUpdateJobApplicationStatusMutation } from '@/store/services/jobsService';
+import { useGetJobApplicationByIdQuery, useSetJobApplicationSavedMutation, useUpdateJobApplicationStatusMutation } from '@/store/services/jobsService';
 import type { ApplicationStatus } from '@/store/services/jobsService';
 import { resolveImageUrl } from '@/lib/utils';
 
 export default function JobApplicationReviewPage() {
   const params = useParams();
   const id = params.id as string;
-  const { data: application, isLoading } = useGetJobApplicationByIdQuery(id, { skip: !id });
+  const { data: application, isLoading, isError, refetch } = useGetJobApplicationByIdQuery(id, { skip: !id });
   const [updateStatus, { isLoading: saving }] = useUpdateJobApplicationStatusMutation();
+  const [setSaved, { isLoading: savingCandidate }] = useSetJobApplicationSavedMutation();
   const [status, setStatus] = useState<ApplicationStatus>('SUBMITTED');
   const [adminNotes, setAdminNotes] = useState('');
   const [interviewLink, setInterviewLink] = useState('');
@@ -35,12 +36,31 @@ export default function JobApplicationReviewPage() {
   const handleSave = async (sendEmail: boolean) => {
     if (!application) return;
     setMessage('');
-    const result = await updateStatus({ id: application.id, status, adminNotes, interviewLink, nextStepInstructions, sendEmail }).unwrap();
-    setMessage(sendEmail ? (result.mail.sent ? 'Status saved and email sent.' : 'Status saved. Email not sent: ' + (result.mail.reason || 'mail unavailable')) : 'Status saved without sending email.');
+    try {
+      const result = await updateStatus({ id: application.id, status, adminNotes, interviewLink, nextStepInstructions, sendEmail }).unwrap();
+      setMessage(sendEmail ? (result.mail.sent ? 'Status saved and email sent.' : 'Status saved. Email not sent: ' + (result.mail.reason || 'mail unavailable')) : 'Status saved without sending email.');
+    } catch {
+      setMessage('Could not save this application. Please try again.');
+    }
   };
 
-  if (isLoading || !application) {
+  const handleSavedCandidate = async () => {
+    if (!application) return;
+    setMessage('');
+    try {
+      await setSaved({ id: application.id, saved: !application.isSaved }).unwrap();
+      setMessage(application.isSaved ? 'Candidate removed from saved.' : 'Candidate saved for later review.');
+    } catch {
+      setMessage('Could not update the saved candidate. Please try again.');
+    }
+  };
+
+  if (isLoading) {
     return <div className="flex justify-center py-24"><Loader2 className="w-10 h-10 animate-spin text-red-600" /></div>;
+  }
+
+  if (isError || !application) {
+    return <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center text-slate-600">Application could not be loaded. <Button type="button" variant="outline" onClick={() => refetch()}>Retry</Button></div>;
   }
 
   return (
@@ -51,10 +71,16 @@ export default function JobApplicationReviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6">
-          <div>
-            <p className="text-xs font-black uppercase tracking-widest text-red-600">{application.job?.title}</p>
-            <h2 className="text-3xl font-black text-slate-900 mt-2">{application.fullName}</h2>
-            <p className="text-slate-500">{application.email}{application.phone ? ' / ' + application.phone : ''}</p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-widest text-red-600">{application.job?.title}</p>
+              <h2 className="text-3xl font-black text-slate-900 mt-2">{application.fullName}</h2>
+              <p className="text-slate-500">{application.email}{application.phone ? ' / ' + application.phone : ''}</p>
+            </div>
+            <Button type="button" variant="outline" disabled={savingCandidate} aria-pressed={application.isSaved} onClick={handleSavedCandidate} className={application.isSaved ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100' : ''}>
+              <Bookmark className={'mr-2 h-4 w-4 ' + (application.isSaved ? 'fill-current' : '')} />
+              {savingCandidate ? 'Saving...' : application.isSaved ? 'Saved for later' : 'Save candidate'}
+            </Button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
@@ -96,7 +122,7 @@ export default function JobApplicationReviewPage() {
             <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Internal Notes</Label>
             <Textarea value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} rows={5} className="rounded-xl border-slate-200" />
           </div>
-          {message && <p className="rounded-2xl bg-slate-50 p-3 text-xs font-bold text-slate-600">{message}</p>}
+          {message && <p role="status" className="rounded-2xl bg-slate-50 p-3 text-xs font-bold text-slate-600">{message}</p>}
           <div className="space-y-3">
             <Button onClick={() => handleSave(true)} disabled={saving} className="w-full bg-red-600 hover:bg-red-700 text-white rounded-2xl h-12 font-black uppercase tracking-widest text-xs">
               {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <MailCheck className="w-4 h-4 mr-2" />}

@@ -39,6 +39,7 @@ export interface JobApplication {
   resumeUrl?: string | null;
   coverLetter: string;
   status: ApplicationStatus;
+  isSaved: boolean;
   adminNotes?: string | null;
   interviewLink?: string | null;
   nextStepInstructions?: string | null;
@@ -96,6 +97,10 @@ export const jobsApi = apiSlice.injectEndpoints({
       query: ({ id, ...body }) => ({ url: '/jobs/admin/applications/' + id + '/status', method: 'PUT', body }),
       invalidatesTags: ['JobApplications'],
     }),
+    setJobApplicationSaved: builder.mutation<JobApplication, { id: string; saved: boolean }>({
+      query: ({ id, saved }) => ({ url: '/jobs/admin/applications/' + id + '/save', method: 'PATCH', body: { saved } }),
+      invalidatesTags: ['JobApplications'],
+    }),
   }),
 });
 
@@ -111,6 +116,7 @@ export const {
   useGetJobApplicationsQuery,
   useGetJobApplicationByIdQuery,
   useUpdateJobApplicationStatusMutation,
+  useSetJobApplicationSavedMutation,
 } = jobsApi;
 
 
