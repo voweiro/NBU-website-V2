@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import React, { useState } from 'react';
 import { 
   Plus, 
@@ -200,18 +202,10 @@ export default function AcademicSessionsPage() {
   return (
     <div className="p-8 space-y-12 max-w-7xl mx-auto">
       {/* Header Area */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div>
-           <div className="flex items-center gap-3 mb-2">
-              <CalendarIcon className="w-6 h-6 text-red-600" />
-              <h1 className="text-4xl font-black text-slate-900 tracking-tight">Academic Sessions</h1>
-           </div>
-           <p className="text-slate-500 font-medium max-w-xl">Manage university sessions, semesters, and the public academic calendar schedule.</p>
-        </div>
-        
+      <AdminPageHeader title="Academic Sessions" description="Manage academic years, semesters, and the calendar published on the website.">
         <Dialog open={isCreateModalOpen} onOpenChange={(open) => { setIsCreateModalOpen(open); if (!open) { setEditingSessionId(null); setNewSessionName(''); } }}>
           <DialogTrigger asChild>
-            <Button onClick={() => { setEditingSessionId(null); setNewSessionName(''); }} className="bg-slate-900 hover:bg-red-600 text-white rounded-2xl px-8 h-14 font-black uppercase tracking-widest text-[10px] transition-all shadow-xl shadow-slate-900/10 active:scale-95 flex gap-3">
+            <Button onClick={() => { setEditingSessionId(null); setNewSessionName(''); }} className={adminPrimaryAction}>
               <Plus className="w-4 h-4" />
               New Academic Session
             </Button>
@@ -239,7 +233,7 @@ export default function AcademicSessionsPage() {
             </div>
           </DialogContent>
         </Dialog>
-      </div>
+      </AdminPageHeader>
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-100/50">

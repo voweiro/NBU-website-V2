@@ -98,7 +98,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
 
   return (
     <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-8 pb-20">
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Button 
           type="button" 
           variant="ghost" 
@@ -208,7 +208,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
 
              {/* Bio Section */}
              <div className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-slate-500">Academic & Professional Bio</Label>
                   <Button type="button" variant="ghost" size="sm" onClick={() => addArrayItem('bio')} className="text-[#e62627] font-black text-[10px] uppercase tracking-tighter">
                     <Plus className="w-3 h-3 mr-1" /> Add Paragraph

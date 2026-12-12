@@ -64,18 +64,18 @@ export default function JobApplicationReviewPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-20">
+    <div className="mx-auto w-full max-w-7xl space-y-6 pb-12">
       <Link href="/admin/dashboard/jobs" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-red-600">
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <section className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <section className="min-w-0 space-y-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 xl:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-widest text-red-600">{application.job?.title}</p>
-              <h2 className="text-3xl font-black text-slate-900 mt-2">{application.fullName}</h2>
-              <p className="text-slate-500">{application.email}{application.phone ? ' / ' + application.phone : ''}</p>
+              <h1 className="mt-2 break-words text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{application.fullName}</h1>
+              <p className="break-all text-slate-600">{application.email}{application.phone ? ' / ' + application.phone : ''}</p>
             </div>
             <Button type="button" variant="outline" disabled={savingCandidate} aria-pressed={application.isSaved} onClick={handleSavedCandidate} className={application.isSaved ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100' : ''}>
               <Bookmark className={'mr-2 h-4 w-4 ' + (application.isSaved ? 'fill-current' : '')} />
@@ -103,12 +103,12 @@ export default function JobApplicationReviewPage() {
           )}
 
           <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-3">Cover Letter</h3>
+            <h2 className="mb-3 text-sm font-semibold text-slate-700">Cover letter</h2>
             <div className="rounded-2xl bg-slate-50 p-5 text-sm leading-7 text-slate-700 whitespace-pre-line">{application.coverLetter}</div>
           </div>
         </section>
 
-        <aside className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6 h-fit">
+        <aside className="h-fit min-w-0 space-y-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
           <div className="space-y-2">
             <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Application Status</Label>
             <Select value={status} onValueChange={(value) => setStatus(value as ApplicationStatus)}>

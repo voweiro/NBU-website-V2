@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import React, { useState } from 'react';
 import {
   useGetFacultiesQuery,
@@ -49,6 +51,13 @@ import AcademicFormModal from '@/components/admin/modals/AcademicFormModal';
 
 export default function AcademicStructurePage() {
   const [activeTab, setActiveTab] = useState('faculties');
+  const tabs = {
+    faculties: { type: 'faculty', label: 'faculty' },
+    departments: { type: 'department', label: 'department' },
+    programs: { type: 'program', label: 'programme' },
+    types: { type: 'type', label: 'programme type' },
+  } as const;
+  const activeTabItem = tabs[activeTab as keyof typeof tabs] ?? tabs.faculties;
   
   // Data
   const { data: faculties, isLoading: loadingFaculties } = useGetFacultiesQuery();
@@ -114,26 +123,22 @@ export default function AcademicStructurePage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Institutional Architecture</h2>
-          <p className="text-sm text-slate-400">Manage the core academic hierarchy and degree offerings</p>
-        </div>
+      <AdminPageHeader title="Academic Structure" description="Manage faculties, departments, programmes, and programme types.">
         <div className="flex gap-2">
             <Button 
-                onClick={() => setModalState({ isOpen: true, type: activeTab.slice(0, -1) as 'faculty' | 'department' | 'program' | 'type' })}
-                className="bg-brand-red hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-brand-red/20 transition-all active:scale-95"
+                onClick={() => setModalState({ isOpen: true, type: activeTabItem.type })}
+                className={adminPrimaryAction}
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add {activeTab.slice(0, -1)}
+              Add {activeTabItem.label}
             </Button>
         </div>
-      </div>
+      </AdminPageHeader>
 
-      <Tabs defaultValue="faculties" className="w-full" onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-4 w-full max-w-2xl">
+      <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
+        <TabsList className="grid h-auto w-full max-w-2xl grid-cols-2 gap-1 sm:grid-cols-4">
           <TabsTrigger value="faculties" className="gap-2">
             <School className="w-3.5 h-3.5" /> Faculties
           </TabsTrigger>

@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import React, { useState } from 'react';
 import {
   useGetNonAcademicUnitsQuery,
@@ -18,7 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Loader2, Plus, Pencil, Trash2, Building2, Search, FileSpreadsheet } from 'lucide-react';
+import { Loader2, Plus, Pencil, Trash2, Building2, Search } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 
 import AcademicFormModal from '@/components/admin/modals/AcademicFormModal';
@@ -53,27 +55,20 @@ export default function UnitsPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Non-Academic Units</h2>
-          <p className="text-sm text-slate-400">Manage administrative and support service departments</p>
-        </div>
+      <AdminPageHeader title="Non-Academic Units" description="Manage administrative and support service departments.">
         <div className="flex gap-2">
-           <Button variant="outline" className="h-11 rounded-xl border-slate-200 font-bold text-[10px] uppercase tracking-wider">
-               <FileSpreadsheet className="w-4 h-4 mr-2" />
-               Export List
-            </Button>
+           
             <Button 
                 onClick={() => setModalState({ isOpen: true })}
-                className="bg-brand-red hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-brand-red/20 transition-all active:scale-95"
+                className={adminPrimaryAction}
             >
                 <Plus className="w-4 h-4 mr-2" />
                 New Unit
             </Button>
         </div>
-      </div>
+      </AdminPageHeader>
 
       {/* Stats/Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -96,7 +96,7 @@ export default function EditHeroSlidePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link
             href="/admin/dashboard/hero-slides"
@@ -105,7 +105,7 @@ export default function EditHeroSlidePage() {
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Edit Hero Slide</h2>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Edit Hero Slide</h1>
             <p className="text-sm text-slate-500">Update the content for your homepage slide</p>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function EditHeroSlidePage() {
           </div>
 
         {/* Form Footer */}
-        <div className="p-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 p-4 sm:p-8">
           <div className="flex items-center gap-4">
              <Label className="text-xs font-black uppercase text-slate-400 tracking-wider">Display Order</Label>
              <Input

@@ -30,7 +30,7 @@ export default function EditOfficerPage() {
   return (
     <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Edit Profile</h2>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Edit Profile</h1>
         <p className="text-sm text-slate-400">Modify the professional record of {officer?.name}</p>
       </div>
       <OfficerForm initialData={officer} onSubmit={handleSubmit} isLoading={updating} />

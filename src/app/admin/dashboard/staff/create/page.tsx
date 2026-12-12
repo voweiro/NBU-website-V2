@@ -141,13 +141,13 @@ export default function CreateStaffPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link href="/admin/dashboard/staff" className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Register Staff Member</h2>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Add staff member</h1>
             <p className="text-sm text-slate-500">Add a new profile to the institutional directory</p>
           </div>
         </div>
@@ -491,7 +491,7 @@ export default function CreateStaffPage() {
             )}
           </div>
 
-          <div className="p-10 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 p-4 sm:p-8">
             <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">
               Review all tabs before saving
             </p>

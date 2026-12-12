@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetStaffQuery,
@@ -48,14 +50,10 @@ export default function StaffPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Staff Directory</h2>
-          <p className="text-sm text-slate-400">Manage digital profiles for university personnel</p>
-        </div>
-        <div className="flex items-center gap-3">
+      <AdminPageHeader title="Staff Directory" description="Manage staff profiles and share the staff submission link.">
+        <div className="flex flex-wrap items-center gap-2">
            <Link href="/staff-submission" target="_blank" rel="noopener noreferrer">
              <Button variant="outline" className="border-slate-200 bg-white text-slate-600 hover:text-red-700 font-black uppercase tracking-widest text-[10px] px-4 h-11 rounded-xl">
                <ExternalLink className="w-4 h-4 mr-2" />
@@ -76,13 +74,13 @@ export default function StaffPage() {
              </Select>
            </div>
            <Link href="/admin/dashboard/staff/create">
-             <Button className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-red-600/20">
+             <Button className={adminPrimaryAction}>
                <Plus className="w-4 h-4 mr-2" />
                Add Member
              </Button>
            </Link>
         </div>
-      </div>
+      </AdminPageHeader>
 
       {/* Staff Content */}
       {isLoading ? (

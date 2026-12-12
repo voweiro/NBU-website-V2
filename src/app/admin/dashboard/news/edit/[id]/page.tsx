@@ -98,7 +98,7 @@ export default function EditNewsPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link
             href="/admin/dashboard/news"
@@ -107,7 +107,7 @@ export default function EditNewsPage() {
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Edit News Article</h2>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Edit news article</h1>
             <p className="text-sm text-slate-500">Make changes to your published article</p>
           </div>
         </div>

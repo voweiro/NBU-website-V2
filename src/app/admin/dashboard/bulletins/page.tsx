@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetBulletinsQuery,
@@ -30,20 +32,16 @@ export default function BulletinsPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">University Bulletins</h2>
-          <p className="text-sm text-slate-400">Manage monthly digital publications and newsletters</p>
-        </div>
+      <AdminPageHeader title="N-Bulletin" description="Manage the university’s digital bulletins and newsletters.">
         <Link href="/admin/dashboard/bulletins/create">
-          <Button className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-red-600/20">
+          <Button className={adminPrimaryAction}>
             <Plus className="w-4 h-4 mr-2" />
             Add New Bulletin
           </Button>
         </Link>
-      </div>
+      </AdminPageHeader>
 
       {/* Bulletins Grid */}
       {isLoading ? (

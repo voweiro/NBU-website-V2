@@ -106,7 +106,7 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{title}</h2>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{title}</h1>
           <p className="text-sm text-slate-500">{subtitle}</p>
         </div>
       </div>

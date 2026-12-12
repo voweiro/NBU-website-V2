@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState, useRef } from 'react';
 import { useGetMediaQuery, useUploadMediaMutation } from '@/store/services/mediaService';
 import { Button } from '@/components/ui/button';
@@ -53,14 +55,9 @@ export default function MediaPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-black text-slate-900">Media Library</h2>
-          <p className="text-sm text-slate-400">Upload images and PDFs to S3 storage</p>
-        </div>
-        
+      <AdminPageHeader title="Media Library" description="Upload and manage images and PDFs used across the website.">
         <div>
            <Input 
              type="file" 
@@ -69,12 +66,12 @@ export default function MediaPage() {
              onChange={handleFileChange}
              accept="image/*,application/pdf"
            />
-           <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className="bg-slate-900 hover:bg-slate-800 text-white">
+           <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className={adminPrimaryAction}>
              {isUploading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <UploadCloud className="w-4 h-4 mr-2" />}
              Upload File
            </Button>
         </div>
-      </div>
+      </AdminPageHeader>
 
       {/* Media Grid */}
       {isLoading ? (

@@ -1,5 +1,7 @@
 'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetOfficersQuery,
@@ -37,20 +39,16 @@ export default function OfficersPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Institutional Leadership</h2>
-          <p className="text-sm text-slate-400">Manage principal officers and governance profiles</p>
-        </div>
+      <AdminPageHeader title="Principal Officers" description="Manage the profiles published on the Principal Officers page.">
         <Link href="/admin/dashboard/officers/create">
-          <Button className="bg-brand-red hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-brand-red/20 transition-all active:scale-95">
+          <Button className={adminPrimaryAction}>
             <Plus className="w-4 h-4 mr-2" />
             Add New Officer
           </Button>
         </Link>
-      </div>
+      </AdminPageHeader>
 
       {/* Content */}
       {isLoading ? (
