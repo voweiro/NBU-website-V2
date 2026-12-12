@@ -127,7 +127,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Left Column: Image & Order */}
         <div className="lg:col-span-1 space-y-6">
           <MediaUpload
@@ -153,7 +153,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
         </div>
 
         {/* Right Column: Information */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="xl:col-span-2 space-y-6">
           <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
              <div className="grid grid-cols-1 gap-6">
                 <div className="space-y-2">

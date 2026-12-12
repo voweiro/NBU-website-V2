@@ -1,5 +1,7 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
 
 import React, { useState } from 'react';
@@ -60,10 +62,10 @@ export default function AcademicStructurePage() {
   const activeTabItem = tabs[activeTab as keyof typeof tabs] ?? tabs.faculties;
   
   // Data
-  const { data: faculties, isLoading: loadingFaculties } = useGetFacultiesQuery();
-  const { data: departments, isLoading: loadingDepts } = useGetDepartmentsQuery();
-  const { data: programs, isLoading: loadingPrograms } = useGetProgramsQuery();
-  const { data: programTypes } = useGetProgramTypesQuery();
+  const { data: faculties, isLoading: loadingFaculties, isError: facultiesError, refetch: reloadfaculties } = useGetFacultiesQuery();
+  const { data: departments, isLoading: loadingDepts, isError: departmentsError, refetch: reloaddepartments } = useGetDepartmentsQuery();
+  const { data: programs, isLoading: loadingPrograms, isError: programsError, refetch: reloadprograms } = useGetProgramsQuery();
+  const { data: programTypes, isLoading: loadingTypes, isError: typesError, refetch: reloadTypes } = useGetProgramTypesQuery();
 
   // Deletions
   const [deleteFaculty] = useDeleteFacultyMutation();
@@ -167,7 +169,11 @@ export default function AcademicStructurePage() {
                <TableBody>
                  {loadingFaculties ? (
                    <TableRow><TableCell colSpan={3} className="text-center py-10"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-200" /></TableCell></TableRow>
-                 ) : faculties?.map((faculty) => (
+                 ) : facultiesError ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="Couldn’t load faculties" onRetry={() => { void reloadfaculties(); }} /></TableCell></TableRow>
+                 ) : !faculties?.length ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="No faculties yet" /></TableCell></TableRow>
+                 ) : faculties.map((faculty) => (
                    <TableRow key={faculty.id} className="group border-slate-50 hover:bg-slate-50/30">
                      <TableCell className="pl-8 py-5 font-bold text-slate-900">{faculty.name}</TableCell>
                      <TableCell><span className="text-xs font-bold text-slate-400">{faculty.departments?.length || 0} Departments</span></TableCell>
@@ -203,7 +209,11 @@ export default function AcademicStructurePage() {
                <TableBody>
                  {loadingDepts ? (
                    <TableRow><TableCell colSpan={3} className="text-center py-10"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-200" /></TableCell></TableRow>
-                 ) : departments?.map((dept) => (
+                 ) : departmentsError ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="Couldn’t load departments" onRetry={() => { void reloaddepartments(); }} /></TableCell></TableRow>
+                 ) : !departments?.length ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="No departments yet" /></TableCell></TableRow>
+                 ) : departments.map((dept) => (
                    <TableRow key={dept.id} className="group border-slate-50 hover:bg-slate-50/30">
                      <TableCell className="pl-8 py-5 font-bold text-slate-900">{dept.name}</TableCell>
                      <TableCell>
@@ -241,7 +251,11 @@ export default function AcademicStructurePage() {
                <TableBody>
                  {loadingPrograms ? (
                    <TableRow><TableCell colSpan={3} className="text-center py-10"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-200" /></TableCell></TableRow>
-                 ) : programs?.map((program) => (
+                 ) : programsError ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="Couldn’t load programmes" onRetry={() => { void reloadprograms(); }} /></TableCell></TableRow>
+                 ) : !programs?.length ? (
+                   <TableRow><TableCell colSpan={3}><AdminDataState title="No programmes yet" /></TableCell></TableRow>
+                 ) : programs.map((program) => (
                    <TableRow key={program.id} className="group border-slate-50 hover:bg-slate-50/30">
                      <TableCell className="pl-8 py-5 font-bold text-slate-900">{program.name}</TableCell>
                      <TableCell>
@@ -270,8 +284,10 @@ export default function AcademicStructurePage() {
 
         {/* Types Tab (Simple list) */}
         <TabsContent value="types">
-            <div className="grid grid-cols-3 gap-6">
-                {(programTypes || []).map(type => (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {loadingTypes ? <AdminDataState loading title="Loading programme types…" /> : typesError ? (
+                  <AdminDataState title="Couldn’t load programme types" onRetry={() => { void reloadTypes(); }} />
+                ) : !programTypes?.length ? <AdminDataState title="No programme types yet" /> : programTypes.map(type => (
                     <div key={type.id} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between group hover:border-brand-red transition-all cursor-default">
                         <div className="flex flex-col">
                             <span className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-300 mb-1">Academic Category</span>

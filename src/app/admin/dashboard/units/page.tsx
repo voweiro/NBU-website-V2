@@ -1,5 +1,7 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
 
 import React, { useState } from 'react';
@@ -20,13 +22,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Loader2, Plus, Pencil, Trash2, Building2, Search } from 'lucide-react';
+import { Plus, Pencil, Trash2, Building2, Search } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 
 import AcademicFormModal from '@/components/admin/modals/AcademicFormModal';
 
 export default function UnitsPage() {
-  const { data: units, isLoading } = useGetNonAcademicUnitsQuery();
+  const { data: units, isLoading, isError, refetch } = useGetNonAcademicUnitsQuery();
   const [deleteUnit, { isLoading: deleting }] = useDeleteNonAcademicUnitMutation();
   const [createUnit] = useCreateNonAcademicUnitMutation();
   const [updateUnit] = useUpdateNonAcademicUnitMutation();
@@ -90,9 +92,9 @@ export default function UnitsPage() {
 
       {/* Content */}
       {isLoading ? (
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-10 h-10 animate-spin text-brand-red" />
-        </div>
+        <AdminDataState loading title="Loading non-academic units…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load non-academic units" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !units?.length ? (
         <div className="bg-white rounded-[40px] shadow-sm border border-slate-100 p-20 text-center">
           <div className="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-4">

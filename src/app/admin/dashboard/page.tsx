@@ -1,5 +1,7 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import Link from 'next/link';
 import { useGetAllNewsQuery } from '@/store/services/newsService';
 import { useGetBulletinsQuery } from '@/store/services/bulletinsService';
@@ -81,18 +83,18 @@ function StatCard({ label, value, color, loading }: { label: string; value: numb
 }
 
 export default function DashboardPage() {
-  const { data: news, isLoading: loadingNews } = useGetAllNewsQuery();
-  const { data: bulletins, isLoading: loadingBulletins } = useGetBulletinsQuery();
-  const { data: slides, isLoading: loadingSlides } = useGetAllHeroSlidesQuery();
-  const { data: staff, isLoading: loadingStaff } = useGetStaffQuery({});
-  const { data: media, isLoading: loadingMedia } = useGetMediaQuery();
+  const { data: news, isLoading: loadingNews, isError: newsError, refetch: reloadNews } = useGetAllNewsQuery();
+  const { data: bulletins, isLoading: loadingBulletins, isError: bulletinsError } = useGetBulletinsQuery();
+  const { data: slides, isLoading: loadingSlides, isError: slidesError } = useGetAllHeroSlidesQuery();
+  const { data: staff, isLoading: loadingStaff, isError: staffError } = useGetStaffQuery({});
+  const { data: media, isLoading: loadingMedia, isError: mediaError } = useGetMediaQuery();
 
   const stats = [
-    { label: 'News Articles', value: news?.length ?? 0, color: '#3b82f6', loading: loadingNews },
-    { label: 'Bulletins', value: bulletins?.length ?? 0, color: '#8b5cf6', loading: loadingBulletins },
-    { label: 'Hero Slides', value: slides?.length ?? 0, color: '#e62627', loading: loadingSlides },
-    { label: 'Staff Members', value: staff?.length ?? 0, color: '#10b981', loading: loadingStaff },
-    { label: 'Media Files', value: media?.length ?? 0, color: '#f59e0b', loading: loadingMedia },
+    { label: 'News Articles', value: newsError ? '—' : news?.length ?? 0, color: '#3b82f6', loading: loadingNews },
+    { label: 'Bulletins', value: bulletinsError ? '—' : bulletins?.length ?? 0, color: '#8b5cf6', loading: loadingBulletins },
+    { label: 'Hero Slides', value: slidesError ? '—' : slides?.length ?? 0, color: '#e62627', loading: loadingSlides },
+    { label: 'Staff Members', value: staffError ? '—' : staff?.length ?? 0, color: '#10b981', loading: loadingStaff },
+    { label: 'Media Files', value: mediaError ? '—' : media?.length ?? 0, color: '#f59e0b', loading: loadingMedia },
   ];
 
   return (
@@ -100,7 +102,7 @@ export default function DashboardPage() {
 
       {/* Welcome Banner */}
       <div
-        className="relative rounded-2xl p-8 overflow-hidden text-white"
+        className="relative overflow-hidden rounded-2xl p-5 text-white sm:p-8"
         style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}
       >
         <div className="absolute -top-12 -right-12 w-56 h-56 rounded-full opacity-10"
@@ -164,6 +166,8 @@ export default function DashboardPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           {loadingNews ? (
             <div className="p-6 text-center text-slate-400 text-sm">Loading…</div>
+          ) : newsError ? (
+            <AdminDataState title="Couldn’t load recent news" onRetry={() => { void reloadNews(); }} />
           ) : !news?.length ? (
             <div className="p-8 text-center">
               <p className="text-slate-400 text-sm">No news articles yet.</p>
@@ -172,7 +176,7 @@ export default function DashboardPage() {
               </Link>
             </div>
           ) : (
-            <table className="w-full">
+            <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-red-700" role="region" aria-label="Recent news table" tabIndex={0}><table className="w-full min-w-[32rem]">
               <thead className="bg-slate-50 border-b border-slate-100">
                 <tr>
                   <th className="text-left px-6 py-3 text-xs font-bold text-slate-400 uppercase tracking-wider">Title</th>
@@ -194,7 +198,7 @@ export default function DashboardPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       </div>

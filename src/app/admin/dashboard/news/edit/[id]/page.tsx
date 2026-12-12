@@ -113,9 +113,9 @@ export default function EditNewsPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <form onSubmit={handleSubmit} className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Main Content Areas */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="xl:col-span-2 space-y-6">
           <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-8 space-y-6">
             <div className="space-y-2">
               <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Article Title</Label>

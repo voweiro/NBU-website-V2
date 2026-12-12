@@ -1,5 +1,7 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
 
 import React, { useState } from 'react';
@@ -52,7 +54,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 
 export default function AcademicSessionsPage() {
-  const { data: sessions, isLoading } = useGetSessionsQuery();
+  const { data: sessions, isLoading, isError, refetch } = useGetSessionsQuery();
   const [createSession] = useCreateSessionMutation();
   const [updateSession] = useUpdateSessionMutation();
   const [deleteSession] = useDeleteSessionMutation();
@@ -200,7 +202,7 @@ export default function AcademicSessionsPage() {
   };
 
   return (
-    <div className="p-8 space-y-12 max-w-7xl mx-auto">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header Area */}
       <AdminPageHeader title="Academic Sessions" description="Manage academic years, semesters, and the calendar published on the website.">
         <Dialog open={isCreateModalOpen} onOpenChange={(open) => { setIsCreateModalOpen(open); if (!open) { setEditingSessionId(null); setNewSessionName(''); } }}>
@@ -210,14 +212,14 @@ export default function AcademicSessionsPage() {
               New Academic Session
             </Button>
           </DialogTrigger>
-          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-md">
+          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white max-w-md">
             <div className="bg-slate-900 p-8 text-white">
               <DialogHeader>
                 <DialogTitle className="text-2xl font-black uppercase tracking-widest text-white">{editingSessionId ? 'Edit Session' : 'Add Session'}</DialogTitle>
                 <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] mt-2">{editingSessionId ? 'Update the academic year name' : 'Initialize a new academic year'}</p>
               </DialogHeader>
             </div>
-            <div className="p-8 space-y-6">
+            <div className="space-y-6 p-4 sm:p-6">
               <div className="space-y-4">
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Session Name</Label>
                 <Input 
@@ -236,16 +238,16 @@ export default function AcademicSessionsPage() {
       </AdminPageHeader>
 
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-4 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-100/50">
-           <div className="w-12 h-12 border-4 border-red-600/20 border-t-red-600 rounded-full animate-spin" />
-           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading Registry...</p>
-        </div>
+        <AdminDataState loading title="Loading academic sessions…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load academic sessions" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : (
         <div className="space-y-6">
+          {!sessions?.length && <AdminDataState title="No academic sessions yet" detail="Use New Academic Session to set up the first academic year." />}
           {sessions?.map((session) => (
             <div key={session.id} className="bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-100/30 overflow-hidden transition-all hover:shadow-2xl hover:shadow-slate-200/50">
               {/* Session Row */}
-              <div className="p-8 flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6">
                 <div className="flex items-center gap-8">
                    <div 
                       onClick={() => setExpandedSession(expandedSession === session.id ? null : session.id)}
@@ -413,13 +415,13 @@ export default function AcademicSessionsPage() {
 
       {/* Add Semester Modal */}
       <Dialog open={isAddSemesterModalOpen} onOpenChange={(open) => { setIsAddSemesterModalOpen(open); if (!open) { setEditingSemesterId(null); setNewSemesterName(''); } }}>
-        <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-md">
+        <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white max-w-md">
            <div className="bg-slate-900 p-8 text-white">
              <DialogHeader>
                <DialogTitle className="text-2xl font-black uppercase tracking-widest">{editingSemesterId ? 'Edit Semester' : 'Define Semester'}</DialogTitle>
              </DialogHeader>
            </div>
-           <div className="p-8 space-y-6">
+           <div className="space-y-6 p-4 sm:p-6">
               <div className="space-y-4">
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Semester Name</Label>
                 <Input 
@@ -438,13 +440,13 @@ export default function AcademicSessionsPage() {
 
       {/* Add Event Modal */}
       <Dialog open={isAddEventModalOpen} onOpenChange={(open) => { setIsAddEventModalOpen(open); if (!open) { setEditingEventId(null); setNewEvent({ date: '', event: '', category: 'ACADEMIC' }); } }}>
-        <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-white max-w-lg">
+        <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white max-w-lg">
            <div className="bg-[#e62627] p-8 text-white">
              <DialogHeader>
                <DialogTitle className="text-2xl font-black uppercase tracking-widest">{editingEventId ? 'Edit Milestone' : 'Schedule Milestone'}</DialogTitle>
              </DialogHeader>
            </div>
-           <div className="p-8 space-y-6">
+           <div className="space-y-6 p-4 sm:p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                  <div className="space-y-2">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Date Selection</Label>

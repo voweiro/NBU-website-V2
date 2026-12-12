@@ -32,8 +32,8 @@ export default function DeleteConfirmModal({
 }: DeleteConfirmModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[420px] bg-white rounded-[2rem] border-none shadow-2xl p-0 overflow-hidden outline-none">
-        <div className="p-8 pb-4 flex flex-col items-center text-center">
+      <DialogContent className="sm:max-w-[420px] bg-white rounded-[2rem] border-none shadow-2xl p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto outline-none">
+        <div className="flex flex-col items-center p-4 text-center sm:p-6">
           <div className="w-16 h-16 rounded-3xl bg-red-50 flex items-center justify-center mb-4">
             <AlertTriangle className="w-8 h-8 text-red-600" />
           </div>

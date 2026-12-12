@@ -45,7 +45,7 @@ export default function AdminModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent 
         className={cn(
-          "bg-white border-none shadow-2xl p-0 overflow-hidden rounded-[32px] outline-none", 
+          "bg-white border-none shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto p-0 rounded-2xl outline-none", 
           maxWidth
         )}
       >

@@ -166,7 +166,7 @@ export default function CreateStaffPage() {
           <div className="p-10">
             {activeTab === 'basic' && (
               <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
                    <div className="md:col-span-1">
                       <MediaUpload 
                         label="Profile Portrait"
@@ -174,7 +174,7 @@ export default function CreateStaffPage() {
                         onChange={(url) => updateField('image', url)}
                       />
                    </div>
-                   <div className="md:col-span-2 space-y-6">
+                   <div className="xl:col-span-2 space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Full Legal Name</Label>
@@ -408,7 +408,7 @@ export default function CreateStaffPage() {
                             className="bg-white border-slate-200 h-11"
                           />
                         </div>
-                        <div className="md:col-span-2 space-y-2">
+                        <div className="xl:col-span-2 space-y-2">
                           <Label className="text-[10px] font-black uppercase text-slate-400">Year</Label>
                           <Input 
                             value={qual.year}

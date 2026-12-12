@@ -1,5 +1,7 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
 
 import { useState } from 'react';
@@ -26,7 +28,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Pencil, Trash2, Filter, UserCog, ExternalLink } from 'lucide-react';
+import { Plus, Pencil, Trash2, Filter, UserCog, ExternalLink } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import Link from 'next/link';
 import { resolveImageUrl } from '@/lib/utils';
@@ -35,7 +37,7 @@ export default function StaffPage() {
   const [filterType, setFilterType] = useState<StaffQuery['type'] | 'ALL'>('ALL');
   
   const queryParams = filterType !== 'ALL' ? { type: filterType } : {};
-  const { data: staff, isLoading } = useGetStaffQuery(queryParams);
+  const { data: staff, isLoading, isError, refetch } = useGetStaffQuery(queryParams);
   const [deleteStaff, { isLoading: deleting }] = useDeleteStaffMutation();
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -84,9 +86,9 @@ export default function StaffPage() {
 
       {/* Staff Content */}
       {isLoading ? (
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-10 h-10 animate-spin text-red-600" />
-        </div>
+        <AdminDataState loading title="Loading staff profiles…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load staff profiles" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !staff?.length ? (
         <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-20 text-center">
           <div className="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-4">
