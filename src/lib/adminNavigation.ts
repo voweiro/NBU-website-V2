@@ -17,6 +17,7 @@ export const adminNavigation = [
     { label: 'Non-Academic Units', path: 'units', icon: 'units' },
   ] },
   { label: 'Recruitment', links: [{ label: 'Jobs & Applications', path: 'jobs', icon: 'jobs' }] },
+  { label: 'Administration', links: [{ label: 'Website Security', path: 'security', icon: 'officers' }] },
 ] as const;
 
 export const adminHref = (path: string) => path ? adminHome + '/' + path : adminHome;
