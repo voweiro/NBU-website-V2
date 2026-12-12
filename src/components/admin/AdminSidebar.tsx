@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logout } from '@/store/authSlice';
 import { adminHome, adminHref, adminNavigation, isAdminSection } from '@/lib/adminNavigation';
-import { BookOpen, BookText, Briefcase, Building2, CalendarDays, FolderOpen, Image as ImageIcon, LayoutGrid, LogOut, Newspaper, School, ShieldCheck, Users, X } from 'lucide-react';
+import { BookOpen, BookText, Briefcase, Building2, CalendarDays, FolderOpen, Image as ImageIcon, KeyRound, LayoutGrid, LogOut, Newspaper, School, ShieldCheck, Users, X } from 'lucide-react';
 
 const icons = { overview: LayoutGrid, slides: ImageIcon, news: Newspaper, bulletins: BookText, library: BookOpen, media: FolderOpen, staff: Users, officers: ShieldCheck, academics: School, calendar: CalendarDays, units: Building2, jobs: Briefcase };
 
@@ -60,6 +60,12 @@ export default function AdminSidebar({ mobile = false, onClose }: { mobile?: boo
             </ul>
           </section>
         ))}
+        {(!user || user.role === 'ADMIN') && (
+          <Link href="/admin/dashboard/change-password" onClick={onClose} aria-current={pathname === '/admin/dashboard/change-password' ? 'page' : undefined}
+            className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white aria-[current=page]:bg-slate-800 aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-red-300">
+            <KeyRound className="h-[18px] w-[18px] shrink-0" aria-hidden /> Change password
+          </Link>
+        )}
       </nav>
       <div className="flex items-center gap-3 border-t border-slate-800 px-4 py-4">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-800 text-xs font-semibold">{initials}</span>
