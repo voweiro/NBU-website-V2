@@ -83,7 +83,7 @@ export const jobsApi = apiSlice.injectEndpoints({
       query: (id) => ({ url: '/jobs/' + id, method: 'DELETE' }),
       invalidatesTags: ['Jobs', 'JobApplications'],
     }),
-    applyForJob: builder.mutation<{ application: JobApplication; mail: unknown }, { jobId: string; body: ApplicationInput | FormData }>({
+    applyForJob: builder.mutation<{ application: JobApplication; mail?: { applicant?: { sent?: boolean } } }, { jobId: string; body: ApplicationInput | FormData }>({
       query: ({ jobId, body }) => ({ url: '/jobs/' + jobId + '/apply', method: 'POST', body }),
       invalidatesTags: ['JobApplications'],
     }),
