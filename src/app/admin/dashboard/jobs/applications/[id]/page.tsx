@@ -126,7 +126,7 @@ export default function JobApplicationReviewPage() {
             <div>
               <p className="mb-1 text-slate-500">Resume</p>
               {application.resumeUrl ? <Button type="button" variant="outline" onClick={downloadCv} disabled={!token || downloadingCv}>
-                {downloadingCv ? 'Checking CV…' : 'Download CV'}
+                {downloadingCv ? 'Downloading CV…' : 'Download CV'}
               </Button> : <p className="text-sm text-slate-500">No CV available</p>}
               {cvError && <p role="alert" className="mt-2 text-sm text-red-700">{cvError}</p>}
             </div>
