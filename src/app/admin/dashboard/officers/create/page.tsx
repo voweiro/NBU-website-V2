@@ -20,7 +20,7 @@ export default function CreateOfficerPage() {
   return (
     <div className="space-y-6">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">New Governance Profile</h2>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Add principal officer</h1>
         <p className="text-sm text-slate-400">Initialize a new principal officer record</p>
       </div>
       <OfficerForm onSubmit={handleSubmit} isLoading={isLoading} />

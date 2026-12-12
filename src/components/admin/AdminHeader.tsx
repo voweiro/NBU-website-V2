@@ -1,83 +1,32 @@
 'use client';
-
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useAppSelector } from '@/store/hooks';
-import { 
-  Bell, 
-  ExternalLink,
-} from 'lucide-react';
+import { ChevronRight, ExternalLink, Menu } from 'lucide-react';
+import { adminLocation } from '@/lib/adminNavigation';
 
-const pageTitles: Record<string, { title: string; subtitle: string }> = {
-  '/admin/dashboard': { title: 'Analytics Overview', subtitle: 'Monitoring institutional growth and academic performance' },
-  '/admin/dashboard/hero-slides': { title: 'Visual Experience', subtitle: 'Curating the university&apos;s digital first impression' },
-  '/admin/dashboard/news': { title: 'Communications', subtitle: 'Disseminating critical campus updates and research breakthroughs' },
-  '/admin/dashboard/bulletins': { title: 'Institutional Records', subtitle: 'Archiving official university bulletins and publications' },
-  '/admin/dashboard/staff': { title: 'Human Capital', subtitle: 'Managing the intellectual wealth of our faculties' },
-  '/admin/dashboard/media': { title: 'Digital Assets', subtitle: 'Centralized repository for all institutional media' },
-};
-
-export default function AdminHeader() {
-  const pathname = usePathname();
-  const user = useAppSelector((s) => s.auth.user);
-
-  const matched = Object.keys(pageTitles)
-    .filter((k) => pathname.startsWith(k))
-    .sort((a, b) => b.length - a.length)[0];
-
-  const { title, subtitle } = pageTitles[matched] ?? { title: 'Intelligence Hub', subtitle: 'Secure administrative interface' };
-
+export default function AdminHeader({ onOpenNavigation }: { onOpenNavigation: () => void }) {
+  const location = adminLocation(usePathname());
   return (
-    <header
-      className="flex items-center justify-between px-8 bg-white border-b border-border shrink-0 z-30 sticky top-0"
-      style={{ height: '88px' }}
-    >
-      {/* Left Area: Intelligence Branding */}
-      <div className="flex items-center gap-6">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-2 h-2 rounded-full bg-brand-red animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Enrolment Intelligence</span>
-          </div>
-          <h1 className="text-2xl font-black text-slate-900 leading-none font-outfit tracking-tight">
-            {title}
-          </h1>
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1.5 opacity-80 decoration-brand-red/20">
-             {subtitle}
-          </p>
-        </div>
+    <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <button type="button" onClick={onOpenNavigation} aria-label="Open admin navigation" aria-haspopup="dialog"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-red-600 lg:hidden">
+          <Menu className="h-5 w-5" aria-hidden />
+        </button>
+        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
+          <span className="hidden shrink-0 text-slate-500 sm:inline">{location.group}</span>
+          <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-400 sm:block" aria-hidden />
+          {location.detail ? <>
+            <Link href={location.href} className="hidden shrink-0 rounded text-slate-700 hover:underline focus-visible:outline-2 focus-visible:outline-red-600 sm:inline">{location.label}</Link>
+            <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-400 sm:block" aria-hidden />
+            <span aria-current="page" className="truncate font-semibold text-slate-900">{location.detail}</span>
+          </> : <span aria-current="page" className="truncate font-semibold text-slate-900">{location.label}</span>}
+        </nav>
       </div>
-
-      {/* Right Area: Session & User Context */}
-      <div className="flex items-center gap-4">
-
-        {/* Super Admin Status */}
-        <div className="flex items-center gap-3 px-1.5 py-1.5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div className="flex flex-col items-end px-3">
-             <span className="text-[9px] font-black uppercase tracking-[0.15em] text-brand-red">Super Administrator</span>
-             <span className="text-[11px] font-black text-slate-500 uppercase tracking-tighter">{user?.name || 'Administrator'}</span>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-brand-blue flex items-center justify-center shadow-lg shadow-brand-blue/20">
-             <span className="text-white text-xs font-black">
-                {user?.name?.charAt(0).toUpperCase() || 'SA'}
-             </span>
-          </div>
-        </div>
-
-        {/* Global Actions */}
-        <div className="flex items-center gap-2 ml-2">
-           <button className="p-3 rounded-2xl text-slate-400 hover:text-brand-red hover:bg-red-50 transition-all group" title="Notifications">
-              <Bell className="w-5 h-5 group-hover:shake" />
-           </button>
-           <a 
-             href="/" 
-             target="_blank" 
-             className="p-3 rounded-2xl text-slate-400 hover:text-brand-blue hover:bg-blue-50 transition-all" 
-             title="View Public Site"
-           >
-              <ExternalLink className="w-5 h-5" />
-           </a>
-        </div>
-      </div>
+      <a href="/" target="_blank" rel="noopener noreferrer" aria-label="View public website (opens in a new tab)"
+        className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-red-600">
+        <span className="hidden sm:inline">View website</span><ExternalLink className="h-4 w-4" aria-hidden />
+      </a>
     </header>
   );
 }

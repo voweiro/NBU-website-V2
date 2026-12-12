@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAppSelector } from '@/store/hooks';
 import AdminSidebar from '@/components/admin/AdminSidebar';
@@ -8,6 +8,14 @@ import AdminHeader from '@/components/admin/AdminHeader';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const menu = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    function closeOnDesktop() { if (desktop.matches) menu.current?.close(); }
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
   const [mounted, setMounted] = useState(false);
   const { isAuthenticated, token } = useAppSelector((s) => s.auth);
 
@@ -53,14 +61,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-100">
-      {/* Sidebar */}
+    <div className="flex h-dvh overflow-hidden bg-slate-50">
+      <a href="#admin-main" className="sr-only z-50 rounded-lg bg-white px-4 py-2 focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:outline-2 focus:outline-red-600">Skip to content</a>
       <AdminSidebar />
-
-      {/* Main area */}
-      <div className="flex flex-col flex-1 overflow-hidden">
-        <AdminHeader />
-        <main className="flex-1 overflow-y-auto p-6">
+      <dialog ref={menu} aria-label="Admin navigation" onClick={event => {
+        if (event.target === event.currentTarget) menu.current?.close();
+      }} className="m-0 h-dvh max-h-none max-w-none border-0 bg-transparent p-0 backdrop:bg-slate-950/60 lg:hidden">
+        <AdminSidebar mobile onClose={() => menu.current?.close()} />
+      </dialog>
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <AdminHeader onOpenNavigation={() => { if (!menu.current?.open) menu.current?.showModal(); }} />
+        <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 overflow-auto p-4 sm:p-6">
           {children}
         </main>
       </div>

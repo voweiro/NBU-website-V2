@@ -98,7 +98,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
 
   return (
     <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-8 pb-20">
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Button 
           type="button" 
           variant="ghost" 
@@ -127,7 +127,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Left Column: Image & Order */}
         <div className="lg:col-span-1 space-y-6">
           <MediaUpload
@@ -153,7 +153,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
         </div>
 
         {/* Right Column: Information */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="xl:col-span-2 space-y-6">
           <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
              <div className="grid grid-cols-1 gap-6">
                 <div className="space-y-2">
@@ -208,7 +208,7 @@ export default function OfficerForm({ initialData, onSubmit, isLoading }: Office
 
              {/* Bio Section */}
              <div className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-slate-500">Academic & Professional Bio</Label>
                   <Button type="button" variant="ghost" size="sm" onClick={() => addArrayItem('bio')} className="text-[#e62627] font-black text-[10px] uppercase tracking-tighter">
                     <Plus className="w-3 h-3 mr-1" /> Add Paragraph

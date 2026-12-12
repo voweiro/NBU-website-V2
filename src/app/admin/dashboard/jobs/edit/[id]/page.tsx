@@ -1,7 +1,8 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
 import { useParams, useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
 import JobForm from '@/components/admin/forms/JobForm';
 import { useGetJobByIdQuery, useUpdateJobMutation } from '@/store/services/jobsService';
 import type { JobInput } from '@/store/services/jobsService';
@@ -10,7 +11,7 @@ export default function EditJobPage() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
-  const { data: job, isLoading } = useGetJobByIdQuery(id, { skip: !id });
+  const { data: job, isLoading, isError, refetch } = useGetJobByIdQuery(id, { skip: !id });
   const [updateJob, { isLoading: saving }] = useUpdateJobMutation();
 
   const handleSubmit = async (input: JobInput) => {
@@ -18,9 +19,8 @@ export default function EditJobPage() {
     router.push('/admin/dashboard/jobs');
   };
 
-  if (isLoading || !job) {
-    return <div className="flex justify-center py-24"><Loader2 className="w-10 h-10 animate-spin text-red-600" /></div>;
-  }
+  if (isLoading) return <AdminDataState loading title="Loading job posting…" />;
+  if (isError || !job) return <AdminDataState title="Couldn’t load this job posting" detail="It may have been removed or the connection may have dropped." onRetry={() => { void refetch(); }} />;
 
   return (
     <JobForm

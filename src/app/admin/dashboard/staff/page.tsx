@@ -1,5 +1,9 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetStaffQuery,
@@ -24,7 +28,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Pencil, Trash2, Filter, UserCog, ExternalLink } from 'lucide-react';
+import { Plus, Pencil, Trash2, Filter, UserCog, ExternalLink } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import Link from 'next/link';
 import { resolveImageUrl } from '@/lib/utils';
@@ -33,7 +37,7 @@ export default function StaffPage() {
   const [filterType, setFilterType] = useState<StaffQuery['type'] | 'ALL'>('ALL');
   
   const queryParams = filterType !== 'ALL' ? { type: filterType } : {};
-  const { data: staff, isLoading } = useGetStaffQuery(queryParams);
+  const { data: staff, isLoading, isError, refetch } = useGetStaffQuery(queryParams);
   const [deleteStaff, { isLoading: deleting }] = useDeleteStaffMutation();
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -48,14 +52,10 @@ export default function StaffPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Staff Directory</h2>
-          <p className="text-sm text-slate-400">Manage digital profiles for university personnel</p>
-        </div>
-        <div className="flex items-center gap-3">
+      <AdminPageHeader title="Staff Directory" description="Manage staff profiles and share the staff submission link.">
+        <div className="flex flex-wrap items-center gap-2">
            <Link href="/staff-submission" target="_blank" rel="noopener noreferrer">
              <Button variant="outline" className="border-slate-200 bg-white text-slate-600 hover:text-red-700 font-black uppercase tracking-widest text-[10px] px-4 h-11 rounded-xl">
                <ExternalLink className="w-4 h-4 mr-2" />
@@ -76,19 +76,19 @@ export default function StaffPage() {
              </Select>
            </div>
            <Link href="/admin/dashboard/staff/create">
-             <Button className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-red-600/20">
+             <Button className={adminPrimaryAction}>
                <Plus className="w-4 h-4 mr-2" />
                Add Member
              </Button>
            </Link>
         </div>
-      </div>
+      </AdminPageHeader>
 
       {/* Staff Content */}
       {isLoading ? (
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-10 h-10 animate-spin text-red-600" />
-        </div>
+        <AdminDataState loading title="Loading staff profiles…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load staff profiles" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !staff?.length ? (
         <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-20 text-center">
           <div className="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-4">

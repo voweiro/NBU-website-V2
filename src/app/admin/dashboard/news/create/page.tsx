@@ -53,7 +53,7 @@ export default function CreateNewsPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link
             href="/admin/dashboard/news"
@@ -62,15 +62,15 @@ export default function CreateNewsPage() {
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Create News Article</h2>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Create news article</h1>
             <p className="text-sm text-slate-500">Publish a new update or announcement</p>
           </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <form onSubmit={handleSubmit} className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Main Content Areas */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="xl:col-span-2 space-y-6">
           <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-8 space-y-6">
             <div className="space-y-2">
               <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Article Title</Label>

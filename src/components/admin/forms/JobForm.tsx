@@ -106,13 +106,13 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{title}</h2>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{title}</h1>
           <p className="text-sm text-slate-500">{subtitle}</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white rounded-[32px] shadow-sm border border-slate-100 p-8 space-y-6">
+      <form onSubmit={handleSubmit} className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
+        <div className="xl:col-span-2 bg-white rounded-[32px] shadow-sm border border-slate-100 p-8 space-y-6">
           {error && <div className="rounded-2xl bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">{error}</div>}
           <div className="space-y-2">
             <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Job Title</Label>
@@ -122,7 +122,7 @@ export default function JobForm({ title, subtitle, submitLabel, job, isLoading, 
             <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Slug</Label>
             <Input required value={form.slug} onChange={(e) => updateField('slug', slugify(e.target.value))} className="rounded-xl border-slate-200 h-10 bg-slate-50 font-mono text-sm" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
             <div className="space-y-2">
               <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Department</Label>
               <Input value={form.department} onChange={(e) => updateField('department', e.target.value)} className="rounded-xl border-slate-200" />

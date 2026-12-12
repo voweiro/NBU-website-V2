@@ -83,7 +83,7 @@ export default function AcademicFormModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+      <DialogContent className="sm:max-w-[500px] rounded-[2.5rem] p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto border-none shadow-2xl">
         <DialogHeader className="p-8 bg-slate-900 text-white relative">
           <div className="absolute -right-4 -top-4 opacity-5 pointer-events-none">
              {React.cloneElement(getIcon() as React.ReactElement<{ className?: string }>, { className: "w-40 h-40" })}

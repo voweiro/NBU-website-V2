@@ -1,5 +1,9 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetAllHeroSlidesQuery,
@@ -9,13 +13,13 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2 } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import Link from 'next/link';
 import { resolveImageUrl } from '@/lib/utils';
 
 export default function HeroSlidesPage() {
-  const { data: slides, isLoading } = useGetAllHeroSlidesQuery();
+  const { data: slides, isLoading, isError, refetch } = useGetAllHeroSlidesQuery();
   const [deleteSlide, { isLoading: deleting }] = useDeleteHeroSlideMutation();
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -30,26 +34,22 @@ export default function HeroSlidesPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Hero Slider</h2>
-          <p className="text-sm text-slate-400">Manage your website&apos;s main landing slides</p>
-        </div>
+      <AdminPageHeader title="Hero Slides" description="Manage the slides shown on the public homepage.">
         <Link href="/admin/dashboard/hero-slides/create">
-          <Button className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-red-600/20">
+          <Button className={adminPrimaryAction}>
             <Plus className="w-4 h-4 mr-2" />
             Add New Slide
           </Button>
         </Link>
-      </div>
+      </AdminPageHeader>
 
       {/* Slides Grid */}
       {isLoading ? (
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-10 h-10 animate-spin text-red-600" />
-        </div>
+        <AdminDataState loading title="Loading hero slides…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load hero slides" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !slides?.length ? (
         <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-20 text-center">
           <div className="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-4">

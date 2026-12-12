@@ -1,5 +1,7 @@
 ﻿'use client';
 
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Bookmark, Briefcase, Calendar, FileText, Loader2, Mail, Monitor, Pencil, Plus, Search, Trash2, User, X } from 'lucide-react';
@@ -84,23 +86,19 @@ export default function JobsAdminPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900">Jobs and candidates</h1>
-          <p className="mt-1 text-sm text-slate-500">Manage roles, find applicants, and save candidates for later review.</p>
-        </div>
+    <div className="mx-auto w-full max-w-7xl space-y-6">
+      <AdminPageHeader title="Jobs & Applications" description="Manage vacancies, review applications, and save candidates for later.">
         <Link href="/admin/dashboard/jobs/create">
-          <Button className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-red-600/20">
+          <Button className={adminPrimaryAction}>
             <Plus className="w-4 h-4 mr-2" /> Create Job
           </Button>
         </Link>
-      </div>
+      </AdminPageHeader>
 
       <section aria-label="Recruitment overview" className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Job posts</p><p className="mt-1 text-2xl font-black text-slate-900">{jobs?.length ?? 0}</p></div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Applications</p><p className="mt-1 text-2xl font-black text-slate-900">{applications?.length ?? 0}</p></div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Saved candidates</p><p className="mt-1 text-2xl font-black text-slate-900">{savedCount}</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Job posts</p><p className="mt-1 text-2xl font-black text-slate-900">{isLoading ? '…' : jobsError ? 'Unavailable' : jobs?.length ?? 0}</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Applications</p><p className="mt-1 text-2xl font-black text-slate-900">{loadingApplications ? '…' : applicationsError ? 'Unavailable' : applications?.length ?? 0}</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">Saved candidates</p><p className="mt-1 text-2xl font-black text-slate-900">{loadingApplications ? '…' : applicationsError ? 'Unavailable' : savedCount}</p></div>
       </section>
 
       <section aria-labelledby="job-posts-title" className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
@@ -117,7 +115,7 @@ export default function JobsAdminPage() {
             <Link href="/admin/dashboard/jobs/create"><Button>Create Job</Button></Link>
           </div>
         ) : (
-          <div className="overflow-x-auto"><Table>
+          <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-red-700" tabIndex={0} role="region" aria-label="Job posts table"><Table>
             <TableHeader className="bg-slate-50/50">
               <TableRow>
                 <TableHead className="pl-6 py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Role</TableHead>
@@ -188,7 +186,7 @@ export default function JobsAdminPage() {
             <div className="p-12 text-center text-slate-500"><Search className="mx-auto mb-3 h-10 w-10 text-slate-300" /><p>No candidates match these filters.</p><button type="button" onClick={clearFilters} className="mt-3 font-semibold text-red-600 underline">Clear filters</button></div>
           ) : (
             <>
-              <div className="overflow-x-auto"><Table>
+              <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-red-700" tabIndex={0} role="region" aria-label="Candidates table"><Table>
               <TableHeader className="bg-slate-50/50">
                 <TableRow>
                   <TableHead className="pl-6 py-5 font-black text-[10px] uppercase text-slate-400 tracking-widest">Applicant</TableHead>

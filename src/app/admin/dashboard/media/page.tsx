@@ -1,5 +1,9 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState, useRef } from 'react';
 import { useGetMediaQuery, useUploadMediaMutation } from '@/store/services/mediaService';
 import { Button } from '@/components/ui/button';
@@ -9,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Loader2, UploadCloud, Copy, Check } from 'lucide-react';
 
 export default function MediaPage() {
-  const { data: media, isLoading, refetch } = useGetMediaQuery();
+  const { data: media, isLoading, isError, refetch } = useGetMediaQuery();
   const [uploadMedia, { isLoading: isUploading }] = useUploadMediaMutation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -53,14 +57,9 @@ export default function MediaPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-black text-slate-900">Media Library</h2>
-          <p className="text-sm text-slate-400">Upload images and PDFs to S3 storage</p>
-        </div>
-        
+      <AdminPageHeader title="Media Library" description="Upload and manage images and PDFs used across the website.">
         <div>
            <Input 
              type="file" 
@@ -69,18 +68,18 @@ export default function MediaPage() {
              onChange={handleFileChange}
              accept="image/*,application/pdf"
            />
-           <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className="bg-slate-900 hover:bg-slate-800 text-white">
+           <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className={adminPrimaryAction}>
              {isUploading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <UploadCloud className="w-4 h-4 mr-2" />}
              Upload File
            </Button>
         </div>
-      </div>
+      </AdminPageHeader>
 
       {/* Media Grid */}
       {isLoading ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="w-8 h-8 animate-spin text-slate-400" />
-        </div>
+        <AdminDataState loading title="Loading media files…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load media files" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !media?.length ? (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-16 text-center">
              <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -93,7 +92,7 @@ export default function MediaPage() {
            </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
            {media.map((item) => (
              <Card key={item.id} className="overflow-hidden group border-slate-200 shadow-sm hover:shadow-md transition-shadow">
                <div className="relative aspect-square bg-slate-100 flex items-center justify-center p-4">

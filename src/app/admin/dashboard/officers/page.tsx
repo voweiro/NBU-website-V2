@@ -1,5 +1,9 @@
 'use client';
 
+import AdminDataState from '@/components/admin/AdminDataState';
+
+import AdminPageHeader, { adminPrimaryAction } from '@/components/admin/AdminPageHeader';
+
 import { useState } from 'react';
 import {
   useGetOfficersQuery,
@@ -15,14 +19,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Loader2, Plus, Pencil, Trash2, ShieldCheck, UserCircle2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, ShieldCheck, UserCircle2 } from 'lucide-react';
 import DeleteConfirmModal from '@/components/admin/modals/DeleteConfirmModal';
 import Link from 'next/link';
 import { resolveImageUrl } from '@/lib/utils';
 import Image from 'next/image';
 
 export default function OfficersPage() {
-  const { data: officers, isLoading } = useGetOfficersQuery();
+  const { data: officers, isLoading, isError, refetch } = useGetOfficersQuery();
   const [deleteOfficer, { isLoading: deleting }] = useDeleteOfficerMutation();
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -37,26 +41,22 @@ export default function OfficersPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Institutional Leadership</h2>
-          <p className="text-sm text-slate-400">Manage principal officers and governance profiles</p>
-        </div>
+      <AdminPageHeader title="Principal Officers" description="Manage the profiles published on the Principal Officers page.">
         <Link href="/admin/dashboard/officers/create">
-          <Button className="bg-brand-red hover:bg-red-700 text-white font-black uppercase tracking-widest text-[10px] px-6 h-11 rounded-xl shadow-lg shadow-brand-red/20 transition-all active:scale-95">
+          <Button className={adminPrimaryAction}>
             <Plus className="w-4 h-4 mr-2" />
             Add New Officer
           </Button>
         </Link>
-      </div>
+      </AdminPageHeader>
 
       {/* Content */}
       {isLoading ? (
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-10 h-10 animate-spin text-brand-red" />
-        </div>
+        <AdminDataState loading title="Loading principal officers…" />
+      ) : isError ? (
+        <AdminDataState title="Couldn’t load principal officers" detail="Try reloading this section." onRetry={() => { void refetch(); }} />
       ) : !officers?.length ? (
         <div className="bg-white rounded-[32px] shadow-sm border border-slate-100 p-20 text-center">
           <div className="w-16 h-16 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-4">

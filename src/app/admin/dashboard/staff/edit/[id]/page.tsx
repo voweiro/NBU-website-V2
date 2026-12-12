@@ -214,13 +214,13 @@ export default function EditStaffPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <Link href="/admin/dashboard/staff" className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Edit Staff Profile</h2>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Edit Staff Profile</h1>
             <p className="text-sm text-slate-500">Make adjustments to {staff.name}&apos;s official record</p>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function EditStaffPage() {
           <div className="p-10">
             {activeTab === 'basic' && (
               <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3">
                    <div className="md:col-span-1">
                       <MediaUpload 
                         label="Profile Portrait"
@@ -247,7 +247,7 @@ export default function EditStaffPage() {
                         onChange={(url) => updateField('image', url)}
                       />
                    </div>
-                   <div className="md:col-span-2 space-y-6">
+                   <div className="xl:col-span-2 space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <Label className="text-xs font-black uppercase text-slate-500 tracking-wider">Full Legal Name</Label>
@@ -481,7 +481,7 @@ export default function EditStaffPage() {
                             className="bg-white border-slate-200 h-11"
                           />
                         </div>
-                        <div className="md:col-span-2 space-y-2">
+                        <div className="xl:col-span-2 space-y-2">
                           <Label className="text-[10px] font-black uppercase text-slate-400">Year</Label>
                           <Input 
                             value={qual.year}
@@ -564,7 +564,7 @@ export default function EditStaffPage() {
             )}
           </div>
 
-          <div className="p-10 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 p-4 sm:p-8">
             <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">
               Last saved: {staff.updatedAt ? new Date(staff.updatedAt).toLocaleDateString() : 'Never'}
             </p>
