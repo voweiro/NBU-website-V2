@@ -107,15 +107,15 @@ export default function DashboardPage() {
           style={{ background: 'radial-gradient(circle, #e62627, transparent)' }} />
         <div className="relative z-10">
           <p className="text-white/50 text-sm font-semibold uppercase tracking-widest mb-1">Welcome back</p>
-          <h2 className="text-2xl font-black mb-1">NBU CMS Dashboard</h2>
-          <p className="text-white/60 text-sm">You have full control over the website content from here.</p>
+          <h1 className="text-2xl font-black mb-1">Website overview</h1>
+          <p className="text-white/60 text-sm">Manage website content, the university directory, and recruitment.</p>
         </div>
       </div>
 
       {/* Stats */}
       <div>
-        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Content Summary</h3>
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <h2 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Content Summary</h2>
+        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3 2xl:grid-cols-5">
           {stats.map((s) => (
             <StatCard key={s.label} {...s} />
           ))}
@@ -124,7 +124,7 @@ export default function DashboardPage() {
 
       {/* Quick Links */}
       <div>
-        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Quick Actions</h3>
+        <h2 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {quickLinks.map((link) => (
             <Link
@@ -156,7 +156,7 @@ export default function DashboardPage() {
       {/* Recent News */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest">Recent News</h3>
+          <h2 className="text-sm font-bold text-slate-500 uppercase tracking-widest">Recent News</h2>
           <Link href="/admin/dashboard/news" className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors">
             View all →
           </Link>
