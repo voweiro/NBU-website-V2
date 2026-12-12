@@ -37,6 +37,8 @@ export interface JobApplication {
   portfolioUrl?: string | null;
   linkedInUrl?: string | null;
   resumeUrl?: string | null;
+  submissionIp?: string | null;
+  submissionUserAgent?: string | null;
   coverLetter: string;
   status: ApplicationStatus;
   isSaved: boolean;

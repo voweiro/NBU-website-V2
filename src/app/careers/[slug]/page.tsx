@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useApplyForJobMutation, useGetJobBySlugQuery } from '@/store/services/jobsService';
+import { applicationErrorMessage } from '@/lib/websiteRequestErrors';
 import type { ApplicationInput } from '@/store/services/jobsService';
 
 const formatArrangement = (value?: string) => value ? value.charAt(0) + value.slice(1).toLowerCase() : 'Onsite';
@@ -38,7 +39,7 @@ export default function JobDetailPage() {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!job) return;
+    if (!job || submitting) return;
     setError('');
     try {
       if (!resumeFile) {
@@ -53,8 +54,7 @@ export default function JobDetailPage() {
       setForm(emptyApplication);
       setResumeFile(null);
     } catch (err) {
-      const apiError = err as { data?: { error?: string; errors?: Record<string, string> } };
-      setError(apiError.data?.error || Object.values(apiError.data?.errors || {})[0] || 'Could not submit application');
+      setError(applicationErrorMessage(err));
     }
   };
 
@@ -116,7 +116,7 @@ export default function JobDetailPage() {
                 <h2 className="text-xl font-black text-slate-900">Apply for this role</h2>
                 <p className="text-sm text-slate-500 mt-1">Share your details and CV link.</p>
               </div>
-              {error && <div className="rounded-2xl bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">{error}</div>}
+              {error && <div role="alert" className="rounded-2xl bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">{error}</div>}
               <Field label="Full Name" required value={form.fullName || ''} onChange={(value) => updateField('fullName', value)} />
               <Field label="Email" type="email" required value={form.email || ''} onChange={(value) => updateField('email', value)} />
               <Field label="Phone" value={form.phone || ''} onChange={(value) => updateField('phone', value)} />
