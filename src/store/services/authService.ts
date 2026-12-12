@@ -10,8 +10,12 @@ export const authApi = apiSlice.injectEndpoints({
         body: credentials,
       }),
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
-        const { data } = await queryFulfilled;
-        dispatch(setCredentials({ token: data.token, user: data.user }));
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(setCredentials({ token: data.token, user: data.user }));
+        } catch {
+          // The sign-in form handles rejected requests, including throttling.
+        }
       },
     }),
   }),

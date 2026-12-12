@@ -91,6 +91,17 @@ export default function JobApplicationReviewPage() {
             <Info label="Resume" value={application.resumeUrl} link />
           </div>
 
+          {(application.submissionIp || application.submissionUserAgent) && (
+            <details className="rounded-2xl border border-slate-200 p-4 text-sm">
+              <summary className="cursor-pointer font-semibold text-slate-700">Submission security details</summary>
+              <dl className="mt-3 space-y-3 break-all text-slate-600">
+                {application.submissionIp && <div><dt className="font-semibold">Source IP</dt><dd>{application.submissionIp}</dd></div>}
+                {application.submissionUserAgent && <div><dt className="font-semibold">Reported browser details</dt><dd>{application.submissionUserAgent}</dd></div>}
+              </dl>
+              <p className="mt-3 text-xs text-slate-500">These details describe the request and do not verify the applicant’s identity.</p>
+            </details>
+          )}
+
           <div>
             <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-3">Cover Letter</h3>
             <div className="rounded-2xl bg-slate-50 p-5 text-sm leading-7 text-slate-700 whitespace-pre-line">{application.coverLetter}</div>
