@@ -12,6 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useGetJobApplicationByIdQuery, useSetJobApplicationSavedMutation, useUpdateJobApplicationStatusMutation } from '@/store/services/jobsService';
 import type { ApplicationStatus } from '@/store/services/jobsService';
 import { resolveImageUrl } from '@/lib/utils';
+import { useAppSelector } from '@/store/hooks';
+import DeleteJobApplicationButton from '@/components/admin/DeleteJobApplicationButton';
 
 export default function JobApplicationReviewPage() {
   const params = useParams();
@@ -24,6 +26,10 @@ export default function JobApplicationReviewPage() {
   const [interviewLink, setInterviewLink] = useState('');
   const [nextStepInstructions, setNextStepInstructions] = useState('');
   const [message, setMessage] = useState('');
+  const [downloadingCv, setDownloadingCv] = useState(false);
+  const [cvError, setCvError] = useState('');
+  const token = useAppSelector(state => state.auth.token);
+
 
   useEffect(() => {
     if (!application) return;
@@ -43,6 +49,37 @@ export default function JobApplicationReviewPage() {
       setMessage('Could not save this application. Please try again.');
     }
   };
+
+  async function downloadCv() {
+    if (!token || !application || downloadingCv) return;
+    setCvError('');
+    setDownloadingCv(true);
+    try {
+      const base = (process.env.NEXT_PUBLIC_API_URL || '/api').replace(/\/+$/, '');
+      const response = await fetch(base + '/jobs/admin/applications/' + encodeURIComponent(application.id) + '/resume', {
+        headers: { Authorization: 'Bearer ' + token },
+        redirect: 'error',
+        cache: 'no-store',
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        throw new Error(typeof body?.error === 'string' ? body.error : 'The CV could not be downloaded.');
+      }
+      if (!response.headers.get('content-type')?.startsWith('application/pdf')) {
+        throw new Error('The server did not return a PDF.');
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'candidate-cv.pdf';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      setCvError(err instanceof Error ? err.message : 'The CV could not be downloaded.');
+    } finally {
+      setDownloadingCv(false);
+    }
+  }
 
   const handleSavedCandidate = async () => {
     if (!application) return;
@@ -88,7 +125,13 @@ export default function JobApplicationReviewPage() {
             <Info label="Experience" value={application.yearsOfExperience} />
             <Info label="Portfolio" value={application.portfolioUrl} link />
             <Info label="LinkedIn" value={application.linkedInUrl} link />
-            <Info label="Resume" value={application.resumeUrl} link />
+            <div>
+              <p className="mb-1 text-slate-500">Resume</p>
+              {application.resumeUrl ? <Button type="button" variant="outline" onClick={downloadCv} disabled={!token || downloadingCv}>
+                {downloadingCv ? 'Downloading CV…' : 'Download CV'}
+              </Button> : <p className="text-sm text-slate-500">No CV available</p>}
+              {cvError && <p role="alert" className="mt-2 text-sm text-red-700">{cvError}</p>}
+            </div>
           </div>
 
           {(application.submissionIp || application.submissionUserAgent) && (
@@ -143,6 +186,7 @@ export default function JobApplicationReviewPage() {
               <Save className="w-4 h-4 mr-2" /> Save Only
             </Button>
           </div>
+          <DeleteJobApplicationButton id={application.id} />
         </aside>
       </div>
     </div>
