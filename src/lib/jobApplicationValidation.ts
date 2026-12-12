@@ -1,5 +1,4 @@
-const requiredFields = ['fullName', 'email', 'coverLetter', 'resume'] as const;
-export type FieldName = typeof requiredFields[number] | 'phone' | 'currentRole' | 'yearsOfExperience' | 'portfolioUrl' | 'linkedInUrl';
+export type FieldName = 'fullName' | 'email' | 'coverLetter' | 'resume' | 'phone' | 'currentRole' | 'yearsOfExperience' | 'portfolioUrl' | 'linkedInUrl';
 export type FormErrors = Partial<Record<FieldName, string>>;
 const order: FieldName[] = ['fullName', 'email', 'phone', 'currentRole', 'yearsOfExperience', 'portfolioUrl', 'linkedInUrl', 'resume', 'coverLetter'];
 export const MAX_CV_BYTES = 5 * 1024 * 1024;
