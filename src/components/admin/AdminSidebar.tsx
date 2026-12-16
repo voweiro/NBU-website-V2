@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useWebsiteRole } from '@/store/services/websiteInvitations';
 import { logout } from '@/store/authSlice';
 import { adminHome, adminHref, adminNavigation, isAdminSection } from '@/lib/adminNavigation';
 import { BookOpen, BookText, Briefcase, Building2, CalendarDays, FolderOpen, Image as ImageIcon, KeyRound, LayoutGrid, LogOut, Newspaper, School, ShieldCheck, Users, X } from 'lucide-react';
@@ -14,8 +15,9 @@ export default function AdminSidebar({ mobile = false, onClose }: { mobile?: boo
   const router = useRouter();
   const dispatch = useAppDispatch();
   const user = useAppSelector(s => s.auth.user);
+  const { role: currentRole } = useWebsiteRole();
   const initials = user?.name?.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0).toUpperCase()).join('') || 'N';
-  const role = user?.role === 'ADMIN' ? 'Administrator' : user?.role === 'EDITOR' ? 'Editor' : user?.role;
+  const role = currentRole === 'SUPER_ADMIN' ? 'Super Admin' : user?.role === 'ADMIN' ? 'Administrator' : user?.role === 'EDITOR' ? 'Editor' : user?.role;
 
   function signOut() {
     onClose?.();
@@ -60,7 +62,13 @@ export default function AdminSidebar({ mobile = false, onClose }: { mobile?: boo
             </ul>
           </section>
         ))}
-        {(!user || user.role === 'ADMIN') && (
+        {currentRole === 'SUPER_ADMIN' && (
+          <Link href="/admin/dashboard/user-management" onClick={onClose} aria-current={pathname === '/admin/dashboard/user-management' ? 'page' : undefined}
+            className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white aria-[current=page]:bg-slate-800 aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-red-300">
+            <Users className="h-[18px] w-[18px] shrink-0" aria-hidden /> User Management
+          </Link>
+        )}
+        {(!user || user.role === 'ADMIN' || user.role === 'SUPER_ADMIN') && (
           <Link href="/admin/dashboard/change-password" onClick={onClose} aria-current={pathname === '/admin/dashboard/change-password' ? 'page' : undefined}
             className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white aria-[current=page]:bg-slate-800 aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-red-300">
             <KeyRound className="h-[18px] w-[18px] shrink-0" aria-hidden /> Change password
